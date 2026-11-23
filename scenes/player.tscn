@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+
+[sub_resource type="CapsuleMesh" id="bodyMesh"]
+radius = 0.26
+height = 0.78
+
+[sub_resource type="CylinderMesh" id="hatMesh"]
+top_radius = 0.0
+bottom_radius = 0.3
+height = 0.52
+
+[sub_resource type="StandardMaterial3D" id="robeMat"]
+albedo_color = Color(1, 0.965, 0.91, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="hatMat"]
+albedo_color = Color(1, 0.478, 0.42, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(1, 0.478, 0.42, 1)
+emission_energy_multiplier = 0.15
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("bodyMesh")
+material_override = SubResource("robeMat")
+
+[node name="Hat" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("hatMesh")
+material_override = SubResource("hatMat")
