@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bpimklno4oiiw"]
+
+[ext_resource type="Script" path="res://scripts/turn/turn_main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/turn/turn_world.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/turn/turn_hud.gd" id="3_hud"]
+
+[node name="TurningBox" type="Node3D" unique_id=1633466484]
+script = ExtResource("1_main")
+
+[node name="World" type="Node3D" parent="." unique_id=609518034]
+script = ExtResource("2_world")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1534239925]
+script = ExtResource("3_hud")

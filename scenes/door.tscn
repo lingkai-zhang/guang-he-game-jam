@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1"]
+
+[sub_resource type="BoxMesh" id="pillarMesh"]
+size = Vector3(0.22, 1.8, 0.22)
+
+[sub_resource type="BoxMesh" id="lintelMesh"]
+size = Vector3(1.85, 0.26, 0.36)
+
+[sub_resource type="BoxMesh" id="slabMesh"]
+size = Vector3(1.4, 1.5, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="stoneMat"]
+albedo_color = Color(0.788, 0.702, 0.569, 1)
+roughness = 0.85
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1")
+
+[node name="PillarL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.9, 0)
+mesh = SubResource("pillarMesh")
+material_override = SubResource("stoneMat")
+
+[node name="PillarR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.9, 0)
+mesh = SubResource("pillarMesh")
+material_override = SubResource("stoneMat")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0)
+mesh = SubResource("lintelMesh")
+material_override = SubResource("stoneMat")
+
+[node name="Slab" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("slabMesh")
+
+[node name="Badge" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+billboard = 1
+font_size = 72
+pixel_size = 0.007
+text = "↑ N"
+modulate = Color(1, 0.72, 0.68, 1)

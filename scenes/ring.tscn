@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/spin.gd" id="1"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+inner_radius = 0.55
+outer_radius = 0.82
+sides = 12
+ring_sides = 24
+
+[node name="Ring" type="MeshInstance3D"]
+mesh = SubResource("TorusMesh_1")
+script = ExtResource("1")
