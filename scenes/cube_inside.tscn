@@ -1,13 +1,13 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene format=3 uid="uid://cde0383gewvmc"]
 
-[ext_resource type="Script" path="res://scripts/cube/cube_puzzle.gd" id="1_game"]
-[ext_resource type="Script" path="res://scripts/cube/cube_hud.gd" id="2_hud"]
+[ext_resource type="Script" uid="uid://bowcvgcnfjllk" path="res://scripts/cube/cube_puzzle.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://c3yonglk236ke" path="res://scripts/cube/cube_hud.gd" id="2_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.025, 0.045, 0.058, 1)
-sky_horizon_color = Color(0.20, 0.18, 0.17, 1)
-ground_horizon_color = Color(0.10, 0.09, 0.09, 1)
+sky_horizon_color = Color(0.2, 0.18, 0.17, 1)
 ground_bottom_color = Color(0.025, 0.035, 0.045, 1)
+ground_horizon_color = Color(0.1, 0.09, 0.09, 1)
 sun_angle_max = 16.0
 sun_curve = 0.05
 
@@ -29,37 +29,30 @@ fog_light_color = Color(0.14, 0.14, 0.15, 1)
 fog_light_energy = 0.16
 fog_density = 0.004
 
+[sub_resource type="StandardMaterial3D" id="DarkBackdrop"]
+albedo_color = Color(0.035, 0.05, 0.06, 1)
+roughness = 0.98
+
 [sub_resource type="BoxMesh" id="Box"]
-size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.12, 0.15, 0.16, 1)
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Pedestal"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+roughness = 0.96
 
 [sub_resource type="SphereMesh" id="Sphere"]
-radius = 0.5
-height = 1.0
 radial_segments = 20
 rings = 10
 
-[sub_resource type="CylinderMesh" id="Cylinder"]
-top_radius = 0.5
-bottom_radius = 0.5
-height = 1.0
-radial_segments = 24
-rings = 1
-
-[sub_resource type="CylinderMesh" id="Cone"]
-top_radius = 0.0
-bottom_radius = 0.5
-height = 1.0
-radial_segments = 4
-rings = 1
-
-[sub_resource type="TorusMesh" id="Torus"]
-inner_radius = 0.39
-outer_radius = 0.50
-rings = 36
-ring_segments = 10
-
-[sub_resource type="PlaneMesh" id="Plane"]
-size = Vector2(24, 24)
+[sub_resource type="StandardMaterial3D" id="Glass"]
+transparency = 1
+albedo_color = Color(0.5, 0.71, 0.73, 0.08)
+metallic = 0.2
+roughness = 0.12
 
 [sub_resource type="StandardMaterial3D" id="WallCream"]
 albedo_color = Color(0.71, 0.67, 0.56, 1)
@@ -68,12 +61,67 @@ emission_enabled = true
 emission = Color(0.25, 0.22, 0.17, 1)
 emission_energy_multiplier = 0.12
 
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.3, 0.19, 0.15, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.84, 0.76, 0.61, 1)
+roughness = 0.9
+
 [sub_resource type="StandardMaterial3D" id="WallGreen"]
 albedo_color = Color(0.39, 0.48, 0.42, 1)
 roughness = 0.92
 emission_enabled = true
 emission = Color(0.12, 0.18, 0.14, 1)
 emission_energy_multiplier = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Coral"]
+albedo_color = Color(0.64, 0.28, 0.24, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="CoolGlow"]
+albedo_color = Color(0.51, 0.79, 0.82, 1)
+roughness = 0.18
+emission_enabled = true
+emission = Color(0.38, 0.75, 0.81, 1)
+emission_energy_multiplier = 1.75
+
+[sub_resource type="CylinderMesh" id="Cylinder"]
+height = 1.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cone"]
+top_radius = 0.0
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+albedo_color = Color(1, 0.78, 0.48, 1)
+roughness = 0.22
+emission_enabled = true
+emission = Color(1, 0.67, 0.34, 1)
+emission_energy_multiplier = 3.1
+
+[sub_resource type="StandardMaterial3D" id="Teal"]
+albedo_color = Color(0.17, 0.39, 0.4, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="Torus"]
+inner_radius = 0.39
+outer_radius = 0.5
+rings = 36
+ring_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.72, 0.47, 0.18, 1)
+metallic = 0.68
+roughness = 0.27
+emission_enabled = true
+emission = Color(0.3, 0.12, 0.04, 1)
+emission_energy_multiplier = 0.25
 
 [sub_resource type="StandardMaterial3D" id="WallBlue"]
 albedo_color = Color(0.25, 0.35, 0.41, 1)
@@ -83,1171 +131,1093 @@ emission = Color(0.09, 0.14, 0.18, 1)
 emission_energy_multiplier = 0.16
 
 [sub_resource type="StandardMaterial3D" id="WallRose"]
-albedo_color = Color(0.65, 0.40, 0.36, 1)
+albedo_color = Color(0.65, 0.4, 0.36, 1)
 roughness = 0.9
 emission_enabled = true
-emission = Color(0.20, 0.10, 0.09, 1)
+emission = Color(0.2, 0.1, 0.09, 1)
 emission_energy_multiplier = 0.12
-
-[sub_resource type="StandardMaterial3D" id="Wood"]
-albedo_color = Color(0.30, 0.19, 0.15, 1)
-roughness = 0.82
-
-[sub_resource type="StandardMaterial3D" id="Teal"]
-albedo_color = Color(0.17, 0.39, 0.40, 1)
-roughness = 0.8
-
-[sub_resource type="StandardMaterial3D" id="Paper"]
-albedo_color = Color(0.84, 0.76, 0.61, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Coral"]
-albedo_color = Color(0.64, 0.28, 0.24, 1)
-roughness = 0.82
 
 [sub_resource type="StandardMaterial3D" id="Moss"]
 albedo_color = Color(0.27, 0.38, 0.25, 1)
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="Metal"]
-albedo_color = Color(0.12, 0.15, 0.16, 1)
-metallic = 0.72
-roughness = 0.28
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7krfd"]
+albedo_color = Color(0.31764707, 0.3019608, 0.34901962, 1)
+roughness = 0.94
 
-[sub_resource type="StandardMaterial3D" id="Brass"]
-albedo_color = Color(0.72, 0.47, 0.18, 1)
-metallic = 0.68
-roughness = 0.27
-emission_enabled = true
-emission = Color(0.30, 0.12, 0.04, 1)
-emission_energy_multiplier = 0.25
+[sub_resource type="BoxMesh" id="BoxMesh_ljbvo"]
 
-[sub_resource type="StandardMaterial3D" id="Glow"]
-albedo_color = Color(1, 0.78, 0.48, 1)
-roughness = 0.22
-emission_enabled = true
-emission = Color(1, 0.67, 0.34, 1)
-emission_energy_multiplier = 3.1
-
-[sub_resource type="StandardMaterial3D" id="CoolGlow"]
-albedo_color = Color(0.51, 0.79, 0.82, 1)
-roughness = 0.18
-emission_enabled = true
-emission = Color(0.38, 0.75, 0.81, 1)
-emission_energy_multiplier = 1.75
-
-[sub_resource type="StandardMaterial3D" id="Glass"]
-albedo_color = Color(0.50, 0.71, 0.73, 0.08)
-transparency = 1
-metallic = 0.20
-roughness = 0.12
-
-[sub_resource type="StandardMaterial3D" id="DarkBackdrop"]
-albedo_color = Color(0.035, 0.05, 0.06, 1)
-roughness = 0.98
-
-[sub_resource type="StandardMaterial3D" id="Pedestal"]
-albedo_color = Color(0.12, 0.13, 0.14, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xmhw"]
+albedo_color = Color(0.39607844, 0.37254903, 0.34509805, 1)
 roughness = 0.96
 
-[sub_resource type="StandardMaterial3D" id="Beam"]
-albedo_color = Color(1, 0.73, 0.32, 0.72)
-transparency = 1
-shading_mode = 0
-blend_mode = 1
-no_depth_test = true
-emission_enabled = true
-emission = Color(1, 0.59, 0.18, 1)
-emission_energy_multiplier = 5.5
+[sub_resource type="BoxMesh" id="BoxMesh_ce8up"]
 
-[node name="CubeDream" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wqcfp"]
+albedo_color = Color(0.27450982, 0.32941177, 0.3529412, 1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="BoxMesh_kyh4s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ryv4"]
+albedo_color = Color(0.45882353, 0.42745098, 0.3647059, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_yehse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttjae"]
+albedo_color = Color(0.7882353, 0.7176471, 0.5568628, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_3rcpc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ioj80"]
+albedo_color = Color(0.13725491, 0.24705882, 0.2901961, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_exfmc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkxdb"]
+albedo_color = Color(0.90588236, 0.7490196, 0.4117647, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.69803923, 0.47843137, 0.16862746, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="TorusMesh" id="TorusMesh_li0v2"]
+inner_radius = 0.35
+outer_radius = 0.41
+rings = 48
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4uve2"]
+albedo_color = Color(0.3764706, 0.2901961, 0.21568628, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="BoxMesh_uifuf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bryel"]
+albedo_color = Color(0.78039217, 0.60784316, 0.28627452, 1)
+metallic = 0.55
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_qe1aa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3prtb"]
+albedo_color = Color(0.2784314, 0.4509804, 0.3647059, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_0e7vo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uljjs"]
+albedo_color = Color(0.2784314, 0.4509804, 0.3647059, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_mq1wl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s1kl"]
+albedo_color = Color(0.18431373, 0.16078432, 0.14117648, 1)
+metallic = 0.2
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_2bi01"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2t5dc"]
+albedo_color = Color(0.78039217, 0.4, 0.29803923, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ni2vy"]
+top_radius = 0.08
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 32
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idtt5"]
+albedo_color = Color(1, 0.83137256, 0.5372549, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.7137255, 0.3137255, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_x1ip4"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljbvo"]
+albedo_color = Color(0.65882355, 1, 0.9490196, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.27450982, 0.8392157, 0.7882353, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_8xmhw"]
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ce8up"]
+albedo_color = Color(0.65882355, 1, 0.9490196, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.27450982, 0.8392157, 0.7882353, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wqcfp"]
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyh4s"]
+albedo_color = Color(0.65882355, 1, 0.9490196, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.27450982, 0.8392157, 0.7882353, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_0ryv4"]
+radius = 1.0
+height = 2.0
+radial_segments = 20
+rings = 10
+
+[node name="CubeDream" type="Node3D" unique_id=51918804]
 script = ExtResource("1_game")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=959171041]
 environment = SubResource("Environment")
 
-[node name="KeyLight" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-52, -32, 0)
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1858187394]
+transform = Transform3D(0.8480481, 0.41758206, -0.32625088, 0, 0.6156615, 0.7880107, 0.52991927, -0.668271, 0.5221106, 0, 0, 0)
 light_color = Color(1, 0.81, 0.61, 1)
 light_energy = 1.22
 shadow_enabled = true
 directional_shadow_max_distance = 36.0
 
-[node name="RimLight" type="OmniLight3D" parent="."]
-position = Vector3(-3.8, 4.5, 3.1)
-light_color = Color(0.50, 0.76, 0.80, 1)
+[node name="RimLight" type="OmniLight3D" parent="." unique_id=230310031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 4.5, 3.1)
+light_color = Color(0.5, 0.76, 0.8, 1)
 light_energy = 2.7
 omni_range = 9.0
-shadow_enabled = false
 
-[node name="InnerLight" type="OmniLight3D" parent="."]
-position = Vector3(0, 0.7, 0)
+[node name="InnerLight" type="OmniLight3D" parent="." unique_id=239391066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 light_color = Color(1, 0.72, 0.45, 1)
 light_energy = 2.0
 omni_range = 5.2
-shadow_enabled = false
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(8.8, 6.6, 9.1)
-rotation_degrees = Vector3(-32, 44, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=828044429]
+transform = Transform3D(0.7193398, -0.36811286, 0.58910376, 0, 0.8480481, 0.52991927, -0.6946584, -0.381192, 0.6100347, 8.8, 6.6, 9.1)
 fov = 32.0
 near = 0.1
 far = 80.0
 
-[node name="Backdrop" type="Node3D" parent="."]
+[node name="Backdrop" type="Node3D" parent="." unique_id=53784423]
+visible = false
 
-[node name="BackWall" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(0, 1.8, -7.5)
-scale = Vector3(18, 12, 0.20)
-mesh = SubResource("Box")
+[node name="BackWall" type="MeshInstance3D" parent="Backdrop" unique_id=907834502]
+transform = Transform3D(18, 0, 0, 0, 12, 0, 0, 0, 0.2, 0, 1.8, -7.5)
 material_override = SubResource("DarkBackdrop")
-
-[node name="ShelfStrokeA" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(0, 2.5, -7.30)
-scale = Vector3(13, 0.04, 0.08)
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="ShelfStrokeB" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(0, 0.2, -7.30)
-scale = Vector3(13, 0.04, 0.08)
+[node name="ShelfStrokeA" type="MeshInstance3D" parent="Backdrop" unique_id=1535482703]
+transform = Transform3D(13, 0, 0, 0, 0.04, 0, 0, 0, 0.08, 0, 2.5, -7.3)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameA1" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(-5.0, 2.9, -7.10)
-scale = Vector3(2.5, 0.07, 0.09)
+[node name="ShelfStrokeB" type="MeshInstance3D" parent="Backdrop" unique_id=996261647]
+transform = Transform3D(13, 0, 0, 0, 0.04, 0, 0, 0, 0.08, 0, 0.2, -7.3)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameA2" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(-5.0, 1.4, -7.10)
-scale = Vector3(2.5, 0.07, 0.09)
+[node name="FrameA1" type="MeshInstance3D" parent="Backdrop" unique_id=1732070667]
+transform = Transform3D(2.5, 0, 0, 0, 0.07, 0, 0, 0, 0.09, -5, 2.9, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameA3" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(-6.22, 2.15, -7.10)
-scale = Vector3(0.07, 1.5, 0.09)
+[node name="FrameA2" type="MeshInstance3D" parent="Backdrop" unique_id=880961682]
+transform = Transform3D(2.5, 0, 0, 0, 0.07, 0, 0, 0, 0.09, -5, 1.4, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameA4" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(-3.78, 2.15, -7.10)
-scale = Vector3(0.07, 1.5, 0.09)
+[node name="FrameA3" type="MeshInstance3D" parent="Backdrop" unique_id=1145731525]
+transform = Transform3D(0.07, 0, 0, 0, 1.5, 0, 0, 0, 0.09, -6.22, 2.15, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameB1" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(4.8, 1.9, -7.10)
-scale = Vector3(2.1, 0.07, 0.09)
+[node name="FrameA4" type="MeshInstance3D" parent="Backdrop" unique_id=723496765]
+transform = Transform3D(0.07, 0, 0, 0, 1.5, 0, 0, 0, 0.09, -3.78, 2.15, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameB2" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(4.8, 0.5, -7.10)
-scale = Vector3(2.1, 0.07, 0.09)
+[node name="FrameB1" type="MeshInstance3D" parent="Backdrop" unique_id=1435355400]
+transform = Transform3D(2.1, 0, 0, 0, 0.07, 0, 0, 0, 0.09, 4.8, 1.9, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameB3" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(3.78, 1.2, -7.10)
-scale = Vector3(0.07, 1.4, 0.09)
+[node name="FrameB2" type="MeshInstance3D" parent="Backdrop" unique_id=1077151537]
+transform = Transform3D(2.1, 0, 0, 0, 0.07, 0, 0, 0, 0.09, 4.8, 0.5, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="FrameB4" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(5.82, 1.2, -7.10)
-scale = Vector3(0.07, 1.4, 0.09)
+[node name="FrameB3" type="MeshInstance3D" parent="Backdrop" unique_id=865868251]
+transform = Transform3D(0.07, 0, 0, 0, 1.4, 0, 0, 0, 0.09, 3.78, 1.2, -7.1)
+material_override = SubResource("Metal")
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="Pedestal" type="MeshInstance3D" parent="Backdrop"]
-position = Vector3(0, -2.48, 0)
-scale = Vector3(8.3, 0.52, 6.1)
-mesh = SubResource("Sphere")
+[node name="FrameB4" type="MeshInstance3D" parent="Backdrop" unique_id=1358560713]
+transform = Transform3D(0.07, 0, 0, 0, 1.4, 0, 0, 0, 0.09, 5.82, 1.2, -7.1)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Backdrop" unique_id=76540532]
+transform = Transform3D(8.3, 0, 0, 0, 0.52, 0, 0, 0, 6.1, 0, -2.48, 0)
 material_override = SubResource("Pedestal")
+mesh = SubResource("Sphere")
 
-[node name="CubeRig" type="Node3D" parent="."]
+[node name="CubeRig" type="Node3D" parent="." unique_id=1264286190]
 
-[node name="Shell" type="Node3D" parent="CubeRig"]
+[node name="Shell" type="Node3D" parent="CubeRig" unique_id=1549288976]
 
-[node name="GlassFront" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, 0, 1.99)
-scale = Vector3(3.96, 3.96, 0.035)
-mesh = SubResource("Box")
+[node name="GlassFront" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=631246023]
+transform = Transform3D(3.96, 0, 0, 0, 3.96, 0, 0, 0, 0.035, 0, 0, 1.99)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="GlassBack" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, 0, -1.99)
-scale = Vector3(3.96, 3.96, 0.035)
 mesh = SubResource("Box")
+
+[node name="GlassBack" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1322813440]
+transform = Transform3D(3.96, 0, 0, 0, 3.96, 0, 0, 0, 0.035, 0, 0, -1.99)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="GlassRight" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(1.99, 0, 0)
-scale = Vector3(0.035, 3.96, 3.96)
 mesh = SubResource("Box")
+
+[node name="GlassRight" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1873727907]
+transform = Transform3D(0.035, 0, 0, 0, 3.96, 0, 0, 0, 3.96, 1.99, 0, 0)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="GlassLeft" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(-1.99, 0, 0)
-scale = Vector3(0.035, 3.96, 3.96)
 mesh = SubResource("Box")
+
+[node name="GlassLeft" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1345261795]
+transform = Transform3D(0.035, 0, 0, 0, 3.96, 0, 0, 0, 3.96, -1.99, 0, 0)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="GlassTop" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, 1.99, 0)
-scale = Vector3(3.96, 0.035, 3.96)
 mesh = SubResource("Box")
+
+[node name="GlassTop" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=158130870]
+transform = Transform3D(3.96, 0, 0, 0, 0.035, 0, 0, 0, 3.96, 0, 1.99, 0)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="GlassBottom" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, -1.99, 0)
-scale = Vector3(3.96, 0.035, 3.96)
 mesh = SubResource("Box")
+
+[node name="GlassBottom" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=2129503720]
+transform = Transform3D(3.96, 0, 0, 0, 0.035, 0, 0, 0, 3.96, 0, -1.99, 0)
 material_override = SubResource("Glass")
 cast_shadow = 0
-
-[node name="EdgeFrontTop" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, 2.02, 2.02)
-scale = Vector3(4.10, 0.10, 0.10)
 mesh = SubResource("Box")
+
+[node name="EdgeFrontTop" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1660429079]
+transform = Transform3D(4.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 2.02, 2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeFrontBottom" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, -2.02, 2.02)
-scale = Vector3(4.10, 0.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeFrontBottom" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1501948793]
+transform = Transform3D(4.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, -2.02, 2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeBackTop" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, 2.02, -2.02)
-scale = Vector3(4.10, 0.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeBackTop" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1581757032]
+transform = Transform3D(4.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 2.02, -2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeBackBottom" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(0, -2.02, -2.02)
-scale = Vector3(4.10, 0.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeBackBottom" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=432642068]
+transform = Transform3D(4.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, -2.02, -2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeLeftFront" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(-2.02, 0, 2.02)
-scale = Vector3(0.10, 4.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeLeftFront" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=482025496]
+transform = Transform3D(0.1, 0, 0, 0, 4.1, 0, 0, 0, 0.1, -2.02, 0, 2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeRightFront" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(2.02, 0, 2.02)
-scale = Vector3(0.10, 4.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeRightFront" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=692953911]
+transform = Transform3D(0.1, 0, 0, 0, 4.1, 0, 0, 0, 0.1, 2.02, 0, 2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeLeftBack" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(-2.02, 0, -2.02)
-scale = Vector3(0.10, 4.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeLeftBack" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1849978742]
+transform = Transform3D(0.1, 0, 0, 0, 4.1, 0, 0, 0, 0.1, -2.02, 0, -2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeRightBack" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(2.02, 0, -2.02)
-scale = Vector3(0.10, 4.10, 0.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeRightBack" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1222538418]
+transform = Transform3D(0.1, 0, 0, 0, 4.1, 0, 0, 0, 0.1, 2.02, 0, -2.02)
 material_override = SubResource("Metal")
-
-[node name="EdgeTopRight" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(2.02, 2.02, 0)
-scale = Vector3(0.10, 0.10, 4.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeTopRight" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=975087692]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 4.1, 2.02, 2.02, 0)
 material_override = SubResource("Metal")
-
-[node name="EdgeBottomRight" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(2.02, -2.02, 0)
-scale = Vector3(0.10, 0.10, 4.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeBottomRight" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1331797500]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 4.1, 2.02, -2.02, 0)
 material_override = SubResource("Metal")
-
-[node name="EdgeTopLeft" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(-2.02, 2.02, 0)
-scale = Vector3(0.10, 0.10, 4.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeTopLeft" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1740585414]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 4.1, -2.02, 2.02, 0)
 material_override = SubResource("Metal")
-
-[node name="EdgeBottomLeft" type="MeshInstance3D" parent="CubeRig/Shell"]
-position = Vector3(-2.02, -2.02, 0)
-scale = Vector3(0.10, 0.10, 4.10)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="EdgeBottomLeft" type="MeshInstance3D" parent="CubeRig/Shell" unique_id=1017616134]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 4.1, -2.02, -2.02, 0)
 material_override = SubResource("Metal")
-
-[node name="FrontWorld" type="Node3D" parent="CubeRig"]
-
-[node name="BackWall" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0, 0, 0.05)
-scale = Vector3(2.96, 2.94, 0.09)
+cast_shadow = 0
 mesh = SubResource("Box")
+
+[node name="FrontWorld" type="Node3D" parent="CubeRig" unique_id=411142786]
+
+[node name="BackWall" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1662595362]
+transform = Transform3D(2.96, 0, 0, 0, 2.94, 0, 0, 0, 0.09, 0, 0, -4)
 material_override = SubResource("WallCream")
-
-[node name="Floor" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0, -1.47, 1.03)
-scale = Vector3(2.96, 0.12, 1.96)
 mesh = SubResource("Box")
+
+[node name="Floor" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=109623859]
+transform = Transform3D(6, 0, 0, 0, 0.12, 0, 0, 0, 6, 0, -1.47, -1)
 material_override = SubResource("Wood")
-
-[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0, 1.47, 1.03)
-scale = Vector3(2.96, 0.08, 1.96)
 mesh = SubResource("Box")
-material_override = SubResource("WallCream")
 
-[node name="ReturnLeft" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-1.47, 0, 1.03)
-scale = Vector3(0.08, 2.94, 1.96)
+[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1326683572]
+transform = Transform3D(6, 0, 0, 0, 0.08, 0, 0, 0, 6, 0, 1.47, -1)
+material_override = SubResource("WallCream")
 mesh = SubResource("Box")
-material_override = SubResource("WallCream")
 
-[node name="ReturnRight" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.47, 0, 1.03)
-scale = Vector3(0.08, 2.94, 1.96)
-mesh = SubResource("Box")
-material_override = SubResource("WallCream")
-
-[node name="RoomLight" type="OmniLight3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.10, 0.78, 1.82)
+[node name="RoomLight" type="OmniLight3D" parent="CubeRig/FrontWorld" unique_id=460797114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.78, 1.82)
 light_color = Color(1, 0.76, 0.52, 1)
 light_energy = 1.35
 omni_range = 2.8
-shadow_enabled = false
 
-[node name="PosterFrame" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.48, 0.64, 0.28)
-scale = Vector3(0.88, 0.64, 0.045)
-mesh = SubResource("Box")
+[node name="PosterFrame" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=691234582]
+transform = Transform3D(0.88, 0, 0, 0, 0.64, 0, 0, 0, 0.045, 0.75, 0.64, -3.8)
 material_override = SubResource("Paper")
-
-[node name="PosterInset" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.48, 0.64, 0.32)
-scale = Vector3(0.70, 0.47, 0.035)
 mesh = SubResource("Box")
+
+[node name="PosterInset" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1697391949]
+transform = Transform3D(0.7, 0, 0, 0, 0.47, 0, 0, 0, 0.035, 0.75, 0.64, -3.74)
 material_override = SubResource("WallGreen")
-
-[node name="PosterMarkA" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.30, 0.76, 0.35)
-scale = Vector3(0.20, 0.08, 0.025)
 mesh = SubResource("Box")
+
+[node name="PosterMarkA" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=291875111]
+transform = Transform3D(0.2, 0, 0, 0, 0.08, 0, 0, 0, 0.025, 0.57, 0.76, -3.68)
 material_override = SubResource("Coral")
-
-[node name="PosterMarkB" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.55, 0.48, 0.35)
-scale = Vector3(0.12, 0.33, 0.025)
 mesh = SubResource("Box")
+
+[node name="PosterMarkB" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1891471151]
+transform = Transform3D(0.12, 0, 0, 0, 0.33, 0, 0, 0, 0.025, 0.82, 0.48, -3.68)
 material_override = SubResource("CoolGlow")
+mesh = SubResource("Box")
 
-[node name="PendantCord" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.08, 1.26, 1.38)
-scale = Vector3(0.035, 0.34, 0.035)
-mesh = SubResource("Cylinder")
+[node name="PendantCord" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1101235796]
+transform = Transform3D(0.035, 0, 0, 0, 0.34, 0, 0, 0, 0.035, -0.08, 1.26, 1.38)
 material_override = SubResource("Metal")
+mesh = SubResource("Cylinder")
 
-[node name="PendantShade" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.08, 1.07, 1.38)
-rotation_degrees = Vector3(0, 45, 0)
-scale = Vector3(0.36, 0.24, 0.36)
+[node name="PendantShade" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=2142478650]
+transform = Transform3D(0.25455844, 0, 0.25455844, 0, 0.24, 0, -0.25455844, 0, 0.25455844, -0.08, 1.07, 1.38)
+material_override = SubResource("Coral")
 mesh = SubResource("Cone")
-material_override = SubResource("Coral")
 
-[node name="PendantBulb" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.08, 0.96, 1.38)
-scale = Vector3(0.14, 0.18, 0.14)
+[node name="PendantBulb" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=931870763]
+transform = Transform3D(0.14, 0, 0, 0, 0.18, 0, 0, 0, 0.14, -0.08, 0.96, 1.38)
+material_override = SubResource("Glow")
 mesh = SubResource("Sphere")
-material_override = SubResource("Glow")
 
-[node name="FrontRug" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.15, -1.39, 1.57)
-scale = Vector3(1.42, 0.035, 0.52)
-mesh = SubResource("Box")
+[node name="FrontRug" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1890338347]
+transform = Transform3D(1.42, 0, 0, 0, 0.035, 0, 0, 0, 0.52, -0.15, -1.39, 1.57)
 material_override = SubResource("Coral")
-
-[node name="BookStackA" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.38, -0.55, 1.45)
-scale = Vector3(0.34, 0.04, 0.22)
 mesh = SubResource("Box")
+
+[node name="BookStackA" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=68731568]
+transform = Transform3D(0.34, 0, 0, 0, 0.04, 0, 0, 0, 0.22, 0.38, -0.55, 1.45)
 material_override = SubResource("Teal")
-
-[node name="BookStackB" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.41, -0.50, 1.45)
-rotation_degrees = Vector3(0, 8, 0)
-scale = Vector3(0.30, 0.04, 0.20)
 mesh = SubResource("Box")
-material_override = SubResource("Paper")
 
-[node name="RoundWindow" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.48, 0.44, 0.28)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.90, 0.90, 0.90)
+[node name="BookStackB" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1355351456]
+transform = Transform3D(0.29708043, 0, 0.027834622, 0, 0.04, 0, -0.041751932, 0, 0.19805361, 0.41, -0.5, 1.45)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="RoundWindow" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1503332923]
+transform = Transform3D(0.9, 0, 0, 0, -3.934025e-08, -0.9, 0, 0.9, -3.934025e-08, -0.9, 0.44, -3.8)
+material_override = SubResource("Paper")
 mesh = SubResource("Torus")
-material_override = SubResource("Paper")
 
-[node name="RoundWindowFill" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.48, 0.44, 0.34)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.64, 0.64, 0.64)
-mesh = SubResource("Cylinder")
+[node name="RoundWindowFill" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1687194968]
+transform = Transform3D(0.64, 0, 0, 0, -2.7975288e-08, -0.64, 0, 0.64, -2.7975288e-08, -0.9, 0.44, -3.74)
 material_override = SubResource("CoolGlow")
-
-[node name="Desk" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.05, -0.88, 1.47)
-scale = Vector3(1.28, 0.14, 0.42)
-mesh = SubResource("Box")
-material_override = SubResource("Wood")
-
-[node name="DeskLegL" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.55, -1.23, 1.47)
-scale = Vector3(0.12, 0.55, 0.12)
-mesh = SubResource("Box")
-material_override = SubResource("Metal")
-
-[node name="DeskLegR" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.47, -1.23, 1.47)
-scale = Vector3(0.12, 0.55, 0.12)
-mesh = SubResource("Box")
-material_override = SubResource("Metal")
-
-[node name="Typewriter" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.05, -0.71, 1.44)
-scale = Vector3(0.46, 0.23, 0.30)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="TypewriterKeyRow" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(-0.05, -0.56, 1.28)
-scale = Vector3(0.34, 0.04, 0.08)
-mesh = SubResource("Box")
-material_override = SubResource("Metal")
-
-[node name="ChairSeat" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.73, -1.03, 1.70)
-scale = Vector3(0.42, 0.10, 0.42)
-mesh = SubResource("Box")
-material_override = SubResource("Coral")
-
-[node name="ChairBack" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.73, -0.66, 1.48)
-scale = Vector3(0.42, 0.67, 0.10)
-mesh = SubResource("Box")
-material_override = SubResource("Coral")
-
-[node name="ChairLeg" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.73, -1.31, 1.70)
-scale = Vector3(0.10, 0.47, 0.10)
-mesh = SubResource("Box")
-material_override = SubResource("Metal")
-
-[node name="Shelf" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.16, 0.12, 1.36)
-scale = Vector3(0.56, 1.88, 0.18)
-mesh = SubResource("Box")
-material_override = SubResource("Wood")
-
-[node name="ShelfSlotA" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.16, 0.55, 1.25)
-scale = Vector3(0.44, 0.06, 0.20)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="ShelfSlotB" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.16, 0.02, 1.25)
-scale = Vector3(0.44, 0.06, 0.20)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="ShelfSlotC" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.16, -0.52, 1.25)
-scale = Vector3(0.44, 0.06, 0.20)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="BookA" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.06, 0.68, 1.17)
-scale = Vector3(0.10, 0.26, 0.16)
-mesh = SubResource("Box")
-material_override = SubResource("Coral")
-
-[node name="BookB" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(1.20, 0.64, 1.17)
-scale = Vector3(0.08, 0.20, 0.16)
-mesh = SubResource("Box")
-material_override = SubResource("Teal")
-
-[node name="BridgeFootFront" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.58, -0.60, 1.65)
-scale = Vector3(0.54, 0.12, 0.40)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="BridgeStepFront" type="MeshInstance3D" parent="CubeRig/FrontWorld"]
-position = Vector3(0.80, -0.40, 1.58)
-rotation_degrees = Vector3(0, -18, 0)
-scale = Vector3(0.48, 0.12, 0.36)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="RightWorld" type="Node3D" parent="CubeRig"]
-
-[node name="BackWall" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(0.05, 0, 0)
-scale = Vector3(0.09, 2.94, 2.96)
-mesh = SubResource("Box")
-material_override = SubResource("WallGreen")
-
-[node name="Floor" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.03, -1.47, 0)
-scale = Vector3(1.96, 0.12, 2.96)
-mesh = SubResource("Box")
-material_override = SubResource("Wood")
-
-[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.03, 1.47, 0)
-scale = Vector3(1.96, 0.08, 2.96)
-mesh = SubResource("Box")
-material_override = SubResource("WallGreen")
-
-[node name="ReturnFront" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.03, 0, 1.47)
-scale = Vector3(1.96, 2.94, 0.08)
-mesh = SubResource("Box")
-material_override = SubResource("WallGreen")
-
-[node name="ReturnBack" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.03, 0, -1.47)
-scale = Vector3(1.96, 2.94, 0.08)
-mesh = SubResource("Box")
-material_override = SubResource("WallGreen")
-
-[node name="MachineBody" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.30, -0.35, -0.58)
-scale = Vector3(0.38, 1.66, 1.24)
-mesh = SubResource("Box")
-material_override = SubResource("Teal")
-
-[node name="MachinePanel" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.08, -0.08, -0.58)
-scale = Vector3(0.08, 0.70, 0.90)
-mesh = SubResource("Box")
-material_override = SubResource("Metal")
-
-[node name="MachineLight" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.02, 0.20, -0.36)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.16, 0.05, 0.16)
 mesh = SubResource("Cylinder")
+
+[node name="Desk" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=529205531]
+transform = Transform3D(1.28, 0, 0, 0, 0.14, 0, 0, 0, 0.42, -0.05, -0.88, 1.47)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="DeskLegL" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1603306140]
+transform = Transform3D(0.12, 0, 0, 0, 0.55, 0, 0, 0, 0.12, -0.55, -1.23, 1.47)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="DeskLegR" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1555242512]
+transform = Transform3D(0.12, 0, 0, 0, 0.55, 0, 0, 0, 0.12, 0.47, -1.23, 1.47)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="Typewriter" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1993189210]
+transform = Transform3D(0.46, 0, 0, 0, 0.23, 0, 0, 0, 0.3, -0.05, -0.71, 1.44)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="TypewriterKeyRow" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1906162652]
+transform = Transform3D(0.34, 0, 0, 0, 0.04, 0, 0, 0, 0.08, -0.05, -0.56, 1.28)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="ChairSeat" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1466884656]
+transform = Transform3D(0.42, 0, 0, 0, 0.1, 0, 0, 0, 0.42, 0.73, -1.03, 1.7)
+material_override = SubResource("Coral")
+mesh = SubResource("Box")
+
+[node name="ChairBack" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1787724264]
+transform = Transform3D(0.42, 0, 0, 0, 0.67, 0, 0, 0, 0.1, 0.73, -0.66, 1.48)
+material_override = SubResource("Coral")
+mesh = SubResource("Box")
+
+[node name="ChairLeg" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1027339303]
+transform = Transform3D(0.1, 0, 0, 0, 0.47, 0, 0, 0, 0.1, 0.73, -1.31, 1.7)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="Shelf" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=946278881]
+transform = Transform3D(0.56, 0, 0, 0, 1.88, 0, 0, 0, 0.18, 1.16, 0.12, 1.36)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="ShelfSlotA" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1706456775]
+transform = Transform3D(0.44, 0, 0, 0, 0.06, 0, 0, 0, 0.2, 1.16, 0.55, 1.25)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="ShelfSlotB" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1885732451]
+transform = Transform3D(0.44, 0, 0, 0, 0.06, 0, 0, 0, 0.2, 1.16, 0.02, 1.25)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="ShelfSlotC" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=2045919282]
+transform = Transform3D(0.44, 0, 0, 0, 0.06, 0, 0, 0, 0.2, 1.16, -0.52, 1.25)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="BookA" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1784271468]
+transform = Transform3D(0.1, 0, 0, 0, 0.26, 0, 0, 0, 0.16, 1.06, 0.68, 1.17)
+material_override = SubResource("Coral")
+mesh = SubResource("Box")
+
+[node name="BookB" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=1010789342]
+transform = Transform3D(0.08, 0, 0, 0, 0.2, 0, 0, 0, 0.16, 1.2, 0.64, 1.17)
+material_override = SubResource("Teal")
+mesh = SubResource("Box")
+
+[node name="BridgeFootFront" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=500828194]
+transform = Transform3D(0.54, 0, 0, 0, 0.12, 0, 0, 0, 0.4, 0.58, -0.6, 1.65)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="BridgeStepFront" type="MeshInstance3D" parent="CubeRig/FrontWorld" unique_id=966774442]
+transform = Transform3D(0.45650712, 0, -0.111246124, 0, 0.12, 0, 0.14832816, 0, 0.34238037, 0.8, -0.4, 1.58)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="RightWorld" type="Node3D" parent="CubeRig" unique_id=1414624063]
+
+[node name="BackWall" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=694287060]
+transform = Transform3D(0.09, 0, 0, 0, 2.94, 0, 0, 0, 2.96, -4, 0, 0)
+material_override = SubResource("WallGreen")
+mesh = SubResource("Box")
+
+[node name="Floor" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1491180696]
+transform = Transform3D(6, 0, 0, 0, 0.12, 0, 0, 0, 6, -1, -1.47, 0)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1412992091]
+transform = Transform3D(6, 0, 0, 0, 0.08, 0, 0, 0, 6, -1, 1.47, 0)
+material_override = SubResource("WallGreen")
+mesh = SubResource("Box")
+
+[node name="MachineBody" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1966871692]
+transform = Transform3D(0.38, 0, 0, 0, 1.66, 0, 0, 0, 1.24, 1.3, -0.35, -0.58)
+material_override = SubResource("Teal")
+mesh = SubResource("Box")
+
+[node name="MachinePanel" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=2075770358]
+transform = Transform3D(0.08, 0, 0, 0, 0.7, 0, 0, 0, 0.9, 1.08, -0.08, -0.58)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="MachineLight" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1902368922]
+transform = Transform3D(-6.993822e-09, -0.05, 0, 0.16, -2.1855695e-09, 0, 0, 0, 0.16, 1.02, 0.2, -0.36)
 material_override = SubResource("Glow")
+mesh = SubResource("Cylinder")
 
-[node name="Gear" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.08, 0.25, 0.55)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.58, 0.58, 0.58)
+[node name="Gear" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1268100078]
+transform = Transform3D(-2.5352605e-08, -0.58, 0, 0.58, -2.5352605e-08, 0, 0, 0, 0.58, 1.08, 0.25, 0.55)
+material_override = SubResource("Brass")
 mesh = SubResource("Torus")
-material_override = SubResource("Brass")
 
-[node name="PipeA" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.08, 1.00, 0.72)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.12, 1.18, 0.12)
+[node name="PipeA" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=975070015]
+transform = Transform3D(-5.2453664e-09, -1.18, 0, 0.12, -5.1579438e-08, 0, 0, 0, 0.12, 1.08, 1, 0.72)
+material_override = SubResource("Brass")
 mesh = SubResource("Cylinder")
-material_override = SubResource("Brass")
 
-[node name="PipeB" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.08, 0.52, 0.05)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.12, 1.42, 0.12)
+[node name="PipeB" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=815236436]
+transform = Transform3D(0.12, 0, 0, 0, -6.207017e-08, -0.12, 0, 1.42, -5.2453664e-09, 1.08, 0.52, 0.05)
+material_override = SubResource("Brass")
 mesh = SubResource("Cylinder")
-material_override = SubResource("Brass")
 
-[node name="CrateA" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.28, -1.15, 1.02)
-scale = Vector3(0.62, 0.45, 0.58)
-mesh = SubResource("Box")
+[node name="CrateA" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1467189181]
+transform = Transform3D(0.62, 0, 0, 0, 0.45, 0, 0, 0, 0.58, 1.28, -1.15, 1.02)
 material_override = SubResource("Wood")
-
-[node name="CrateB" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.28, -0.74, 1.02)
-scale = Vector3(0.48, 0.36, 0.48)
 mesh = SubResource("Box")
+
+[node name="CrateB" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1700372208]
+transform = Transform3D(0.48, 0, 0, 0, 0.36, 0, 0, 0, 0.48, 1.28, -0.74, 1.02)
 material_override = SubResource("Coral")
-
-[node name="BridgeFootRight" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.65, -0.60, 0.68)
-scale = Vector3(0.40, 0.12, 0.54)
 mesh = SubResource("Box")
-material_override = SubResource("Paper")
 
-[node name="BridgeStepRight" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.58, -0.40, 0.90)
-rotation_degrees = Vector3(0, 18, 0)
-scale = Vector3(0.36, 0.12, 0.48)
+[node name="BridgeFootRight" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=241697531]
+transform = Transform3D(0.4, 0, 0, 0, 0.12, 0, 0, 0, 0.54, 1.65, -0.6, 0.68)
+material_override = SubResource("Paper")
 mesh = SubResource("Box")
-material_override = SubResource("Paper")
 
-[node name="RoomLight" type="OmniLight3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.82, 0.72, 0.05)
+[node name="BridgeStepRight" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1245973856]
+transform = Transform3D(0.34238037, 0, 0.14832816, 0, 0.12, 0, -0.111246124, 0, 0.45650712, 1.58, -0.4, 0.9)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="RoomLight" type="OmniLight3D" parent="CubeRig/RightWorld" unique_id=1735590399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82, 0.72, 0.05)
 light_color = Color(0.72, 0.88, 0.75, 1)
 light_energy = 1.55
 omni_range = 2.8
-shadow_enabled = false
 
-[node name="BackPanelA" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(0.28, 0.52, -0.58)
-scale = Vector3(0.045, 0.62, 0.78)
-mesh = SubResource("Box")
+[node name="BackPanelA" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=637037575]
+transform = Transform3D(0.045, 0, 0, 0, 0.62, 0, 0, 0, 0.78, -3.8, 0.52, -0.58)
 material_override = SubResource("Paper")
-
-[node name="BackPanelB" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(0.28, -0.33, -0.58)
-scale = Vector3(0.045, 0.52, 0.78)
 mesh = SubResource("Box")
+
+[node name="BackPanelB" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1732867736]
+transform = Transform3D(0.045, 0, 0, 0, 0.52, 0, 0, 0, 0.78, -3.8, -0.33, -0.58)
 material_override = SubResource("Coral")
+mesh = SubResource("Box")
 
-[node name="ControlDotA" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(0.34, 0.62, -0.42)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.09, 0.03, 0.09)
-mesh = SubResource("Cylinder")
+[node name="ControlDotA" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=847959328]
+transform = Transform3D(-3.934025e-09, -0.03, 0, 0.09, -1.3113416e-09, 0, 0, 0, 0.09, -3.74, 0.62, -0.42)
 material_override = SubResource("Glow")
-
-[node name="ControlDotB" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(0.34, 0.62, -0.20)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.09, 0.03, 0.09)
 mesh = SubResource("Cylinder")
+
+[node name="ControlDotB" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=484473753]
+transform = Transform3D(-3.934025e-09, -0.03, 0, 0.09, -1.3113416e-09, 0, 0, 0, 0.09, -3.74, 0.62, -0.2)
 material_override = SubResource("CoolGlow")
+mesh = SubResource("Cylinder")
 
-[node name="Workbench" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.42, -0.98, -0.74)
-scale = Vector3(0.42, 0.14, 1.40)
-mesh = SubResource("Box")
+[node name="Workbench" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=521800272]
+transform = Transform3D(0.42, 0, 0, 0, 0.14, 0, 0, 0, 1.4, 1.42, -0.98, -0.74)
 material_override = SubResource("Wood")
-
-[node name="ToolBox" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.27, -0.80, -0.84)
-scale = Vector3(0.34, 0.24, 0.42)
 mesh = SubResource("Box")
+
+[node name="ToolBox" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=18038636]
+transform = Transform3D(0.34, 0, 0, 0, 0.24, 0, 0, 0, 0.42, 1.27, -0.8, -0.84)
 material_override = SubResource("Metal")
-
-[node name="RightRug" type="MeshInstance3D" parent="CubeRig/RightWorld"]
-position = Vector3(1.54, -1.39, 0.28)
-scale = Vector3(0.48, 0.03, 1.16)
 mesh = SubResource("Box")
+
+[node name="RightRug" type="MeshInstance3D" parent="CubeRig/RightWorld" unique_id=1887021066]
+transform = Transform3D(0.48, 0, 0, 0, 0.03, 0, 0, 0, 1.16, 1.54, -1.39, 0.28)
 material_override = SubResource("Teal")
-
-[node name="BackWorld" type="Node3D" parent="CubeRig"]
-
-[node name="BackWall" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0, 0, 0.05)
-scale = Vector3(2.96, 2.94, 0.09)
 mesh = SubResource("Box")
+
+[node name="BackWorld" type="Node3D" parent="CubeRig" unique_id=685953385]
+
+[node name="BackWall" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1784176262]
+transform = Transform3D(2.96, 0, 0, 0, 2.94, 0, 0, 0, 0.09, 0, 0, 4)
 material_override = SubResource("WallBlue")
-
-[node name="Floor" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0, -1.47, -1.03)
-scale = Vector3(2.96, 0.12, 1.96)
 mesh = SubResource("Box")
+
+[node name="Floor" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=183095452]
+transform = Transform3D(6, 0, 0, 0, 0.12, 0, 0, 0, 6, 0, -1.47, 1)
 material_override = SubResource("Wood")
-
-[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0, 1.47, -1.03)
-scale = Vector3(2.96, 0.08, 1.96)
 mesh = SubResource("Box")
+
+[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=171945249]
+transform = Transform3D(6, 0, 0, 0, 0.08, 0, 0, 0, 6, 0, 1.47, 1)
 material_override = SubResource("WallBlue")
-
-[node name="ReturnLeft" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-1.47, 0, -1.03)
-scale = Vector3(0.08, 2.94, 1.96)
 mesh = SubResource("Box")
-material_override = SubResource("WallBlue")
 
-[node name="ReturnRight" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(1.47, 0, -1.03)
-scale = Vector3(0.08, 2.94, 1.96)
-mesh = SubResource("Box")
-material_override = SubResource("WallBlue")
-
-[node name="BedFrame" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-0.70, -1.12, -1.38)
-scale = Vector3(1.34, 0.22, 0.62)
-mesh = SubResource("Box")
+[node name="BedFrame" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=2013037694]
+transform = Transform3D(1.34, 0, 0, 0, 0.22, 0, 0, 0, 0.62, -0.7, -1.12, -1.38)
 material_override = SubResource("Wood")
-
-[node name="Bed" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-0.70, -0.93, -1.38)
-scale = Vector3(1.20, 0.20, 0.52)
 mesh = SubResource("Box")
+
+[node name="Bed" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1322250657]
+transform = Transform3D(1.2, 0, 0, 0, 0.2, 0, 0, 0, 0.52, -0.7, -0.93, -1.38)
 material_override = SubResource("Paper")
-
-[node name="Pillow" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-1.03, -0.78, -1.38)
-scale = Vector3(0.36, 0.16, 0.42)
 mesh = SubResource("Box")
+
+[node name="Pillow" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=527847001]
+transform = Transform3D(0.36, 0, 0, 0, 0.16, 0, 0, 0, 0.42, -1.03, -0.78, -1.38)
 material_override = SubResource("Coral")
-
-[node name="Nightstand" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.18, -1.26, -1.30)
-scale = Vector3(0.42, 0.58, 0.40)
 mesh = SubResource("Box")
-material_override = SubResource("Wood")
 
-[node name="NightLamp" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.18, -0.74, -1.30)
-scale = Vector3(0.18, 0.30, 0.18)
-mesh = SubResource("Sphere")
+[node name="Nightstand" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1409413600]
+transform = Transform3D(0.42, 0, 0, 0, 0.58, 0, 0, 0, 0.4, 0.18, -1.26, -1.3)
+material_override = SubResource("Wood")
+mesh = SubResource("Box")
+
+[node name="NightLamp" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=878992266]
+transform = Transform3D(0.18, 0, 0, 0, 0.3, 0, 0, 0, 0.18, 0.18, -0.74, -1.3)
 material_override = SubResource("Glow")
+mesh = SubResource("Sphere")
 
-[node name="BackWindow" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.75, 0.35, -0.24)
-scale = Vector3(1.05, 1.05, 0.06)
-mesh = SubResource("Box")
+[node name="BackWindow" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1212585215]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 0.06, 0.75, 0.35, 3.78)
 material_override = SubResource("Paper")
-
-[node name="BackWindowGlow" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.75, 0.35, -0.29)
-scale = Vector3(0.76, 0.76, 0.04)
 mesh = SubResource("Box")
+
+[node name="BackWindowGlow" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1534838999]
+transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.04, 0.75, 0.35, 3.72)
 material_override = SubResource("CoolGlow")
-
-[node name="Train" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.72, -1.08, -1.38)
-scale = Vector3(0.48, 0.28, 0.28)
 mesh = SubResource("Box")
+
+[node name="Train" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=2016238811]
+transform = Transform3D(0.48, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0.72, -1.08, -1.38)
 material_override = SubResource("Coral")
+mesh = SubResource("Box")
 
-[node name="TrainWheelA" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.54, -1.26, -1.22)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.16, 0.10, 0.16)
-mesh = SubResource("Cylinder")
+[node name="TrainWheelA" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1436012241]
+transform = Transform3D(0.16, 0, 0, 0, -4.371139e-09, -0.16, 0, 0.1, -6.993822e-09, 0.54, -1.26, -1.22)
 material_override = SubResource("Metal")
-
-[node name="TrainWheelB" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.90, -1.26, -1.22)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.16, 0.10, 0.16)
 mesh = SubResource("Cylinder")
-material_override = SubResource("Metal")
 
-[node name="RoomLight" type="OmniLight3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.10, 0.78, -1.82)
+[node name="TrainWheelB" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=150319986]
+transform = Transform3D(0.16, 0, 0, 0, -4.371139e-09, -0.16, 0, 0.1, -6.993822e-09, 0.9, -1.26, -1.22)
+material_override = SubResource("Metal")
+mesh = SubResource("Cylinder")
+
+[node name="RoomLight" type="OmniLight3D" parent="CubeRig/BackWorld" unique_id=1482766040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.78, -1.82)
 light_color = Color(0.63, 0.76, 0.94, 1)
 light_energy = 1.45
 omni_range = 2.8
-shadow_enabled = false
 
-[node name="WallPicture" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-0.38, 0.50, -0.24)
-scale = Vector3(0.72, 0.54, 0.04)
-mesh = SubResource("Box")
+[node name="WallPicture" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=738643095]
+transform = Transform3D(0.72, 0, 0, 0, 0.54, 0, 0, 0, 0.04, -0.38, 0.5, 3.78)
 material_override = SubResource("Paper")
-
-[node name="WallPictureInset" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(-0.38, 0.50, -0.29)
-scale = Vector3(0.56, 0.39, 0.03)
 mesh = SubResource("Box")
+
+[node name="WallPictureInset" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1363210612]
+transform = Transform3D(0.56, 0, 0, 0, 0.39, 0, 0, 0, 0.03, -0.38, 0.5, 3.72)
 material_override = SubResource("Coral")
-
-[node name="BackRug" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.00, -1.39, -1.51)
-scale = Vector3(1.72, 0.03, 0.54)
 mesh = SubResource("Box")
+
+[node name="BackRug" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1759838201]
+transform = Transform3D(1.72, 0, 0, 0, 0.03, 0, 0, 0, 0.54, 0, -1.39, -1.51)
 material_override = SubResource("Teal")
-
-[node name="ToyBlockA" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.75, -1.28, -1.36)
-scale = Vector3(0.22, 0.22, 0.22)
 mesh = SubResource("Box")
+
+[node name="ToyBlockA" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=1626905019]
+transform = Transform3D(0.22, 0, 0, 0, 0.22, 0, 0, 0, 0.22, 0.75, -1.28, -1.36)
 material_override = SubResource("Paper")
-
-[node name="ToyBlockB" type="MeshInstance3D" parent="CubeRig/BackWorld"]
-position = Vector3(0.97, -1.18, -1.36)
-rotation_degrees = Vector3(0, 18, 0)
-scale = Vector3(0.18, 0.18, 0.18)
 mesh = SubResource("Box")
+
+[node name="ToyBlockB" type="MeshInstance3D" parent="CubeRig/BackWorld" unique_id=443125860]
+transform = Transform3D(0.17119019, 0, 0.055623062, 0, 0.18, 0, -0.055623062, 0, 0.17119019, 0.97, -1.18, -1.36)
 material_override = SubResource("Coral")
-
-[node name="LeftWorld" type="Node3D" parent="CubeRig"]
-
-[node name="BackWall" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-0.05, 0, 0)
-scale = Vector3(0.09, 2.94, 2.96)
 mesh = SubResource("Box")
+
+[node name="LeftWorld" type="Node3D" parent="CubeRig" unique_id=1445049998]
+
+[node name="BackWall" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1025142528]
+transform = Transform3D(0.09, 0, 0, 0, 2.94, 0, 0, 0, 2.96, 4, 0, 0)
 material_override = SubResource("WallRose")
-
-[node name="Floor" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.03, -1.47, 0)
-scale = Vector3(1.96, 0.12, 2.96)
 mesh = SubResource("Box")
+
+[node name="Floor" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1472872517]
+transform = Transform3D(6, 0, 0, 0, 0.12, 0, 0, 0, 6, 1, -1.47, 0)
 material_override = SubResource("Wood")
-
-[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.03, 1.47, 0)
-scale = Vector3(1.96, 0.08, 2.96)
 mesh = SubResource("Box")
-material_override = SubResource("WallRose")
 
-[node name="ReturnFront" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.03, 0, 1.47)
-scale = Vector3(1.96, 2.94, 0.08)
+[node name="Ceiling" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1573448628]
+transform = Transform3D(6, 0, 0, 0, 0.08, 0, 0, 0, 6, 1, 1.47, 0)
+material_override = SubResource("WallRose")
 mesh = SubResource("Box")
-material_override = SubResource("WallRose")
 
-[node name="ReturnBack" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.03, 0, -1.47)
-scale = Vector3(1.96, 2.94, 0.08)
-mesh = SubResource("Box")
-material_override = SubResource("WallRose")
-
-[node name="GreenhouseFrame" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-0.28, 0.25, -0.52)
-rotation_degrees = Vector3(0, 0, 90)
-scale = Vector3(0.72, 0.72, 0.72)
-mesh = SubResource("Torus")
+[node name="GreenhouseFrame" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=515766113]
+transform = Transform3D(-3.14722e-08, -0.72, 0, 0.72, -3.14722e-08, 0, 0, 0, 0.72, 3.8, 0.25, -0.52)
 material_override = SubResource("Paper")
+mesh = SubResource("Torus")
 
-[node name="PlanterA" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.36, -0.95, 0.58)
-scale = Vector3(0.60, 0.55, 0.78)
-mesh = SubResource("Box")
+[node name="PlanterA" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=520078800]
+transform = Transform3D(0.6, 0, 0, 0, 0.55, 0, 0, 0, 0.78, -1.36, -0.95, 0.58)
 material_override = SubResource("Teal")
-
-[node name="PlantStem" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.36, -0.40, 0.58)
-scale = Vector3(0.10, 0.78, 0.10)
-mesh = SubResource("Cylinder")
-material_override = SubResource("Moss")
-
-[node name="PlantCrown" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.36, 0.07, 0.58)
-scale = Vector3(0.56, 0.56, 0.56)
-mesh = SubResource("Sphere")
-material_override = SubResource("Moss")
-
-[node name="SourceBox" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.38, -0.45, 1.10)
-scale = Vector3(0.34, 0.54, 0.54)
 mesh = SubResource("Box")
-material_override = SubResource("Metal")
 
-[node name="SourceLamp" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.20, 0.05, 1.10)
-scale = Vector3(0.27, 0.27, 0.27)
+[node name="PlantStem" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1201016502]
+transform = Transform3D(0.1, 0, 0, 0, 0.78, 0, 0, 0, 0.1, -1.36, -0.4, 0.58)
+material_override = SubResource("Moss")
+mesh = SubResource("Cylinder")
+
+[node name="PlantCrown" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=2046737954]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, -1.36, 0.07, 0.58)
+material_override = SubResource("Moss")
 mesh = SubResource("Sphere")
-material_override = SubResource("Glow")
 
-[node name="RoomLight" type="OmniLight3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.82, 0.72, 0.10)
+[node name="SourceBox" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1570369178]
+transform = Transform3D(0.34, 0, 0, 0, 0.54, 0, 0, 0, 0.54, -1.38, -0.45, 1.1)
+material_override = SubResource("Metal")
+mesh = SubResource("Box")
+
+[node name="SourceLamp" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1376296152]
+transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, -1.2, 0.05, 1.1)
+material_override = SubResource("Glow")
+mesh = SubResource("Sphere")
+
+[node name="RoomLight" type="OmniLight3D" parent="CubeRig/LeftWorld" unique_id=1761006272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 0.72, 0.1)
 light_color = Color(1, 0.68, 0.54, 1)
 light_energy = 1.45
 omni_range = 2.8
-shadow_enabled = false
 
-[node name="LeftRug" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.54, -1.39, 0.10)
-scale = Vector3(0.48, 0.03, 1.35)
-mesh = SubResource("Box")
+[node name="LeftRug" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1273419258]
+transform = Transform3D(0.48, 0, 0, 0, 0.03, 0, 0, 0, 1.35, -1.54, -1.39, 0.1)
 material_override = SubResource("Moss")
+mesh = SubResource("Box")
 
-[node name="PotA" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.34, -0.98, -0.42)
-scale = Vector3(0.32, 0.42, 0.32)
-mesh = SubResource("Cylinder")
+[node name="PotA" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=448605068]
+transform = Transform3D(0.32, 0, 0, 0, 0.42, 0, 0, 0, 0.32, -1.34, -0.98, -0.42)
 material_override = SubResource("Coral")
-
-[node name="PotB" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.34, -1.10, -0.06)
-scale = Vector3(0.24, 0.30, 0.24)
 mesh = SubResource("Cylinder")
+
+[node name="PotB" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=1898498378]
+transform = Transform3D(0.24, 0, 0, 0, 0.3, 0, 0, 0, 0.24, -1.34, -1.1, -0.06)
 material_override = SubResource("Paper")
+mesh = SubResource("Cylinder")
 
-[node name="SproutA" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.34, -0.64, -0.42)
-scale = Vector3(0.38, 0.38, 0.30)
-mesh = SubResource("Sphere")
+[node name="SproutA" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=2142856511]
+transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.3, -1.34, -0.64, -0.42)
 material_override = SubResource("Moss")
-
-[node name="SproutB" type="MeshInstance3D" parent="CubeRig/LeftWorld"]
-position = Vector3(-1.34, -0.84, -0.06)
-scale = Vector3(0.28, 0.28, 0.24)
 mesh = SubResource("Sphere")
+
+[node name="SproutB" type="MeshInstance3D" parent="CubeRig/LeftWorld" unique_id=549824126]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.24, -1.34, -0.84, -0.06)
 material_override = SubResource("Moss")
+mesh = SubResource("Sphere")
 
-[node name="TopWorld" type="Node3D" parent="CubeRig"]
+[node name="TopWorld" type="Node3D" parent="CubeRig" unique_id=792005311]
 
-[node name="TopFloor" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(0, 0.05, 0)
-scale = Vector3(2.96, 0.09, 2.96)
-mesh = SubResource("Box")
+[node name="TopFloor" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=602971328]
+transform = Transform3D(6, 0, 0, 0, 0.09, 0, 0, 0, 6, 0, -4, 0)
 material_override = SubResource("WallCream")
-
-[node name="TopRug" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(0.25, 0.13, 0.08)
-scale = Vector3(1.55, 0.04, 1.25)
 mesh = SubResource("Box")
+
+[node name="TopRug" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=270302261]
+transform = Transform3D(1.55, 0, 0, 0, 0.04, 0, 0, 0, 1.25, 0.25, -3.9, 0.08)
 material_override = SubResource("Coral")
-
-[node name="TopTable" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(-0.88, 0.26, -0.74)
-scale = Vector3(0.66, 0.34, 0.58)
 mesh = SubResource("Box")
+
+[node name="TopTable" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1922530345]
+transform = Transform3D(0.66, 0, 0, 0, 0.34, 0, 0, 0, 0.58, -0.88, -3.76, -0.74)
 material_override = SubResource("Wood")
-
-[node name="TopTableTop" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(-0.88, 0.47, -0.74)
-scale = Vector3(0.86, 0.08, 0.72)
 mesh = SubResource("Box")
+
+[node name="TopTableTop" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=196849900]
+transform = Transform3D(0.86, 0, 0, 0, 0.08, 0, 0, 0, 0.72, -0.88, -3.55, -0.74)
 material_override = SubResource("Paper")
-
-[node name="TopBook" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(-0.88, 0.54, -0.74)
-rotation_degrees = Vector3(0, 22, 0)
-scale = Vector3(0.42, 0.04, 0.30)
 mesh = SubResource("Box")
-material_override = SubResource("Coral")
 
-[node name="TopLampPole" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(0.98, 0.39, -0.92)
-scale = Vector3(0.07, 0.66, 0.07)
-mesh = SubResource("Cylinder")
+[node name="TopBook" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1790344242]
+transform = Transform3D(0.3894172, 0, 0.11238198, 0, 0.04, 0, -0.15733476, 0, 0.27815518, -0.88, -3.48, -0.74)
+material_override = SubResource("Coral")
+mesh = SubResource("Box")
+
+[node name="TopLampPole" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1254378539]
+transform = Transform3D(0.07, 0, 0, 0, 0.66, 0, 0, 0, 0.07, 0.98, -3.61, -0.92)
 material_override = SubResource("Metal")
+mesh = SubResource("Cylinder")
 
-[node name="TopLampShade" type="MeshInstance3D" parent="CubeRig/TopWorld"]
-position = Vector3(0.98, 0.73, -0.92)
-rotation_degrees = Vector3(0, 45, 0)
-scale = Vector3(0.50, 0.30, 0.50)
-mesh = SubResource("Cone")
+[node name="TopLampShade" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1071408664]
+transform = Transform3D(0.35355338, 0, 0.35355338, 0, 0.3, 0, -0.35355338, 0, 0.35355338, 0.98, -3.27, -0.92)
 material_override = SubResource("Coral")
+mesh = SubResource("Cone")
 
-[node name="BottomWorld" type="Node3D" parent="CubeRig"]
+[node name="TopBackWall" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=2064186528]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 0.09, 0, -1, -4)
+material_override = SubResource("StandardMaterial3D_7krfd")
+mesh = SubResource("BoxMesh_ljbvo")
 
-[node name="BottomCeiling" type="MeshInstance3D" parent="CubeRig/BottomWorld"]
-position = Vector3(0, -0.05, 0)
-scale = Vector3(2.96, 0.09, 2.96)
-mesh = SubResource("Box")
+[node name="TopLeftWall" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=976477489]
+transform = Transform3D(0.09, 0, 0, 0, 6, 0, 0, 0, 6, -4, -1, 0)
+material_override = SubResource("StandardMaterial3D_8xmhw")
+mesh = SubResource("BoxMesh_ce8up")
+
+[node name="TopRightWall" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=61283041]
+transform = Transform3D(0.09, 0, 0, 0, 6, 0, 0, 0, 6, 4, -1, 0)
+material_override = SubResource("StandardMaterial3D_wqcfp")
+mesh = SubResource("BoxMesh_kyh4s")
+
+[node name="TopFrontWall" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=752876281]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 0.09, 0, -1, 4)
+material_override = SubResource("StandardMaterial3D_0ryv4")
+mesh = SubResource("BoxMesh_yehse")
+
+[node name="TopMapFrame" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=218046214]
+transform = Transform3D(2.15, 0, 0, 0, 1.52, 0, 0, 0, 0.05, -0.25, -1.05, -3.89)
+material_override = SubResource("StandardMaterial3D_ttjae")
+mesh = SubResource("BoxMesh_3rcpc")
+
+[node name="TopMapInset" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1046461042]
+transform = Transform3D(1.92, 0, 0, 0, 1.3, 0, 0, 0, 0.025, -0.25, -1.05, -3.845)
+material_override = SubResource("StandardMaterial3D_ioj80")
+mesh = SubResource("BoxMesh_exfmc")
+
+[node name="TopMapOrbit" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1521275771]
+transform = Transform3D(0.72, 0, 0, 0, -3.14722e-08, -0.72, 0, 0.72, -3.14722e-08, -0.25, -1.02, -3.8)
+material_override = SubResource("StandardMaterial3D_wkxdb")
+mesh = SubResource("TorusMesh_li0v2")
+
+[node name="TopCabinetBody" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=878005351]
+transform = Transform3D(0.82, 0, 0, 0, 1.25, 0, 0, 0, 0.65, 2.55, -3.35, -3.54)
+material_override = SubResource("StandardMaterial3D_4uve2")
+mesh = SubResource("BoxMesh_uifuf")
+
+[node name="TopCabinetHandle" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1764114618]
+transform = Transform3D(0.13, 0, 0, 0, 0.06, 0, 0, 0, 0.035, 2.55, -3.25, -3.2)
+material_override = SubResource("StandardMaterial3D_bryel")
+mesh = SubResource("BoxMesh_qe1aa")
+
+[node name="TopChairSeat" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1648093842]
+transform = Transform3D(0.8, 0, 0, 0, 0.22, 0, 0, 0, 0.75, 2.05, -3.57, 1.25)
+material_override = SubResource("StandardMaterial3D_3prtb")
+mesh = SubResource("BoxMesh_0e7vo")
+
+[node name="TopChairBack" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=931889119]
+transform = Transform3D(0.8, 0, 0, 0, 0.92, 0, 0, 0, 0.18, 2.05, -3, 1.59)
+material_override = SubResource("StandardMaterial3D_uljjs")
+mesh = SubResource("BoxMesh_mq1wl")
+
+[node name="TopPendantCord" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=333683911]
+transform = Transform3D(0.03, 0, 0, 0, 1.2, 0, 0, 0, 0.03, 1.25, 0.8, 1)
+material_override = SubResource("StandardMaterial3D_3s1kl")
+mesh = SubResource("BoxMesh_2bi01")
+
+[node name="TopPendantShade" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1998308023]
+transform = Transform3D(0.55, 0, 0, 0, 0.36, 0, 0, 0, 0.55, 1.25, 0.1, 1)
+material_override = SubResource("StandardMaterial3D_2t5dc")
+mesh = SubResource("CylinderMesh_ni2vy")
+
+[node name="TopPendantBulb" type="MeshInstance3D" parent="CubeRig/TopWorld" unique_id=1862710428]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 1.25, -0.04, 1)
+material_override = SubResource("StandardMaterial3D_idtt5")
+mesh = SubResource("SphereMesh_x1ip4")
+
+[node name="TopPendantLight" type="OmniLight3D" parent="CubeRig/TopWorld" unique_id=406248981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, -0.28, 1)
+light_color = Color(1, 0.827451, 0.6039216, 1)
+light_energy = 1.35
+omni_range = 4.2
+
+[node name="BottomWorld" type="Node3D" parent="CubeRig" unique_id=777945826]
+visible = false
+
+[node name="BottomCeiling" type="MeshInstance3D" parent="CubeRig/BottomWorld" unique_id=1148183506]
+transform = Transform3D(2.96, 0, 0, 0, 0.09, 0, 0, 0, 2.96, 0, -0.05, 0)
 material_override = SubResource("WallBlue")
+mesh = SubResource("Box")
 
-[node name="RootA" type="MeshInstance3D" parent="CubeRig/BottomWorld"]
-position = Vector3(-0.58, -1.28, 0.10)
-rotation_degrees = Vector3(0, 0, 78)
-scale = Vector3(0.12, 1.18, 0.12)
-mesh = SubResource("Cylinder")
+[node name="RootA" type="MeshInstance3D" parent="CubeRig/BottomWorld" unique_id=1132175528]
+transform = Transform3D(0.024949398, -1.1542141, 0, 0.11737771, 0.24533574, 0, 0, 0, 0.12, -0.58, -1.28, 0.1)
 material_override = SubResource("Moss")
-
-[node name="RootB" type="MeshInstance3D" parent="CubeRig/BottomWorld"]
-position = Vector3(0.50, -1.28, -0.40)
-rotation_degrees = Vector3(16, 0, -68)
-scale = Vector3(0.10, 1.02, 0.10)
 mesh = SubResource("Cylinder")
+
+[node name="RootB" type="MeshInstance3D" parent="CubeRig/BottomWorld" unique_id=398862539]
+transform = Transform3D(0.037460666, 0.9457275, 0, -0.08912664, 0.3672969, -0.027563736, -0.025556652, 0.10532069, 0.09612617, 0.5, -1.28, -0.4)
 material_override = SubResource("Moss")
+mesh = SubResource("Cylinder")
 
-[node name="BottomFish" type="MeshInstance3D" parent="CubeRig/BottomWorld"]
-position = Vector3(0.10, -1.42, 0.62)
-scale = Vector3(0.16, 0.08, 0.34)
-mesh = SubResource("Sphere")
+[node name="BottomFish" type="MeshInstance3D" parent="CubeRig/BottomWorld" unique_id=1942378092]
+transform = Transform3D(0.16, 0, 0, 0, 0.08, 0, 0, 0, 0.34, 0.1, -1.42, 0.62)
 material_override = SubResource("CoolGlow")
-
-[node name="Markers" type="Node3D" parent="CubeRig"]
-
-[node name="BridgeProbeA" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(0.91, -0.30, 1.55)
-
-[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeProbeA"]
-scale = Vector3(0.11, 0.11, 0.11)
 mesh = SubResource("Sphere")
+
+[node name="Markers" type="Node3D" parent="CubeRig" unique_id=910775703]
+
+[node name="BridgeProbeA" type="Marker3D" parent="CubeRig/Markers" unique_id=442831716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, -0.3, 1.55)
+
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeProbeA" unique_id=2021402802]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0, 0)
 material_override = SubResource("Glow")
-
-[node name="BridgeProbeB" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(1.55, -0.30, 0.91)
-
-[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeProbeB"]
-scale = Vector3(0.11, 0.11, 0.11)
 mesh = SubResource("Sphere")
+
+[node name="BridgeProbeB" type="Marker3D" parent="CubeRig/Markers" unique_id=1680965722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, -0.3, 0.91)
+
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeProbeB" unique_id=1479751251]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0, 0)
 material_override = SubResource("Glow")
-
-[node name="BridgeGuideA" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(1.12, -0.10, 1.50)
-
-[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeGuideA"]
-scale = Vector3(0.07, 0.07, 0.07)
 mesh = SubResource("Sphere")
+
+[node name="BridgeGuideA" type="Marker3D" parent="CubeRig/Markers" unique_id=1057525453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, -0.1, 1.5)
+
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeGuideA" unique_id=724388645]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0, 0)
 material_override = SubResource("CoolGlow")
-
-[node name="BridgeGuideB" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(1.14, -0.15, 1.40)
-
-[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeGuideB"]
-scale = Vector3(0.07, 0.07, 0.07)
 mesh = SubResource("Sphere")
+
+[node name="BridgeGuideB" type="Marker3D" parent="CubeRig/Markers" unique_id=1766190917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, -0.15, 1.4)
+
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/BridgeGuideB" unique_id=1245754648]
+transform = Transform3D(0.07, 0, 0, 0, 0.07, 0, 0, 0, 0.07, 0, 0, 0)
 material_override = SubResource("CoolGlow")
+mesh = SubResource("Sphere")
 
-[node name="BeamSource" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(-1.20, 0.05, 1.10)
-
-[node name="BeamTarget" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(0, -0.22, -1.33)
-
-[node name="BeamGuideTarget" type="Marker3D" parent="CubeRig/Markers"]
-position = Vector3(-0.47, 0.22, -1.31)
-
-[node name="GuideMark" type="MeshInstance3D" parent="CubeRig/Markers/BeamGuideTarget"]
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.14, 0.14, 0.14)
-mesh = SubResource("Torus")
-material_override = SubResource("CoolGlow")
-
-[node name="Mechanisms" type="Node3D" parent="CubeRig"]
-
-[node name="BridgeAssembly" type="Node3D" parent="CubeRig/Mechanisms"]
+[node name="RuneEchoA" type="Marker3D" parent="CubeRig/Markers" unique_id=1353560059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2579, 0.1291, 3.3403)
 visible = false
 
-[node name="Bridge01" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly"]
-position = Vector3(1.00, -0.28, 1.44)
-rotation_degrees = Vector3(0, -45, 0)
-scale = Vector3(0.28, 0.10, 0.28)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/RuneEchoA" unique_id=1324686739]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ljbvo")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_8xmhw")
 
-[node name="Bridge02" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly"]
-position = Vector3(1.12, -0.26, 1.32)
-rotation_degrees = Vector3(0, -45, 0)
-scale = Vector3(0.28, 0.10, 0.28)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="Bridge03" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly"]
-position = Vector3(1.24, -0.24, 1.20)
-rotation_degrees = Vector3(0, -45, 0)
-scale = Vector3(0.28, 0.10, 0.28)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="Bridge04" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly"]
-position = Vector3(1.36, -0.22, 1.08)
-rotation_degrees = Vector3(0, -45, 0)
-scale = Vector3(0.28, 0.10, 0.28)
-mesh = SubResource("Box")
-material_override = SubResource("Paper")
-
-[node name="BridgeGlow" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly"]
-position = Vector3(1.18, -0.16, 1.26)
-rotation_degrees = Vector3(0, -45, 0)
-scale = Vector3(0.70, 0.035, 0.06)
-mesh = SubResource("Box")
-material_override = SubResource("Glow")
-
-[node name="MoonFacing" type="Node3D" parent="CubeRig/Mechanisms"]
-position = Vector3(0, 1.34, 0)
-
-[node name="MoonOrbit" type="Node3D" parent="CubeRig/Mechanisms/MoonFacing"]
-
-[node name="OrbitRing" type="MeshInstance3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit"]
-scale = Vector3(2.12, 0.16, 2.12)
-mesh = SubResource("Torus")
-material_override = SubResource("Brass")
-
-[node name="Moon" type="Node3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit"]
-position = Vector3(1.02, 0.06, 0)
-
-[node name="MoonBody" type="MeshInstance3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit/Moon"]
-scale = Vector3(0.27, 0.27, 0.27)
-mesh = SubResource("Sphere")
-material_override = SubResource("CoolGlow")
-
-[node name="MoonHalo" type="MeshInstance3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit/Moon"]
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.68, 0.68, 0.68)
-mesh = SubResource("Torus")
-material_override = SubResource("Glow")
-
-[node name="MoonGuide" type="Marker3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit/Moon"]
-position = Vector3(0.22, 0.08, 0)
-
-[node name="GuideSpark" type="MeshInstance3D" parent="CubeRig/Mechanisms/MoonFacing/MoonOrbit/Moon/MoonGuide"]
-scale = Vector3(0.07, 0.07, 0.07)
-mesh = SubResource("Sphere")
-material_override = SubResource("CoolGlow")
-
-[node name="LightBeam" type="Node3D" parent="CubeRig/Mechanisms"]
+[node name="RuneEchoB" type="Marker3D" parent="CubeRig/Markers" unique_id=1197360013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9083, 1.1621, 1.0351)
 visible = false
 
-[node name="Pillar" type="MeshInstance3D" parent="CubeRig/Mechanisms/LightBeam"]
-scale = Vector3(0.14, 3.0, 0.14)
-mesh = SubResource("Cylinder")
-material_override = SubResource("Beam")
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/RuneEchoB" unique_id=493535475]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ce8up")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_wqcfp")
 
-[node name="FinalGate" type="Node3D" parent="CubeRig/Mechanisms"]
-position = Vector3(0, -0.22, -1.34)
+[node name="RuneEchoC" type="Marker3D" parent="CubeRig/Markers" unique_id=520512265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3189, -0.1338, -3.2113)
+visible = false
 
-[node name="FrameLeft" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(-0.55, 0, 0)
-scale = Vector3(0.11, 1.22, 0.11)
-mesh = SubResource("Box")
-material_override = SubResource("Brass")
+[node name="Spark" type="MeshInstance3D" parent="CubeRig/Markers/RuneEchoC" unique_id=612172848]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_kyh4s")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_0ryv4")
 
-[node name="FrameRight" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(0.55, 0, 0)
-scale = Vector3(0.11, 1.22, 0.11)
-mesh = SubResource("Box")
-material_override = SubResource("Brass")
+[node name="Mechanisms" type="Node3D" parent="CubeRig" unique_id=193816217]
 
-[node name="FrameTop" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(0, 0.60, 0)
-scale = Vector3(1.20, 0.11, 0.11)
-mesh = SubResource("Box")
-material_override = SubResource("Brass")
+[node name="BridgeAssembly" type="Node3D" parent="CubeRig/Mechanisms" unique_id=235305871]
+visible = false
 
-[node name="LeftDoor" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(-0.24, 0, -0.04)
-scale = Vector3(0.45, 1.05, 0.06)
-mesh = SubResource("Box")
+[node name="Bridge01" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly" unique_id=1658999251]
+transform = Transform3D(0.1979899, 0, -0.1979899, 0, 0.1, 0, 0.1979899, 0, 0.1979899, 1, -0.28, 1.44)
 material_override = SubResource("Paper")
-
-[node name="RightDoor" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(0.24, 0, -0.04)
-scale = Vector3(0.45, 1.05, 0.06)
 mesh = SubResource("Box")
-material_override = SubResource("Paper")
 
-[node name="Rune" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate"]
-position = Vector3(0, 0.02, 0.09)
-rotation_degrees = Vector3(90, 0, 0)
-scale = Vector3(0.27, 0.27, 0.27)
+[node name="Bridge02" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly" unique_id=1824249310]
+transform = Transform3D(0.1979899, 0, -0.1979899, 0, 0.1, 0, 0.1979899, 0, 0.1979899, 1.12, -0.26, 1.32)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="Bridge03" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly" unique_id=932358376]
+transform = Transform3D(0.1979899, 0, -0.1979899, 0, 0.1, 0, 0.1979899, 0, 0.1979899, 1.24, -0.24, 1.2)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="Bridge04" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly" unique_id=1548863740]
+transform = Transform3D(0.1979899, 0, -0.1979899, 0, 0.1, 0, 0.1979899, 0, 0.1979899, 1.36, -0.22, 1.08)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="BridgeGlow" type="MeshInstance3D" parent="CubeRig/Mechanisms/BridgeAssembly" unique_id=6320586]
+transform = Transform3D(0.49497473, 0, -0.042426404, 0, 0.035, 0, 0.49497473, 0, 0.042426404, 1.18, -0.16, 1.26)
+material_override = SubResource("Glow")
+mesh = SubResource("Box")
+
+[node name="FinalGate" type="Node3D" parent="CubeRig/Mechanisms" unique_id=1617523317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, -1.34)
+
+[node name="FrameLeft" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=634582258]
+transform = Transform3D(0.11, 0, 0, 0, 1.22, 0, 0, 0, 0.11, -0.55, 0, 0)
+material_override = SubResource("Brass")
+mesh = SubResource("Box")
+
+[node name="FrameRight" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=1313144428]
+transform = Transform3D(0.11, 0, 0, 0, 1.22, 0, 0, 0, 0.11, 0.55, 0, 0)
+material_override = SubResource("Brass")
+mesh = SubResource("Box")
+
+[node name="FrameTop" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=1998515215]
+transform = Transform3D(1.2, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0.6, 0)
+material_override = SubResource("Brass")
+mesh = SubResource("Box")
+
+[node name="LeftDoor" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=1034828843]
+transform = Transform3D(0.45, 0, 0, 0, 1.05, 0, 0, 0, 0.06, -0.24, 0, -0.04)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="RightDoor" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=2038358911]
+transform = Transform3D(0.45, 0, 0, 0, 1.05, 0, 0, 0, 0.06, 0.24, 0, -0.04)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="Rune" type="MeshInstance3D" parent="CubeRig/Mechanisms/FinalGate" unique_id=88082422]
+transform = Transform3D(0.27, 0, 0, 0, -1.1802075e-08, -0.27, 0, 0.27, -1.1802075e-08, 0, 0.02, 0.09)
+material_override = SubResource("Glow")
 mesh = SubResource("Torus")
+
+[node name="PaperBird" type="Node3D" parent="CubeRig/Mechanisms" unique_id=1728844006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, -1.48)
+
+[node name="Body" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird" unique_id=1859050021]
+transform = Transform3D(0.22, 0, 0, 0, 0.1, 0, 0, 0, 0.3, 0, 0, 0)
 material_override = SubResource("Glow")
-
-[node name="PaperBird" type="Node3D" parent="CubeRig/Mechanisms"]
-position = Vector3(0, -0.24, -1.48)
-
-[node name="Body" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird"]
-scale = Vector3(0.22, 0.10, 0.30)
 mesh = SubResource("Sphere")
-material_override = SubResource("Glow")
 
-[node name="WingLeft" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird"]
-position = Vector3(-0.27, 0.03, 0)
-rotation_degrees = Vector3(0, 0, 17)
-scale = Vector3(0.56, 0.035, 0.26)
-mesh = SubResource("Box")
+[node name="WingLeft" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird" unique_id=174849295]
+transform = Transform3D(0.5355307, -0.010233009, 0, 0.16372815, 0.033470668, 0, 0, 0, 0.26, -0.27, 0.03, 0)
 material_override = SubResource("Paper")
-
-[node name="WingRight" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird"]
-position = Vector3(0.27, 0.03, 0)
-rotation_degrees = Vector3(0, 0, -17)
-scale = Vector3(0.56, 0.035, 0.26)
 mesh = SubResource("Box")
-material_override = SubResource("Paper")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="WingRight" type="MeshInstance3D" parent="CubeRig/Mechanisms/PaperBird" unique_id=1023612835]
+transform = Transform3D(0.5355307, 0.010233009, 0, -0.16372815, 0.033470668, 0, 0, 0, 0.26, 0.27, 0.03, 0)
+material_override = SubResource("Paper")
+mesh = SubResource("Box")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=351007019]
 script = ExtResource("2_hud")
