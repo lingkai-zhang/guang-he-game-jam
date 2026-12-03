@@ -5,7 +5,7 @@ signal scene_ready
 enum Phase {
 	INTRO,
 	RETURN_BRIDGE,
-	FIND_RUNES,
+	REPAIR_LAMP,
 	FINISHED,
 }
 
@@ -21,7 +21,7 @@ enum Phase {
 @export_category("Puzzle tuning")
 @export_range(8.0, 90.0, 1.0) var bridge_tolerance_pixels := 20.0
 @export_range(8.0, 90.0, 1.0) var guide_tolerance_pixels := 12.0
-@export_range(6.0, 45.0, 1.0) var rune_echo_tolerance_pixels := 18.0
+@export_range(6.0, 45.0, 1.0) var lamp_alignment_tolerance_pixels := 20.0
 @export_range(40.0, 180.0, 1.0) var click_tolerance_pixels := 105.0
 @export_range(0.0, 60.0, 1.0) var idle_hint_seconds := 24.0
 
@@ -41,9 +41,12 @@ enum Phase {
 @onready var bridge_spark_b: MeshInstance3D = $CubeRig/Markers/BridgeProbeB/Spark
 @onready var bridge_guide_spark_a: MeshInstance3D = $CubeRig/Markers/BridgeGuideA/Spark
 @onready var bridge_guide_spark_b: MeshInstance3D = $CubeRig/Markers/BridgeGuideB/Spark
-@onready var rune_echo_a: Marker3D = $CubeRig/Markers/RuneEchoA
-@onready var rune_echo_b: Marker3D = $CubeRig/Markers/RuneEchoB
-@onready var rune_echo_c: Marker3D = $CubeRig/Markers/RuneEchoC
+@onready var lamp_bridge_tip: Marker3D = $CubeRig/FrontWorld/LampBridgeTip
+@onready var lamp_socket: Marker3D = $CubeRig/RightWorld/LampSocket
+@onready var lamp_bridge_glow: MeshInstance3D = $CubeRig/FrontWorld/LampBridgeTip/Glow
+@onready var lamp_socket_glow: MeshInstance3D = $CubeRig/RightWorld/LampSocket/Glow
+@onready var lamp_bulb_glow: MeshInstance3D = $CubeRig/RightWorld/DeskLamp/BulbGlow
+@onready var desk_lamp_light: OmniLight3D = $CubeRig/RightWorld/DeskLamp/DeskLampLight
 @onready var hud = $HUD
 
 var phase := Phase.INTRO
@@ -51,14 +54,9 @@ var busy := false
 var bridge_locked := false
 var bridge_ready := false
 var bridge_distance := 1000.0
-var runes_found := 0
-
-var _rune_nodes: Array[MeshInstance3D] = []
-var _rune_scales: Array[Vector3] = []
-var _rune_active: Array[bool] = [false, false, false]
-var _rune_ready: Array[bool] = [false, false, false]
-var _rune_echoes: Array[Marker3D] = []
-var _rune_echo_sparks: Array[MeshInstance3D] = []
+var lamp_ready := false
+var lamp_solved := false
+var lamp_distance := 1000.0
 var _yaw_target := deg_to_rad(44.0)
 var _pitch_target := deg_to_rad(30.0)
 var _yaw_current := _yaw_target
@@ -87,17 +85,11 @@ func _ready() -> void:
 	bridge_assembly.visible = false
 	paper_bird.visible = false
 	_base_bird_position = paper_bird.position
-	_rune_nodes = [
-		$CubeRig/FrontWorld/Typewriter,
-		$CubeRig/RightWorld/Gear,
-		$CubeRig/BackWorld/Train,
-	]
-	_rune_echoes = [rune_echo_a, rune_echo_b, rune_echo_c]
-	for echo in _rune_echoes:
-		echo.visible = false
-		_rune_echo_sparks.append(echo.get_node("Spark"))
+	lamp_bridge_glow.visible = false
+	lamp_socket_glow.visible = false
+	lamp_bulb_glow.visible = false
+	desk_lamp_light.light_energy = 0.0
 	_setup_stencil_windows()
-	_setup_runes()
 	hud.build()
 	hud.start_pressed.connect(_start)
 	hud.hint_pressed.connect(_show_hint)
@@ -118,13 +110,13 @@ func _process(delta: float) -> void:
 
 	if phase == Phase.RETURN_BRIDGE and not busy:
 		_update_bridge_state()
-	elif phase == Phase.FIND_RUNES and not busy:
-		_update_rune_echoes()
+	elif phase == Phase.REPAIR_LAMP and not busy:
+		_update_lamp_state()
 
-	if phase in [Phase.RETURN_BRIDGE, Phase.FIND_RUNES] and not busy:
+	if phase in [Phase.RETURN_BRIDGE, Phase.REPAIR_LAMP] and not busy:
 		_update_hover_cursor()
 
-	if _seconds_since_action > idle_hint_seconds and phase in [Phase.RETURN_BRIDGE, Phase.FIND_RUNES]:
+	if _seconds_since_action > idle_hint_seconds and phase in [Phase.RETURN_BRIDGE, Phase.REPAIR_LAMP]:
 		_show_hint()
 		_seconds_since_action = 0.0
 
@@ -215,18 +207,15 @@ func _try_click(screen_position: Vector2) -> void:
 			_solve_bridge()
 			return
 
-	if phase == Phase.FIND_RUNES:
-		for i in _rune_nodes.size():
-			if _rune_active[i] or not _rune_is_facing_camera(i):
-				continue
-			var screen_point := camera.unproject_position(_rune_nodes[i].global_position)
-			if screen_position.distance_to(screen_point) <= click_tolerance_pixels:
-				if _rune_ready[i]:
-					_activate_rune(i)
-				else:
-					_sfx.block()
-					hud.show_toast("机关还没有回应。让铜色机关与青色回声在画面中重合。", 2.8)
-				return
+	if phase == Phase.REPAIR_LAMP:
+		var lamp_point := camera.unproject_position(lamp_socket.global_position)
+		if screen_position.distance_to(lamp_point) <= click_tolerance_pixels:
+			if lamp_ready:
+				_activate_lamp()
+			else:
+				_sfx.block()
+				hud.show_toast("灯臂还是断的。让手术室的机械臂从画面里补进缺口。", 3.0)
+			return
 
 	_sfx.block()
 
@@ -281,85 +270,59 @@ func _solve_bridge() -> void:
 			tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_property(child, "scale", original_scale, 0.55)
 	await get_tree().create_timer(1.45).timeout
-	phase = Phase.FIND_RUNES
+	phase = Phase.REPAIR_LAMP
 	busy = false
 	_seconds_since_action = 0.0
 	hud.release_resonance()
-	_update_rune_hud()
-	hud.show_toast("桥连上了。让铜色机关与青色回声重合，门印才会醒来。", 4.2)
+	_update_lamp_hud()
+	hud.show_toast("桥连上了。书桌上的台灯还缺一截灯臂。", 4.0)
 
 
-func _setup_runes() -> void:
-	for rune in _rune_nodes:
-		_rune_scales.append(rune.scale)
-		var material := rune.material_override.duplicate() as BaseMaterial3D
-		material.albedo_color = Color("#795530")
-		material.emission_enabled = true
-		material.emission = Color("#a56528")
-		material.emission_energy_multiplier = 0.35
-		rune.material_override = material
-
-
-func _activate_rune(index: int) -> void:
-	if _rune_active[index] or busy:
-		return
-	_rune_active[index] = true
-	runes_found += 1
-	_seconds_since_action = 0.0
-	var rune := _rune_nodes[index]
-	var material := rune.material_override.duplicate() as BaseMaterial3D
-	material.albedo_color = Color("#ffd477")
-	material.emission_enabled = true
-	material.emission = Color("#ffc14f")
-	material.emission_energy_multiplier = 4.0
-	rune.material_override = material
-	_rune_ready[index] = false
-	_rune_echoes[index].visible = false
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(rune, "scale", _rune_scales[index] * 1.35, 0.22)
-	tween.tween_property(rune, "scale", _rune_scales[index], 0.38)
-	_sfx.shard()
-	_update_rune_hud()
-	if runes_found >= 3:
-		_open_gate()
-
-
-func _update_rune_hud() -> void:
+func _update_lamp_hud() -> void:
 	hud.set_chapter(
-		"第二折  ·  门印",
-		"让三枚旧印记找到彼此的影子。",
-		"已唤醒 %d / 3  ·  转动视界，让机关与青色回声重合后再点击" % runes_found
+		"第二折  ·  借臂",
+		"让手术室的机械臂补上书桌台灯的断口。",
+		"转动视界，让两截灯臂在画面中接合，然后点击台灯"
 	)
-	hud.show_toast("印记亮起：%d / 3" % runes_found, 2.2)
 
 
-func _update_rune_echoes() -> void:
-	var nearest_distance := 1000.0
-	var any_ready := false
-	for i in _rune_nodes.size():
-		if _rune_active[i] or not _rune_is_facing_camera(i):
-			_rune_ready[i] = false
-			_rune_echoes[i].visible = false
-			continue
-
-		_rune_echoes[i].visible = true
-		var distance := _projected_distance(_rune_nodes[i], _rune_echoes[i])
-		nearest_distance = minf(nearest_distance, distance)
-		_rune_ready[i] = distance <= rune_echo_tolerance_pixels
-		any_ready = any_ready or _rune_ready[i]
-		var closeness := clampf(1.0 - distance / 240.0, 0.0, 1.0)
-		var pulse := 1.0 + sin(_elapsed * 4.8 + i * 1.7) * 0.13 * closeness
-		var spark := _rune_echo_sparks[i]
-		var base_scale: Vector3 = spark.get_meta("base_scale", spark.scale)
-		spark.scale = base_scale * pulse
-
-	var closeness := clampf(1.0 - nearest_distance / 240.0, 0.0, 1.0)
+func _update_lamp_state() -> void:
+	var both_windows_visible := camera.global_position.z > 4.0 and camera.global_position.x > 4.0
+	lamp_distance = _projected_distance(lamp_bridge_tip, lamp_socket)
+	lamp_ready = both_windows_visible and lamp_distance <= lamp_alignment_tolerance_pixels
+	var closeness := clampf(1.0 - lamp_distance / 260.0, 0.0, 1.0)
+	if not both_windows_visible:
+		closeness = minf(closeness, 0.35)
+	lamp_bridge_glow.visible = closeness > 0.74
+	lamp_socket_glow.visible = closeness > 0.74
+	var pulse := 1.0 + sin(_elapsed * 5.0) * 0.15 * closeness
+	var bridge_base: Vector3 = lamp_bridge_glow.get_meta("base_scale", lamp_bridge_glow.scale)
+	var socket_base: Vector3 = lamp_socket_glow.get_meta("base_scale", lamp_socket_glow.scale)
+	lamp_bridge_glow.scale = bridge_base * pulse
+	lamp_socket_glow.scale = socket_base * pulse
 	hud.set_resonance(
 		closeness,
-		any_ready,
-		"回声重合 · 点击机关" if any_ready else "让铜色机关与青色回声重合"
+		lamp_ready,
+		"断臂接上了 · 点击台灯" if lamp_ready else "让手术机械臂补上台灯断臂"
 	)
+
+
+func _activate_lamp() -> void:
+	if busy or lamp_solved:
+		return
+	lamp_solved = true
+	busy = true
+	_sfx.door()
+	hud.lock_resonance()
+	lamp_bulb_glow.visible = true
+	desk_lamp_light.light_energy = 1.55
+	var glow_tween := create_tween()
+	glow_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	glow_tween.tween_property(lamp_bulb_glow, "scale", Vector3.ONE * 0.28, 0.35)
+	hud.show_toast("灯光亮了。书桌和手术室原来共用一个夜晚。", 3.4)
+	await get_tree().create_timer(1.1).timeout
+	busy = false
+	_open_gate()
 
 
 func _open_gate() -> void:
@@ -367,7 +330,7 @@ func _open_gate() -> void:
 		return
 	busy = true
 	_sfx.win()
-	hud.show_toast("三道印记连成了一条路。", 2.8)
+	hud.show_toast("台灯照亮了门后的路。", 2.8)
 	await get_tree().create_timer(0.65).timeout
 	var left_end := gate_left.position + Vector3(-0.72, 0.0, 0.0)
 	var right_end := gate_right.position + Vector3(0.72, 0.0, 0.0)
@@ -396,17 +359,6 @@ func _open_gate() -> void:
 	hud.show_complete()
 
 
-func _rune_is_facing_camera(index: int) -> bool:
-	match index:
-		0:
-			return camera.global_position.z > 5.0
-		1:
-			return camera.global_position.x > 5.0
-		2:
-			return camera.global_position.z < -5.0
-	return false
-
-
 func _update_hover_cursor() -> void:
 	if _pointer_active:
 		return
@@ -415,13 +367,10 @@ func _update_hover_cursor() -> void:
 		var a := camera.unproject_position(bridge_probe_a.global_position)
 		var b := camera.unproject_position(bridge_probe_b.global_position)
 		hovering = _hover_position.distance_to(a.lerp(b, 0.5)) <= click_tolerance_pixels
-	elif phase == Phase.FIND_RUNES:
-		for i in _rune_nodes.size():
-			if _rune_active[i] or not _rune_is_facing_camera(i):
-				continue
-			if _hover_position.distance_to(camera.unproject_position(_rune_nodes[i].global_position)) <= click_tolerance_pixels:
-				hovering = true
-				break
+	elif phase == Phase.REPAIR_LAMP:
+		hovering = _hover_position.distance_to(
+			camera.unproject_position(lamp_socket.global_position)
+		) <= click_tolerance_pixels
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if hovering else Input.CURSOR_ARROW)
 
 
@@ -444,10 +393,8 @@ func _animate_world() -> void:
 		bridge_assembly.position.y = 0.0
 	if is_instance_valid(gate_rune):
 		gate_rune.rotation.y = sin(_elapsed * 0.8) * 0.08
-	for i in _rune_nodes.size():
-		if _rune_active[i]:
-			var pulse := 1.0 + sin(_elapsed * 3.2 + i) * 0.06
-			_rune_nodes[i].scale = _rune_scales[i] * pulse
+	if lamp_solved:
+		desk_lamp_light.light_energy = 1.45 + sin(_elapsed * 2.4) * 0.08
 
 
 func _reset_view() -> void:
@@ -482,11 +429,11 @@ func _show_hint() -> void:
 			hud.show_toast("快到了。让四个发光点两两重合，再点击接缝。")
 		else:
 			hud.show_toast("慢慢绕着立方体转向侧面，留意桥两端的金色接点。")
-	elif phase == Phase.FIND_RUNES:
-		if runes_found == 0:
-			hud.show_toast("机关会被窗口遮住，青色回声不会。先让两者在屏幕上合成一个点。")
+	elif phase == Phase.REPAIR_LAMP:
+		if lamp_distance < 120.0:
+			hud.show_toast("快接上了。让机械臂末端和台灯断口在屏幕里重合。")
 		else:
-			hud.show_toast("还差 %d 枚。继续转动视界，寻找下一枚铜色机关与青色回声。" % (3 - runes_found))
+			hud.show_toast("把视线转到正面与右侧之间，寻找手术室机械臂投进书桌房间的位置。")
 
 
 func _apply_static_glow() -> void:
@@ -494,8 +441,8 @@ func _apply_static_glow() -> void:
 	bridge_spark_b.set_meta("base_scale", bridge_spark_b.scale)
 	bridge_guide_spark_a.set_meta("base_scale", bridge_guide_spark_a.scale)
 	bridge_guide_spark_b.set_meta("base_scale", bridge_guide_spark_b.scale)
-	for spark in _rune_echo_sparks:
-		spark.set_meta("base_scale", spark.scale)
+	lamp_bridge_glow.set_meta("base_scale", lamp_bridge_glow.scale)
+	lamp_socket_glow.set_meta("base_scale", lamp_socket_glow.scale)
 	for child in bridge_assembly.get_children():
 		if child is MeshInstance3D:
 			child.set_meta("original_scale", child.scale)

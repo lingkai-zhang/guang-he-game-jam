@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bdotanpvhpi2g"]
+
+[resource]
+albedo_color = Color(1, 0.89411765, 0.68235296, 1)
+roughness = 0.28
+emission_enabled = true
+emission = Color(1, 0.72156864, 0.36078432, 1)
+emission_energy_multiplier = 3.4

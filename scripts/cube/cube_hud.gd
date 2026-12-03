@@ -266,7 +266,7 @@ func _build_game_overlay() -> void:
 	_game.add_child(_control_hint)
 
 	var build_label := Label.new()
-	build_label.text = "BUILD 10"
+	build_label.text = "BUILD 11"
 	build_label.anchor_left = 1.0
 	build_label.anchor_right = 1.0
 	build_label.anchor_top = 1.0
