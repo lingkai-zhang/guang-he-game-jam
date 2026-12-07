@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c30b01pqr5oof" path="res://scripts/player/player_motor.gd" id="2_dqkch"]
 [ext_resource type="Script" uid="uid://bjvr5e1quyt4n" path="res://scripts/player/back_action_handler.gd" id="3_qlg0r"]
 [ext_resource type="SpriteFrames" uid="uid://caggl6x20sllr" path="res://pixels/player_idle_frames.tres" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://b8playeranim01" path="res://scripts/player/player_sprite.gd" id="5_psprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
 size = Vector2(28, 56)
@@ -29,3 +30,4 @@ position = Vector2(0, -29)
 sprite_frames = ExtResource("4_dqkch")
 animation = &"idle"
 autoplay = "idle"
+script = ExtResource("5_psprite")

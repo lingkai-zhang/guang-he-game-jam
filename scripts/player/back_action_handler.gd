@@ -25,6 +25,8 @@ func _run_back_sequence() -> void:
 
 	var back_direction: int = -player.forward_direction
 	player.face_direction(back_direction)
+	if player.visual.has_method("play_down"):
+		player.visual.play_down()
 
 	await get_tree().create_timer(0.04).timeout
 
@@ -34,6 +36,10 @@ func _run_back_sequence() -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(player, "position:x", step_target, step_duration)
 	await tween.finished
+
+	var sprite: AnimatedSprite2D = player.visual
+	if sprite.animation == &"down" and sprite.is_playing():
+		await sprite.animation_finished
 
 	player.die()
 

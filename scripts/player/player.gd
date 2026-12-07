@@ -6,7 +6,7 @@ signal respawned
 @export var forward_direction: int = 1
 @export var respawn_invulnerability: float = 0.35
 
-@onready var visual: Node2D = $Visual
+@onready var visual: AnimatedSprite2D = $Visual
 @onready var motor: Node = $PlayerMotor
 
 var control_enabled: bool = false
@@ -64,6 +64,8 @@ func respawn_at(world_position: Vector2) -> void:
 	is_dead = false
 	_invulnerability_left = respawn_invulnerability
 	control_enabled = false
+	if visual.has_method("reset_to_idle"):
+		visual.reset_to_idle()
 	visual.modulate.a = 0.0
 	face_direction(forward_direction)
 
