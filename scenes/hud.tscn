@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bd7xrxj1vd3ff"]
+
+[ext_resource type="Script" uid="uid://d31jwv05eyyl1" path="res://scripts/ui/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=220012716]
+script = ExtResource("1_ahhtf")
+
+[node name="Overlay" type="Control" parent="." unique_id=1819911242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="RoomLabel" type="Label" parent="Overlay" unique_id=1698269199]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 284.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 20
+text = "ROOM 1 / 3"
+
+[node name="HelpLabel" type="Label" parent="Overlay" unique_id=362049538]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 492.0
+offset_right = 936.0
+offset_bottom = 524.0
+theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+theme_override_font_sizes/font_size = 14
+text = "MOVE_RIGHT / JUMP    |    BACK_ACTION = DEATH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="Overlay" unique_id=154586057]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CompletePanel" type="Control" parent="Overlay" unique_id=544987299]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay/CompletePanel" unique_id=160044485]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05882353, 0.09019608, 0.16470589, 0.9019608)
+
+[node name="Center" type="CenterContainer" parent="Overlay/CompletePanel" unique_id=1827270257]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Message" type="VBoxContainer" parent="Overlay/CompletePanel/Center" unique_id=657875381]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Overlay/CompletePanel/Center/Message" unique_id=443592666]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 34
+text = "LEVEL COMPLETED"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Overlay/CompletePanel/Center/Message" unique_id=2004594317]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+theme_override_font_sizes/font_size = 16
+text = "Placeholder completion screen"
+horizontal_alignment = 1

@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://caggl6x20sllr"]
+
+[ext_resource type="Texture2D" uid="uid://glygq2kilu1r" path="res://pixels/player_idle.png" id="1_artr4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7djt"]
+atlas = ExtResource("1_artr4")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oorgd"]
+atlas = ExtResource("1_artr4")
+region = Rect2(32, 0, 32, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_e7djt")
+}, {
+"duration": 0.14,
+"texture": SubResource("AtlasTexture_oorgd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}]

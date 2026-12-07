@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cdjvn6om8acy0"]
+
+[ext_resource type="Script" uid="uid://usuckj03lyl2" path="res://scripts/player/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://c30b01pqr5oof" path="res://scripts/player/player_motor.gd" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://bjvr5e1quyt4n" path="res://scripts/player/back_action_handler.gd" id="3_qlg0r"]
+[ext_resource type="SpriteFrames" uid="uid://caggl6x20sllr" path="res://pixels/player_idle_frames.tres" id="4_dqkch"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(28, 56)
+
+[node name="Player" type="CharacterBody2D" unique_id=1573834083 groups=["player"]]
+collision_layer = 2
+floor_snap_length = 8.0
+script = ExtResource("1_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532825161]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_tuyoq")
+
+[node name="PlayerMotor" type="Node" parent="." unique_id=176749448]
+script = ExtResource("2_dqkch")
+
+[node name="BackActionHandler" type="Node" parent="." unique_id=38891340]
+script = ExtResource("3_qlg0r")
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=1659814638]
+texture_filter = 1
+position = Vector2(0, -29)
+sprite_frames = ExtResource("4_dqkch")
+animation = &"idle"
+autoplay = "idle"

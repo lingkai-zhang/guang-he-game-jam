@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://d2cwyc86xvkqs"]
+
+[ext_resource type="Script" uid="uid://1wfuxaqidkvt" path="res://scripts/rooms/room.gd" id="1_36trf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36trf"]
+size = Vector2(960, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffxv4"]
+size = Vector2(16, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85yof"]
+size = Vector2(68, 112)
+
+[node name="Room" type="Node2D" unique_id=1507997321]
+script = ExtResource("1_36trf")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2085698278]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.0627451, 0.09411765, 0.15294118, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=1652434154]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1015730071]
+collision_mask = 0
+
+[node name="FloorVisual" type="ColorRect" parent="Floor" unique_id=1031323221]
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="Floor" unique_id=1609993491]
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=708371813]
+position = Vector2(480, 485)
+shape = SubResource("RectangleShape2D_36trf")
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=68132382]
+position = Vector2(952, 270)
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=865384100]
+shape = SubResource("RectangleShape2D_ffxv4")
+
+[node name="Door" type="Area2D" parent="." unique_id=2080636461]
+position = Vector2(844, 374)
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+
+[node name="DoorVisual" type="ColorRect" parent="Door" unique_id=1919162204]
+offset_left = -34.0
+offset_top = -112.0
+offset_right = 34.0
+mouse_filter = 2
+color = Color(0.8509804, 0.46666667, 0.023529412, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=721737854]
+shape = SubResource("RectangleShape2D_85yof")
+
+[node name="DoorFrame" type="ColorRect" parent="Door" unique_id=1087867139]
+z_index = -1
+offset_left = -38.0
+offset_top = -116.0
+offset_right = 38.0
+mouse_filter = 2
+color = Color(0.2, 0.25490198, 0.33333334, 1)
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=792525933]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=1204595120]
+position = Vector2(80, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=195420017]
+position = Vector2(880, 430)
+
+[node name="ExitMarker" type="ColorRect" parent="." unique_id=2066510769]
+offset_left = 918.0
+offset_top = 330.0
+offset_right = 952.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.21960784, 0.7411765, 0.972549, 0.4)

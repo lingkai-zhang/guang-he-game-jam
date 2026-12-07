@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "speaker": "叙述者",
+  "opening": [
+    {
+      "id": "opening_rules",
+      "text": "“啊……行，我讲规则哈。就一个，别回头。嗯……就这样。你走吧。”",
+      "delay_before": 0.3,
+      "hold": 3.2,
+      "style": "normal"
+    },
+    {
+      "id": "opening_smile_service",
+      "text": "“……微笑服务！我笑了啊！你看不到吗！！”",
+      "delay_before": 2.0,
+      "hold": 3.0,
+      "style": "shout"
+    }
+  ],
+  "idle": [
+    {
+      "id": "idle_3s",
+      "after_seconds": 3.0,
+      "text": "“……你按了啊？哦没按。那按呗。→键又不咬人，它连牙都没有。”",
+      "hold": 3.5,
+      "style": "normal"
+    },
+    {
+      "id": "idle_8s",
+      "after_seconds": 8.0,
+      "text": "“不是，你在想啥呢？我等你想得都开始规划退休生活了，养老金都算到第三档了兄弟。”",
+      "hold": 4.2,
+      "style": "normal"
+    },
+    {
+      "id": "idle_15s",
+      "after_seconds": 15.0,
+      "text": "“你是不是觉得咱俩在这耗着能触发隐藏剧情？不能。唯一隐藏的是我的耐心，已经快见底了。”",
+      "hold": 4.5,
+      "style": "normal"
+    },
+    {
+      "id": "idle_30s",
+      "after_seconds": 30.0,
+      "text": "“……算了。我去倒杯水，回来希望你已经不在原地了。要是还在，我就当你是游戏里的固定摆件，给你起个名叫‘望夫石’。”",
+      "hold": 5.0,
+      "style": "normal"
+    }
+  ],
+  "level_complete": [
+    {
+      "id": "complete_1",
+      "text": "“哦，过了。行。”",
+      "delay_before": 0.2,
+      "hold": 2.0,
+      "style": "normal"
+    },
+    {
+      "id": "complete_2",
+      "text": "“……挺好的。你刚才走路的样子特别像一个刚学会直立行走的企鹅，但我不说，我怕你骄傲。”",
+      "delay_before": 1.0,
+      "hold": 4.2,
+      "style": "normal"
+    }
+  ],
+  "death": [
+    {
+      "id": "death_1",
+      "count": 1,
+      "text": "“哎不是——我刚说的你没听见吗？不要回头，你是不是只认得俩字儿，回头？”",
+      "delay_before": 0.0,
+      "hold": 4.0,
+      "style": "normal"
+    },
+    {
+      "id": "death_2",
+      "count": 2,
+      "text": "“要不你跟你的←键结婚去吧”",
+      "delay_before": 0.0,
+      "hold": 3.0,
+      "style": "normal"
+    },
+    {
+      "id": "death_4",
+      "count": 4,
+      "text": "“（长叹气）……我不想说话了。我真的不想说话了。但我还得说，因为这是我的工作，而你，是我的工伤。”",
+      "delay_before": 0.0,
+      "hold": 4.5,
+      "style": "normal"
+    },
+    {
+      "id": "death_5_plus",
+      "min_count": 5,
+      "text": "“…………你还来啊。”\n你是不认识字，还只是单纯的想看我说话？",
+      "delay_before": 0.0,
+      "hold": 4.5,
+      "style": "normal"
+    }
+  ]
+}

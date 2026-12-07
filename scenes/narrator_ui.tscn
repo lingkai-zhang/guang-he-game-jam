@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bokv4gcn0n8nn"]
+
+[ext_resource type="Script" path="res://scripts/narrator/narrator_ui.gd" id="1_s87f8"]
+
+[node name="NarratorUI" type="CanvasLayer" unique_id=96536836]
+layer = 30
+script = ExtResource("1_s87f8")
+
+[node name="Root" type="Control" parent="." unique_id=455056577]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PanelContent" type="Control" parent="Root" unique_id=1830220675]
+anchors_preset = 0
+offset_left = 72.0
+offset_top = 74.0
+offset_right = 888.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="PanelShadow" type="ColorRect" parent="Root/PanelContent" unique_id=493567237]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 822.0
+offset_bottom = 132.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="PanelBackground" type="ColorRect" parent="Root/PanelContent" unique_id=662906179]
+layout_mode = 0
+offset_right = 816.0
+offset_bottom = 126.0
+mouse_filter = 2
+color = Color(0.043137256, 0.07058824, 0.1254902, 0.8666667)
+
+[node name="Accent" type="ColorRect" parent="Root/PanelContent" unique_id=2052357559]
+layout_mode = 0
+offset_right = 6.0
+offset_bottom = 126.0
+mouse_filter = 2
+color = Color(0.9607843, 0.61960787, 0.043137256, 0.9490196)
+
+[node name="SpeakerLabel" type="Label" parent="Root/PanelContent" unique_id=144046130]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.9843137, 0.7490196, 0.14117648, 1)
+theme_override_font_sizes/font_size = 14
+text = "叙述者"
+
+[node name="BodyLabel" type="Label" parent="Root/PanelContent" unique_id=153117157]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 38.0
+offset_right = 796.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+autowrap_mode = 3

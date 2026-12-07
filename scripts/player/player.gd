@@ -1,0 +1,77 @@
+extends CharacterBody2D
+
+signal player_died
+signal respawned
+
+@export var forward_direction: int = 1
+@export var respawn_invulnerability: float = 0.35
+
+@onready var visual: Node2D = $Visual
+@onready var motor: Node = $PlayerMotor
+
+var control_enabled: bool = false
+var is_dead: bool = false
+var facing_direction: int = 1
+var _invulnerability_left: float = 0.0
+
+
+func _physics_process(delta: float) -> void:
+	_invulnerability_left = maxf(0.0, _invulnerability_left - delta)
+	if control_enabled and not is_dead:
+		motor.physics_tick(delta)
+	else:
+		velocity = Vector2.ZERO
+
+
+func set_control_enabled(enabled: bool) -> void:
+	control_enabled = enabled and not is_dead
+	if not control_enabled:
+		velocity.x = 0.0
+
+
+func can_accept_back_action() -> bool:
+	return control_enabled and not is_dead and _invulnerability_left <= 0.0
+
+
+func face_direction(direction: int) -> void:
+	if direction == 0:
+		return
+	facing_direction = signi(direction)
+	visual.scale = Vector2(float(facing_direction) * absf(visual.scale.x), absf(visual.scale.y))
+
+
+func begin_back_step() -> void:
+	control_enabled = false
+	velocity = Vector2.ZERO
+
+
+func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	control_enabled = false
+	velocity = Vector2.ZERO
+	player_died.emit()
+
+
+func place_at(world_position: Vector2) -> void:
+	global_position = world_position
+	velocity = Vector2.ZERO
+
+
+func respawn_at(world_position: Vector2) -> void:
+	place_at(world_position)
+	is_dead = false
+	_invulnerability_left = respawn_invulnerability
+	control_enabled = false
+	visual.modulate.a = 0.0
+	face_direction(forward_direction)
+
+	var tween := create_tween()
+	tween.tween_property(visual, "modulate:a", 1.0, 0.25)
+	await tween.finished
+
+	if not is_inside_tree():
+		return
+	set_control_enabled(true)
+	respawned.emit()
