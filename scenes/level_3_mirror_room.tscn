@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://jclxhpni3pb1"]
+
+[ext_resource type="Script" uid="uid://bu12jyvmupoeb" path="res://scripts/level_3/level_3_mirror_room.gd" id="1_5u1c8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ps3ip"]
+size = Vector2(300, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jrl2"]
+size = Vector2(240, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8al2"]
+size = Vector2(70, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trpfi"]
+size = Vector2(420, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eixbh"]
+size = Vector2(160, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8saex"]
+size = Vector2(120, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygj8b"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yeti"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j28mg"]
+size = Vector2(80, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6iogk"]
+size = Vector2(90, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdb5s"]
+size = Vector2(90, 120)
+
+[node name="Level3MirrorRoom" type="Node2D" unique_id=357865342]
+script = ExtResource("1_5u1c8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2053916367]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=1646949906]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="NormalView" type="Node2D" parent="." unique_id=1929499523]
+
+[node name="LeftFloor" type="StaticBody2D" parent="NormalView" unique_id=1890250567]
+
+[node name="FloorVisual" type="ColorRect" parent="NormalView/LeftFloor" unique_id=1012024561]
+offset_top = 430.0
+offset_right = 300.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalView/LeftFloor" unique_id=1827564121]
+position = Vector2(150, 485)
+shape = SubResource("RectangleShape2D_ps3ip")
+
+[node name="MiddleFloor" type="StaticBody2D" parent="NormalView" unique_id=1671326970]
+
+[node name="FloorVisual" type="ColorRect" parent="NormalView/MiddleFloor" unique_id=510894909]
+offset_left = 420.0
+offset_top = 430.0
+offset_right = 660.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalView/MiddleFloor" unique_id=2071298190]
+position = Vector2(540, 485)
+shape = SubResource("RectangleShape2D_6jrl2")
+
+[node name="RightBlank" type="ColorRect" parent="NormalView" unique_id=1112198776]
+offset_left = 660.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="FakeKeyBehind" type="Node2D" parent="NormalView" unique_id=595456073]
+position = Vector2(20, 360)
+
+[node name="Head" type="ColorRect" parent="NormalView/FakeKeyBehind" unique_id=1545698982]
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="Shaft" type="ColorRect" parent="NormalView/FakeKeyBehind" unique_id=391572011]
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 55.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="FakeDoorBehind" type="Node2D" parent="NormalView" unique_id=1485036295]
+
+[node name="Frame" type="ColorRect" parent="NormalView/FakeDoorBehind" unique_id=1117869404]
+offset_top = 310.0
+offset_right = 90.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.4862745, 0.1764706, 0.07058824, 1)
+
+[node name="MirrorArea" type="Area2D" parent="NormalView" unique_id=501873482]
+position = Vector2(540, 350)
+collision_layer = 256
+collision_mask = 2
+
+[node name="MirrorVisual" type="ColorRect" parent="NormalView/MirrorArea" unique_id=1404020020]
+offset_left = -30.0
+offset_top = -60.0
+offset_right = 30.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.40392157, 0.9098039, 0.9764706, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalView/MirrorArea" unique_id=969658813]
+shape = SubResource("RectangleShape2D_n8al2")
+
+[node name="MirrorView" type="Node2D" parent="." unique_id=256423609]
+
+[node name="LeftFloor" type="StaticBody2D" parent="MirrorView" unique_id=1790342912]
+
+[node name="FloorVisual" type="ColorRect" parent="MirrorView/LeftFloor" unique_id=1797355535]
+offset_top = 430.0
+offset_right = 420.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/LeftFloor" unique_id=2103963457]
+position = Vector2(210, 485)
+shape = SubResource("RectangleShape2D_trpfi")
+
+[node name="MiddleFloor" type="StaticBody2D" parent="MirrorView" unique_id=1241996434]
+
+[node name="FloorVisual" type="ColorRect" parent="MirrorView/MiddleFloor" unique_id=1292309488]
+offset_left = 560.0
+offset_top = 430.0
+offset_right = 720.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/MiddleFloor" unique_id=1324435014]
+position = Vector2(640, 485)
+shape = SubResource("RectangleShape2D_eixbh")
+
+[node name="RightFloor" type="StaticBody2D" parent="MirrorView" unique_id=955300773]
+
+[node name="FloorVisual" type="ColorRect" parent="MirrorView/RightFloor" unique_id=1439730843]
+offset_left = 840.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/RightFloor" unique_id=338844496]
+position = Vector2(900, 485)
+shape = SubResource("RectangleShape2D_8saex")
+
+[node name="PitHazardLeft" type="Area2D" parent="MirrorView" unique_id=42824915]
+position = Vector2(490, 550)
+collision_layer = 512
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/PitHazardLeft" unique_id=601430670]
+shape = SubResource("RectangleShape2D_ygj8b")
+
+[node name="PitHazardRight" type="Area2D" parent="MirrorView" unique_id=844614009]
+position = Vector2(780, 550)
+collision_layer = 512
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/PitHazardRight" unique_id=131849434]
+shape = SubResource("RectangleShape2D_0yeti")
+
+[node name="FrontKey" type="Area2D" parent="MirrorView" unique_id=681563304]
+position = Vector2(650, 400)
+collision_layer = 1024
+collision_mask = 2
+
+[node name="KeyVisual" type="Node2D" parent="MirrorView/FrontKey" unique_id=1155981700]
+
+[node name="Body" type="ColorRect" parent="MirrorView/FrontKey/KeyVisual" unique_id=1174131453]
+offset_left = -25.0
+offset_top = -4.0
+offset_right = 25.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/FrontKey" unique_id=420223864]
+shape = SubResource("RectangleShape2D_j28mg")
+
+[node name="PitKey" type="Area2D" parent="MirrorView" unique_id=1159865123]
+position = Vector2(490, 440)
+collision_layer = 1024
+collision_mask = 2
+
+[node name="KeyVisual" type="Node2D" parent="MirrorView/PitKey" unique_id=1478360839]
+
+[node name="Body" type="ColorRect" parent="MirrorView/PitKey/KeyVisual" unique_id=2000788671]
+offset_left = -25.0
+offset_top = -4.0
+offset_right = 25.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/PitKey" unique_id=1754759518]
+shape = SubResource("RectangleShape2D_6iogk")
+
+[node name="TrueGate" type="Node2D" parent="MirrorView" unique_id=1276752792]
+
+[node name="GateVisual" type="ColorRect" parent="MirrorView/TrueGate" unique_id=369449381]
+offset_left = 20.0
+offset_top = 310.0
+offset_right = 110.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="GateArea" type="Area2D" parent="MirrorView/TrueGate" unique_id=289729641]
+position = Vector2(65, 370)
+collision_layer = 2048
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorView/TrueGate/GateArea" unique_id=612001970]
+shape = SubResource("RectangleShape2D_rdb5s")
+
+[node name="FakeKeyBehind" type="Node2D" parent="MirrorView" unique_id=872407914]
+position = Vector2(920, 350)
+
+[node name="Body" type="ColorRect" parent="MirrorView/FakeKeyBehind" unique_id=1416052067]
+offset_right = 28.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="FakeDoorBehind" type="Node2D" parent="MirrorView" unique_id=1691603333]
+
+[node name="Frame" type="ColorRect" parent="MirrorView/FakeDoorBehind" unique_id=1634000122]
+offset_left = 880.0
+offset_top = 310.0
+offset_right = 960.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.4862745, 0.1764706, 0.07058824, 1)
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=351246104]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=1625291362]
+position = Vector2(170, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=141164073]
+position = Vector2(880, 430)

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dek83y83al8tv"]
+
+[ext_resource type="Script" uid="uid://cduosqw0idaln" path="res://scripts/game/game_root.gd" id="1_8vr3t"]
+[ext_resource type="Script" path="res://scripts/level_5/level_5_room_manager.gd" id="2_a58qw"]
+[ext_resource type="PackedScene" uid="uid://sht4jstsfp" path="res://scenes/level_5_room_1.tscn" id="3_ij65d"]
+[ext_resource type="PackedScene" uid="uid://bubaphebyjodl" path="res://scenes/level_5_room_2.tscn" id="4_gci8k"]
+[ext_resource type="Script" uid="uid://5o8omk5xv8kg" path="res://scripts/checkpoint/checkpoint_manager.gd" id="5_gder6"]
+[ext_resource type="Script" uid="uid://icjpo1ur5bt6" path="res://scripts/game/level_transition_manager.gd" id="6_hv08k"]
+[ext_resource type="PackedScene" uid="uid://cdjvn6om8acy0" path="res://scenes/player.tscn" id="7_p0827"]
+[ext_resource type="PackedScene" uid="uid://bd7xrxj1vd3ff" path="res://scenes/hud.tscn" id="8_brp6y"]
+[ext_resource type="PackedScene" uid="uid://bokv4gcn0n8nn" path="res://scenes/narrator_ui.tscn" id="9_mgx0j"]
+[ext_resource type="Script" uid="uid://bwtsu6kqhvxr0" path="res://scripts/narrator/narrator_manager.gd" id="10_k3t65"]
+
+[node name="Level5" type="Node2D" unique_id=224248253]
+script = ExtResource("1_8vr3t")
+room_manager_path = NodePath("RoomManager")
+player_path = NodePath("Player")
+checkpoint_manager_path = NodePath("CheckpointManager")
+hud_path = NodePath("HUD")
+transition_manager_path = NodePath("TransitionManager")
+narrator_manager_path = NodePath("NarratorManager")
+
+[node name="RoomContainer" type="Node2D" parent="." unique_id=2103721049]
+
+[node name="RoomManager" type="Node" parent="." unique_id=508256953]
+script = ExtResource("2_a58qw")
+room_one_scene = ExtResource("3_ij65d")
+room_two_scene = ExtResource("4_gci8k")
+room_container_path = NodePath("../RoomContainer")
+
+[node name="CheckpointManager" type="Node" parent="." unique_id=784031677]
+script = ExtResource("5_gder6")
+initial_checkpoint_position = Vector2(170, 430)
+player_path = NodePath("../Player")
+room_manager_path = NodePath("../RoomManager")
+hud_path = NodePath("../HUD")
+
+[node name="FixedCamera" type="Camera2D" parent="." unique_id=1761080640]
+position = Vector2(480, 270)
+
+[node name="TransitionManager" type="Node" parent="." unique_id=1890813856]
+script = ExtResource("6_hv08k")
+
+[node name="Player" parent="." unique_id=1573834083 instance=ExtResource("7_p0827")]
+position = Vector2(170, 430)
+double_jump_enabled = true
+
+[node name="HUD" parent="." unique_id=220012716 instance=ExtResource("8_brp6y")]
+
+[node name="NarratorUI" parent="." unique_id=96536836 instance=ExtResource("9_mgx0j")]
+
+[node name="NarratorManager" type="Node" parent="." unique_id=1961349348]
+script = ExtResource("10_k3t65")
+narration_file = "res://data/level_5_narration.json"
+player_path = NodePath("../Player")
+room_manager_path = NodePath("../RoomManager")
+checkpoint_manager_path = NodePath("../CheckpointManager")
+narrator_ui_path = NodePath("../NarratorUI")
+
+[connection signal="level_completed" from="RoomManager" to="." method="_on_level_completed"]
+[connection signal="room_changed" from="RoomManager" to="." method="_on_room_changed"]

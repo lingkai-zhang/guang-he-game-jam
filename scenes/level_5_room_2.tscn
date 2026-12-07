@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bubaphebyjodl"]
+
+[ext_resource type="Script" path="res://scripts/level_5/level_5_room_2.gd" id="1_8ak6e"]
+[ext_resource type="Script" path="res://scripts/level_5/level_5_portal.gd" id="2_ocx85"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7h6g"]
+size = Vector2(180, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jyvn"]
+size = Vector2(140, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlnip"]
+size = Vector2(140, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybhtx"]
+size = Vector2(140, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beevt"]
+size = Vector2(140, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6kgax"]
+size = Vector2(60, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sf024"]
+size = Vector2(90, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bgsk"]
+size = Vector2(960, 20)
+
+[node name="Level5Room2" type="Node2D" unique_id=1175732275]
+script = ExtResource("1_8ak6e")
+
+[node name="Background" type="ColorRect" parent="." unique_id=795431898]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=905454328]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="StartFloor" type="StaticBody2D" parent="." unique_id=776070555]
+
+[node name="Visual" type="ColorRect" parent="StartFloor" unique_id=1544403652]
+offset_top = 430.0
+offset_right = 180.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartFloor" unique_id=1012348530]
+position = Vector2(90, 485)
+shape = SubResource("RectangleShape2D_y7h6g")
+
+[node name="PlatformA" type="StaticBody2D" parent="." unique_id=1325501879]
+
+[node name="Visual" type="ColorRect" parent="PlatformA" unique_id=2055303964]
+offset_left = 240.0
+offset_top = 390.0
+offset_right = 380.0
+offset_bottom = 414.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformA" unique_id=1136470423]
+position = Vector2(310, 402)
+shape = SubResource("RectangleShape2D_4jyvn")
+
+[node name="PlatformB" type="StaticBody2D" parent="." unique_id=9171679]
+
+[node name="Visual" type="ColorRect" parent="PlatformB" unique_id=1281824595]
+offset_left = 440.0
+offset_top = 330.0
+offset_right = 580.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformB" unique_id=394013904]
+position = Vector2(510, 342)
+shape = SubResource("RectangleShape2D_tlnip")
+
+[node name="PlatformC" type="StaticBody2D" parent="." unique_id=912748348]
+
+[node name="Visual" type="ColorRect" parent="PlatformC" unique_id=901960881]
+offset_left = 640.0
+offset_top = 390.0
+offset_right = 780.0
+offset_bottom = 414.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformC" unique_id=1347670889]
+position = Vector2(710, 402)
+shape = SubResource("RectangleShape2D_ybhtx")
+
+[node name="FinalFloor" type="StaticBody2D" parent="." unique_id=1681007464]
+
+[node name="Visual" type="ColorRect" parent="FinalFloor" unique_id=730530571]
+offset_left = 820.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalFloor" unique_id=564175547]
+position = Vector2(890, 485)
+shape = SubResource("RectangleShape2D_beevt")
+
+[node name="PlateArea" type="Area2D" parent="." unique_id=2076202244]
+position = Vector2(510, 315)
+collision_layer = 131072
+collision_mask = 2
+
+[node name="PlateVisual" type="ColorRect" parent="PlateArea" unique_id=161913939]
+offset_left = -25.0
+offset_top = -8.0
+offset_right = 25.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.9607843, 0.61960787, 0.043137256, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlateArea" unique_id=443170767]
+shape = SubResource("RectangleShape2D_6kgax")
+
+[node name="Portal" type="Node2D" parent="." unique_id=106252217]
+position = Vector2(890, 390)
+script = ExtResource("2_ocx85")
+
+[node name="PortalArea" type="Area2D" parent="Portal" unique_id=1706410359]
+collision_layer = 262144
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal/PortalArea" unique_id=1343717842]
+shape = SubResource("RectangleShape2D_sf024")
+
+[node name="FallHazard" type="Area2D" parent="." unique_id=803314457]
+position = Vector2(480, 550)
+collision_layer = 524288
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallHazard" unique_id=35038113]
+shape = SubResource("RectangleShape2D_7bgsk")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=970078732]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=2128509614]
+position = Vector2(80, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=948022643]
+position = Vector2(880, 430)

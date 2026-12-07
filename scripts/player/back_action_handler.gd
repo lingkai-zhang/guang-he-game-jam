@@ -1,6 +1,7 @@
 extends Node
 
 @export var back_action: StringName = &"back_action"
+@export var left_move_action: StringName = &"move_left"
 @export_range(8.0, 16.0, 1.0) var step_distance: float = 12.0
 @export_range(0.05, 0.3, 0.01) var step_duration: float = 0.12
 
@@ -14,13 +15,23 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(back_action) and not _sequence_running and player.can_accept_back_action():
+	var is_back_input := (
+		event.is_action_pressed(back_action)
+		or event.is_action_pressed(left_move_action)
+	)
+	if is_back_input and not _sequence_running and player.can_accept_back_action():
 		get_viewport().set_input_as_handled()
+		_run_back_sequence()
+
+
+func trigger_back_sequence() -> void:
+	if not _sequence_running:
 		_run_back_sequence()
 
 
 func _run_back_sequence() -> void:
 	_sequence_running = true
+	player.back_action_started.emit()
 	player.begin_back_step()
 
 	var back_direction: int = -player.forward_direction

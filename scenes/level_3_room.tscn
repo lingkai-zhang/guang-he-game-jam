@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://tvk883j4fiye"]
+
+[ext_resource type="Script" uid="uid://qfu13qr7rtne" path="res://scripts/level_3/level_3_room.gd" id="1_ikl34"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3x6a8"]
+size = Vector2(375, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikl34"]
+size = Vector2(375, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqiq7"]
+size = Vector2(110, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u7k1"]
+size = Vector2(100, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wk78"]
+size = Vector2(210, 20)
+
+[node name="Level3Room" type="Node2D" unique_id=324443525]
+script = ExtResource("1_ikl34")
+
+[node name="Background" type="ColorRect" parent="." unique_id=474696294]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=814029853]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="LeftPlatform" type="StaticBody2D" parent="." unique_id=152953891]
+
+[node name="FloorVisual" type="ColorRect" parent="LeftPlatform" unique_id=522497741]
+offset_top = 430.0
+offset_right = 375.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="LeftPlatform" unique_id=1814223884]
+offset_top = 430.0
+offset_right = 375.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPlatform" unique_id=2015934440]
+position = Vector2(187.5, 485)
+shape = SubResource("RectangleShape2D_3x6a8")
+
+[node name="RightPlatform" type="StaticBody2D" parent="." unique_id=929515381]
+
+[node name="FloorVisual" type="ColorRect" parent="RightPlatform" unique_id=422770325]
+offset_left = 585.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="RightPlatform" unique_id=749362592]
+offset_left = 585.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPlatform" unique_id=778906959]
+position = Vector2(772.5, 485)
+shape = SubResource("RectangleShape2D_ikl34")
+
+[node name="PitVoid" type="ColorRect" parent="." unique_id=592203070]
+offset_left = 375.0
+offset_top = 430.0
+offset_right = 585.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.007843138, 0.023529412, 0.09019608, 1)
+
+[node name="PromptSign" type="Label" parent="." unique_id=1268563357]
+offset_top = 250.0
+offset_right = 280.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(0.99215686, 0.9019608, 0.5411765, 1)
+text = "提示牌：钥匙就在你后面"
+horizontal_alignment = 1
+
+[node name="FakeKey" type="Node2D" parent="." unique_id=29405743]
+position = Vector2(24, 360)
+
+[node name="Head" type="ColorRect" parent="FakeKey" unique_id=10022351]
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="Shaft" type="ColorRect" parent="FakeKey" unique_id=1232806281]
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 55.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.98039216, 0.8, 0.08235294, 1)
+
+[node name="Tooth" type="ColorRect" parent="FakeKey" unique_id=441340051]
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 55.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.91764706, 0.7019608, 0.03137255, 1)
+
+[node name="TrueKeyPickup" type="Area2D" parent="." unique_id=1938515662]
+position = Vector2(480, 420)
+collision_layer = 32
+collision_mask = 2
+
+[node name="KeyVisual" type="Node2D" parent="TrueKeyPickup" unique_id=733915900]
+
+[node name="Head" type="ColorRect" parent="TrueKeyPickup/KeyVisual" unique_id=2088171994]
+offset_left = -34.0
+offset_top = -8.0
+offset_right = -14.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="Shaft" type="ColorRect" parent="TrueKeyPickup/KeyVisual" unique_id=1457168154]
+offset_left = -16.0
+offset_top = -2.0
+offset_right = 32.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.40392157, 0.9098039, 0.9764706, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrueKeyPickup" unique_id=601147738]
+shape = SubResource("RectangleShape2D_oqiq7")
+
+[node name="TrueGate" type="Node2D" parent="." unique_id=2012911804]
+
+[node name="Frame" type="ColorRect" parent="TrueGate" unique_id=301015939]
+offset_left = 800.0
+offset_top = 310.0
+offset_right = 900.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.4862745, 0.1764706, 0.07058824, 1)
+
+[node name="Glow" type="ColorRect" parent="TrueGate" unique_id=550448041]
+offset_left = 810.0
+offset_top = 320.0
+offset_right = 890.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="GateLabel" type="Label" parent="TrueGate" unique_id=251767255]
+offset_left = 790.0
+offset_top = 265.0
+offset_right = 910.0
+offset_bottom = 301.0
+theme_override_colors/font_color = Color(0.64705884, 0.9529412, 0.9882353, 1)
+text = "真正的大门"
+horizontal_alignment = 1
+
+[node name="GateArea" type="Area2D" parent="TrueGate" unique_id=321730399]
+position = Vector2(850, 370)
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrueGate/GateArea" unique_id=2062173457]
+shape = SubResource("RectangleShape2D_3u7k1")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=1151832534]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=720597562]
+position = Vector2(170, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=1460209221]
+position = Vector2(880, 430)
+
+[node name="SpikeHazard" type="Area2D" parent="." unique_id=572666504]
+position = Vector2(480, 550)
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeHazard" unique_id=1496977430]
+shape = SubResource("RectangleShape2D_1wk78")

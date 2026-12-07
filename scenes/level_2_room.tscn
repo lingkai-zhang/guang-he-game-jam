@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://bd5w34oscinhu"]
+
+[ext_resource type="Script" uid="uid://cnudrbpudou7g" path="res://scripts/level_2/level_2_room.gd" id="1_y6wr8"]
+[ext_resource type="Script" uid="uid://bvgd3iwc4xpnp" path="res://scripts/level_2/level_2_spike_visual.gd" id="2_5o1xq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1324f"]
+size = Vector2(280, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3bjx"]
+size = Vector2(280, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8m1fd"]
+size = Vector2(380, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6wr8"]
+size = Vector2(20, 260)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5o1xq"]
+size = Vector2(400, 70)
+
+[node name="Level2Room" type="Node2D" unique_id=341831717]
+script = ExtResource("1_y6wr8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=345281434]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=56508182]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="LeftPlatform" type="StaticBody2D" parent="." unique_id=2111621815]
+collision_mask = 0
+
+[node name="FloorVisual" type="ColorRect" parent="LeftPlatform" unique_id=697465187]
+offset_top = 430.0
+offset_right = 280.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="LeftPlatform" unique_id=172448596]
+offset_top = 430.0
+offset_right = 280.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPlatform" unique_id=602096628]
+position = Vector2(140, 485)
+shape = SubResource("RectangleShape2D_1324f")
+
+[node name="RightPlatform" type="StaticBody2D" parent="." unique_id=274539373]
+collision_mask = 0
+
+[node name="FloorVisual" type="ColorRect" parent="RightPlatform" unique_id=1586269487]
+offset_left = 680.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="RightPlatform" unique_id=810144272]
+offset_left = 680.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPlatform" unique_id=1726365067]
+position = Vector2(820, 485)
+shape = SubResource("RectangleShape2D_e3bjx")
+
+[node name="PitVisual" type="Node2D" parent="." unique_id=2117318318]
+
+[node name="Void" type="ColorRect" parent="PitVisual" unique_id=642011587]
+offset_left = 280.0
+offset_top = 430.0
+offset_right = 680.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.007843138, 0.023529412, 0.09019608, 1)
+
+[node name="DownLabel" type="Label" parent="PitVisual" unique_id=844231089]
+offset_left = 280.0
+offset_top = 442.0
+offset_right = 680.0
+offset_bottom = 502.0
+theme_override_colors/font_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+theme_override_font_sizes/font_size = 42
+text = "↓"
+horizontal_alignment = 1
+
+[node name="PitLabel" type="Label" parent="PitVisual" unique_id=985629281]
+offset_left = 300.0
+offset_top = 390.0
+offset_right = 660.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(0.99215686, 0.7294118, 0.45490196, 1)
+text = "大坑"
+horizontal_alignment = 1
+
+[node name="FakeExit" type="Node2D" parent="." unique_id=1512496507]
+
+[node name="Frame" type="ColorRect" parent="FakeExit" unique_id=1430617280]
+offset_left = 20.0
+offset_top = 320.0
+offset_right = 116.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.4862745, 0.1764706, 0.07058824, 1)
+
+[node name="Glow" type="ColorRect" parent="FakeExit" unique_id=1189348955]
+offset_left = 36.0
+offset_top = 340.0
+offset_right = 100.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.9607843, 0.61960787, 0.043137256, 1)
+
+[node name="SignLabel" type="Label" parent="FakeExit" unique_id=2088248706]
+offset_top = 270.0
+offset_right = 180.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0.99215686, 0.9019608, 0.5411765, 1)
+theme_override_font_sizes/font_size = 24
+text = "终点"
+horizontal_alignment = 1
+
+[node name="SpikeTrap" type="Node2D" parent="." unique_id=1428678240]
+z_index = -1
+
+[node name="PitBackdrop" type="ColorRect" parent="SpikeTrap" unique_id=1879256264]
+offset_left = 280.0
+offset_top = 430.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.007843138, 0.023529412, 0.09019608, 1)
+
+[node name="LeftSpikes" type="Node2D" parent="SpikeTrap" unique_id=106346057]
+position = Vector2(280, 430)
+script = ExtResource("2_5o1xq")
+
+[node name="RightSpikes" type="Node2D" parent="SpikeTrap" unique_id=1178478049]
+position = Vector2(500, 430)
+script = ExtResource("2_5o1xq")
+
+[node name="PitExitZone" type="Area2D" parent="." unique_id=898076728]
+position = Vector2(480, 520)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitExitZone" unique_id=787135789]
+shape = SubResource("RectangleShape2D_8m1fd")
+
+[node name="SpikeTrigger" type="Area2D" parent="." unique_id=15169966]
+position = Vector2(290, 300)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeTrigger" unique_id=512116484]
+shape = SubResource("RectangleShape2D_y6wr8")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=444971088]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=725409482]
+position = Vector2(80, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=894759496]
+position = Vector2(880, 430)
+
+[node name="SpikeHazard" type="Area2D" parent="." unique_id=997176493]
+position = Vector2(480, 465)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeHazard" unique_id=363116038]
+shape = SubResource("RectangleShape2D_5o1xq")

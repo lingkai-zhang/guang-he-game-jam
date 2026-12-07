@@ -2,10 +2,12 @@ extends Node
 
 signal line_started(line_id: String)
 signal line_finished(line_id: String)
+signal level_narration_finished
 
 const PRIORITY_IDLE := 10
 const PRIORITY_OPENING := 20
 const PRIORITY_LEVEL_COMPLETE := 60
+const PRIORITY_EVENT := 80
 const PRIORITY_DEATH := 100
 
 @export_file("*.json") var narration_file: String = "res://data/level_1_narration.json"
@@ -33,6 +35,7 @@ var _last_player_x: float = 0.0
 var _death_count: int = 0
 var _pending_death_line: bool = false
 var _level_completed: bool = false
+var _level_complete_lines_pending: int = 0
 
 
 func _ready() -> void:
@@ -40,7 +43,11 @@ func _ready() -> void:
 		return
 
 	player.player_died.connect(_on_player_died)
+	player.back_action_started.connect(_on_back_action_started)
+	room_manager.room_changed.connect(_on_room_changed)
 	room_manager.level_completed.connect(_on_level_completed)
+	if room_manager.has_signal("narrative_event"):
+		room_manager.narrative_event.connect(play_event)
 	checkpoint_manager.respawn_completed.connect(_on_respawn_completed)
 	_last_player_x = player.position.x
 	call_deferred(&"_begin_opening")
@@ -112,6 +119,14 @@ func _process_narration(delta: float) -> void:
 
 
 func _queue_entry(entry: Dictionary, tag: String, priority: int) -> void:
+	var incoming_text := str(entry.get("text", "")).strip_edges()
+	if not incoming_text.is_empty():
+		if incoming_text == narrator_ui.get_visible_text():
+			return
+		for queued_entry in _line_queue:
+			if str(queued_entry.get("text", "")).strip_edges() == incoming_text:
+				return
+
 	var queued_entry := entry.duplicate(true)
 	queued_entry["_queue_tag"] = tag
 	queued_entry["_priority"] = priority
@@ -166,11 +181,16 @@ func _finish_active_entry() -> void:
 	line_finished.emit(str(_active_entry.get("id", "unnamed_line")))
 	narrator_ui.hide_line()
 
-	if str(_active_entry.get("_queue_tag", "")) == "opening":
+	var queue_tag := str(_active_entry.get("_queue_tag", ""))
+	if queue_tag == "opening":
 		_opening_remaining -= 1
 		if _opening_remaining <= 0:
 			_idle_enabled = true
 			_reset_idle_wait()
+	elif queue_tag == "level_complete":
+		_level_complete_lines_pending = maxi(0, _level_complete_lines_pending - 1)
+		if _level_complete_lines_pending == 0:
+			level_narration_finished.emit()
 
 	_active_entry = {}
 	_active_priority = 0
@@ -184,6 +204,22 @@ func _interrupt_active_entry() -> void:
 	_active_priority = 0
 	_active_elapsed = 0.0
 	_active_phase = ""
+
+
+func _on_back_action_started() -> void:
+	play_event("back_action")
+
+
+func play_event(event_id: String) -> void:
+	var events = _data.get("events", {})
+	if not events is Dictionary:
+		return
+	var raw_entry = (events as Dictionary).get(event_id, {})
+	if not raw_entry is Dictionary:
+		return
+	var entry := raw_entry as Dictionary
+	if not entry.is_empty():
+		_queue_entry(entry, "event", PRIORITY_EVENT)
 
 
 func _on_player_died() -> void:
@@ -202,12 +238,35 @@ func _on_respawn_completed() -> void:
 		_queue_entry(entry, "death", PRIORITY_DEATH)
 
 
+func _on_room_changed(room_index: int, _entry_side: int, _spawn_position: Vector2) -> void:
+	for entry in _room_enter_entries():
+		if int(entry.get("room_index", -1)) == room_index:
+			_queue_entry(entry, "room_enter", PRIORITY_OPENING)
+
+
+func is_level_narration_pending() -> bool:
+	return _level_complete_lines_pending > 0
+
+
+func _emit_level_narration_finished() -> void:
+	level_narration_finished.emit()
+
+
 func _on_level_completed() -> void:
 	if _level_completed:
 		return
 	_level_completed = true
 	_idle_enabled = false
-	for entry in _level_complete_entries():
+	_line_queue = _line_queue.filter(
+		func(entry: Dictionary) -> bool:
+			return int(entry.get("_priority", 0)) >= PRIORITY_LEVEL_COMPLETE
+	)
+	var entries := _level_complete_entries()
+	_level_complete_lines_pending = entries.size()
+	if _level_complete_lines_pending == 0:
+		call_deferred(&"_emit_level_narration_finished")
+		return
+	for entry in entries:
 		_queue_entry(entry, "level_complete", PRIORITY_LEVEL_COMPLETE)
 
 
@@ -248,6 +307,10 @@ func _idle_entries() -> Array:
 
 func _level_complete_entries() -> Array:
 	return _dictionary_array(_data.get("level_complete", []))
+
+
+func _room_enter_entries() -> Array:
+	return _dictionary_array(_data.get("room_enter", []))
 
 
 func _death_entry_for_count(count: int) -> Dictionary:

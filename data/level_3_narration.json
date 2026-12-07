@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "speaker": "叙述者",
+  "opening": [
+    {
+      "id": "level3_opening_key",
+      "text": "“钥匙就在你后面。真的，这次没骗你。”",
+      "delay_before": 0.3,
+      "hold": 3.6,
+      "style": "normal"
+    }
+  ],
+  "room_enter": [
+    {
+      "id": "level3_mirror_entry",
+      "room_index": 1,
+      "text": "“镜子里显示的，其实是你身后的事物。”",
+      "delay_before": 0.3,
+      "hold": 3.8,
+      "style": "normal"
+    }
+  ],
+  "events": {
+    "back_action": {
+      "id": "level3_back_action",
+      "text": "“真是老话说的好：那啥改不了吃那啥。”",
+      "delay_before": 0.8,
+      "hold": 3.6,
+      "style": "normal"
+    },
+    "key_fell": {
+      "id": "level3_key_fell",
+      "text": "“哎呀，真是一个不小心呢，你还真以为谁都跟你一样？”",
+      "delay_before": 0.8,
+      "hold": 3.8,
+      "style": "normal"
+    },
+    "key_returned": {
+      "id": "level3_key_returned",
+      "text": "“你 tm 读脚本了？你是怎么知道的？你让我检查检查，下次不会了。”",
+      "delay_before": 0.2,
+      "hold": 4.2,
+      "style": "shout"
+    },
+    "mirror_crossed": {
+      "id": "level3_mirror_crossed",
+      "text": "“现在，往后退才是前进。”",
+      "delay_before": 0.2,
+      "hold": 3.2,
+      "style": "normal"
+    },
+    "mirror_forward_death": {
+      "id": "level3_mirror_forward_death",
+      "text": "“方向反了。我说过，别往前。”",
+      "delay_before": 0.7,
+      "hold": 3.4,
+      "style": "normal"
+    },
+    "mirror_keys_collected": {
+      "id": "level3_mirror_keys_collected",
+      "text": "“两把钥匙齐了。往后退，去找真门。”",
+      "delay_before": 0.2,
+      "hold": 3.5,
+      "style": "normal"
+    }
+  },
+  "idle": [
+    {
+      "id": "level3_idle_7s",
+      "after_seconds": 7.0,
+      "text": "“钥匙在你后面。需要我再说一遍，还是你需要一个箭头？”",
+      "hold": 3.5,
+      "style": "normal"
+    }
+  ],
+  "level_complete": [
+    {
+      "id": "level3_gate_complete",
+      "text": "“……行吧，这次算你聪明。终于走对方向了。”",
+      "delay_before": 0.2,
+      "hold": 3.0,
+      "style": "soft"
+    }
+  ]
+}

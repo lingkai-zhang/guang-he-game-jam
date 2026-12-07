@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://b2tagc4mbkcrb"]
+
+[ext_resource type="Script" uid="uid://cy23e6su1ud5" path="res://scripts/level_6/level_6_room_1.gd" id="1_f5uw1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2u758"]
+size = Vector2(780, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1d2q"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ffhy"]
+size = Vector2(50, 140)
+
+[node name="Level6Room1" type="Node2D" unique_id=1791690378]
+script = ExtResource("1_f5uw1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=956181410]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=1896752260]
+z_index = -10
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 888.0
+offset_bottom = 408.0
+mouse_filter = 2
+color = Color(0.09019608, 0.1254902, 0.2, 1)
+
+[node name="Conveyor" type="StaticBody2D" parent="." unique_id=107996349]
+constant_linear_velocity = Vector2(110, 0)
+
+[node name="BeltVisual" type="ColorRect" parent="Conveyor" unique_id=162605087]
+offset_top = 430.0
+offset_right = 780.0
+offset_bottom = 470.0
+mouse_filter = 2
+color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+
+[node name="BeltTop" type="ColorRect" parent="Conveyor" unique_id=979303070]
+offset_top = 430.0
+offset_right = 780.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Conveyor" unique_id=1288254975]
+position = Vector2(390, 485)
+shape = SubResource("RectangleShape2D_2u758")
+
+[node name="MagmaVisual" type="ColorRect" parent="." unique_id=645840082]
+offset_left = 780.0
+offset_top = 430.0
+offset_right = 920.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.8627451, 0.14901961, 0.14901961, 1)
+
+[node name="MagmaHazard" type="Area2D" parent="." unique_id=588606355]
+position = Vector2(850, 550)
+collision_layer = 1048576
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagmaHazard" unique_id=1457032216]
+shape = SubResource("RectangleShape2D_o1d2q")
+
+[node name="Wall" type="Node2D" parent="." unique_id=989781629]
+
+[node name="WallVisual" type="ColorRect" parent="Wall" unique_id=2031120624]
+offset_left = 900.0
+offset_top = 290.0
+offset_right = 950.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+
+[node name="WallArea" type="Area2D" parent="Wall" unique_id=362290005]
+position = Vector2(925, 360)
+collision_layer = 2097152
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/WallArea" unique_id=2075989218]
+shape = SubResource("RectangleShape2D_0ffhy")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=909967025]
+
+[node name="Left" type="Marker2D" parent="EntryPoints" unique_id=1211071807]
+position = Vector2(110, 430)
+
+[node name="Right" type="Marker2D" parent="EntryPoints" unique_id=1498838013]
+position = Vector2(880, 430)
