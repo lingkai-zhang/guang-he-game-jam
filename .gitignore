@@ -1,10 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-<<<<<<< Updated upstream
-=======
 /build/
 /builds/
 /.trash/
 /tools/__pycache__/
->>>>>>> Stashed changes

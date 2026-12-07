@@ -10,25 +10,21 @@ config_version=5
 
 [application]
 
-<<<<<<< Updated upstream
-config/name="GuangHe2026"
-=======
 config/name="Don't Turn Back"
 run/main_scene="res://main.tscn"
->>>>>>> Stashed changes
 config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
-<<<<<<< Updated upstream
-=======
 window/size/viewport_width=960
 window/size/viewport_height=540
->>>>>>> Stashed changes
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
-<<<<<<< Updated upstream
-=======
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
@@ -61,7 +57,6 @@ move_left={
 "events": []
 }
 
->>>>>>> Stashed changes
 [physics]
 
 3d/physics_engine="Jolt Physics"
