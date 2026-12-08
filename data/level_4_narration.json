@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "speaker": "叙述者",
+  "opening": [
+    {
+      "id": "level4_opening",
+      "text": "“门就在前面。应该……没别的问题吧？”",
+      "delay_before": 0.3,
+      "hold": 3.2,
+      "style": "normal"
+    }
+  ],
+  "events": {
+    "popups_cleared": {
+      "id": "level4_popups_cleared",
+      "text": "“终于清静了。现在可以走了。”",
+      "delay_before": 0.2,
+      "hold": 3.2,
+      "style": "soft"
+    }
+  },
+  "level_complete": [
+    {
+      "id": "level4_complete",
+      "text": "“关掉了。全关掉了。恭喜。”",
+      "delay_before": 0.2,
+      "hold": 3.0,
+      "style": "normal"
+    }
+  ]
+}

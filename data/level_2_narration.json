@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "speaker": "叙述者",
+  "opening": [
+	{
+	  "id": "level2_opening_hint",
+	  "text": "哈欠）你来啦…
+		：-）赶紧往前走，这样你好过，我也好过，咱们都快点下班",
+	  "delay_before": 0.3,
+	  "hold": 3.8,
+	  "style": "normal"
+	}
+  ],
+  "room_enter": [
+	{
+	  "id": "level2_room2_hint",
+	  "room_index": 1,
+	  "text": "“再走两步就到了。真的，我这次没骗你。”",
+	  "delay_before": 0.3,
+	  "hold": 3.2,
+	  "style": "normal"
+	}
+  ],
+  "idle": [
+	{
+	  "id": "level2_idle_5s",
+	  "after_seconds": 5.0,
+	  "text": "我去，你怎么还在原地？你是在等什么隐藏剧情吗？",
+	  "hold": 3.4,
+	  "style": "normal"
+	},
+	{
+	  "id": "level2_idle_12s",
+	  "after_seconds": 12.0,
+	  "text": "叮，恭喜你触发了隐藏剧情，这样你满意了吧？赶紧给我走！！！！",
+	  "hold": 3.8,
+	  "style": "normal"
+	}
+  ],
+  "level_complete": [
+	{
+	  "id": "level2_complete_1",
+	  "text": "别指望我夸奖你
+…这跟呼吸没什么差别…",
+	  "delay_before": 0.2,
+	  "hold": 1.8,
+	  "style": "normal"
+	},
+	{
+	  "id": "level2_complete_2",
+	  "text": "你小子还有点脑子…注意啦，我要开始掏奖励啦…
+            哎，我奖励呢…
+  （沉默）算了，直接把这面镜子给你吧，你爱要不要…",
+	  "delay_before": 0.8,
+	  "hold": 3.6,
+	  "style": "soft"
+	}
+  ],
+  "death": [
+	{
+	  "id": "level2_death_1",
+	  "count": 1,
+	  "text": "你的走路能力堪比一根成年香蕉…",
+	  "delay_before": 0.0,
+	  "hold": 3.2,
+	  "style": "normal"
+	},
+	{
+	  "id": "level2_death_2_plus",
+	  "min_count": 2,
+	  "text": "你知道什么东西有1000条腿，但是不会走路吗？——1000个你…",
+	  "delay_before": 0.0,
+	  "hold": 3.5,
+	  "style": "normal"
+	}
+  ]
+}

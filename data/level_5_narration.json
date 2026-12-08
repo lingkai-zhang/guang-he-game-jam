@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "speaker": "叙述者",
+  "opening": [
+    {
+      "id": "level5_opening",
+      "text": "“金币就在前面。走过去拿到，事情就结束了。”",
+      "delay_before": 0.3,
+      "hold": 3.4,
+      "style": "normal"
+    }
+  ],
+  "events": {
+    "arm_grabbed_goal": {
+      "id": "level5_arm_grabbed",
+      "text": "“机械臂说它帮你保管一下。继续往前吧。”",
+      "delay_before": 0.2,
+      "hold": 3.5,
+      "style": "normal"
+    },
+    "parkour_portal_ready": {
+      "id": "level5_portal_ready",
+      "text": "“传送门亮了。踩进去，应该能回去。”",
+      "delay_before": 0.2,
+      "hold": 3.2,
+      "style": "normal"
+    },
+    "portal_returned": {
+      "id": "level5_portal_returned",
+      "text": "“欢迎回来。金币就在你右边，这次别再往前走了。”",
+      "delay_before": 0.3,
+      "hold": 3.6,
+      "style": "normal"
+    }
+  },
+  "level_complete": [
+    {
+      "id": "level5_complete",
+      "text": "“终于拿到了。绕这一圈不亏，至少你记住了路。”",
+      "delay_before": 0.2,
+      "hold": 3.5,
+      "style": "soft"
+    }
+  ]
+}

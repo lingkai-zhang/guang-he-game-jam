@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://d2cwyc86xvkqs"]
 
 [ext_resource type="Script" uid="uid://1wfuxaqidkvt" path="res://scripts/rooms/room.gd" id="1_36trf"]
+[ext_resource type="Texture2D" path="res://pixels/env/bg_outdoor.png" id="bg_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/floor_grass.png" id="floor_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/door_iron.png" id="door_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36trf"]
 size = Vector2(960, 110)
@@ -14,14 +17,18 @@ size = Vector2(68, 112)
 [node name="Room" type="Node2D" unique_id=1507997321]
 script = ExtResource("1_36trf")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2085698278]
+[node name="Background" type="TextureRect" parent="." unique_id=2085698278]
 z_index = -20
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
-color = Color(0.0627451, 0.09411765, 0.15294118, 1)
+texture = ExtResource("bg_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=1652434154]
+visible = false
 z_index = -10
 offset_left = 72.0
 offset_top = 48.0
@@ -33,14 +40,18 @@ color = Color(0.09019608, 0.1254902, 0.2, 1)
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1015730071]
 collision_mask = 0
 
-[node name="FloorVisual" type="ColorRect" parent="Floor" unique_id=1031323221]
-offset_top = 430.0
-offset_right = 960.0
-offset_bottom = 540.0
-mouse_filter = 2
-color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+[node name="FloorVisual" type="Sprite2D" parent="Floor" unique_id=1031323221]
+z_index = -1
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, 427)
+centered = false
+texture = ExtResource("floor_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 113)
 
 [node name="FloorTopLine" type="ColorRect" parent="Floor" unique_id=1609993491]
+visible = false
 offset_top = 430.0
 offset_right = 960.0
 offset_bottom = 436.0
@@ -66,17 +77,22 @@ collision_layer = 8
 collision_mask = 2
 monitorable = false
 
-[node name="DoorVisual" type="ColorRect" parent="Door" unique_id=1919162204]
-offset_left = -34.0
-offset_top = -112.0
-offset_right = 34.0
+[node name="DoorVisual" type="TextureRect" parent="Door" unique_id=1919162204]
+offset_left = -32.0
+offset_top = -64.0
+offset_right = 33.0
+offset_bottom = 56.0
 mouse_filter = 2
-color = Color(0.8509804, 0.46666667, 0.023529412, 1)
+texture = ExtResource("door_tex")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=721737854]
 shape = SubResource("RectangleShape2D_85yof")
 
 [node name="DoorFrame" type="ColorRect" parent="Door" unique_id=1087867139]
+visible = false
 z_index = -1
 offset_left = -38.0
 offset_top = -116.0

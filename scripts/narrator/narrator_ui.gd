@@ -39,6 +39,12 @@ func hide_line() -> void:
 	root.visible = false
 
 
+func get_visible_text() -> String:
+	if not root.visible:
+		return ""
+	return body_label.text.strip_edges()
+
+
 func _apply_style(style: String) -> void:
 	match style:
 		"shout":

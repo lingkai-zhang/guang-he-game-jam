@@ -4,19 +4,20 @@
 [ext_resource type="Script" uid="uid://c30b01pqr5oof" path="res://scripts/player/player_motor.gd" id="2_dqkch"]
 [ext_resource type="Script" uid="uid://bjvr5e1quyt4n" path="res://scripts/player/back_action_handler.gd" id="3_qlg0r"]
 [ext_resource type="SpriteFrames" uid="uid://caggl6x20sllr" path="res://pixels/player_idle_frames.tres" id="4_dqkch"]
-[ext_resource type="Script" uid="uid://b8playeranim01" path="res://scripts/player/player_sprite.gd" id="5_psprite"]
+[ext_resource type="Script" uid="uid://b0nhxf4y12q41" path="res://scripts/player/player_sprite.gd" id="5_psprite"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
-size = Vector2(28, 56)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
+size = Vector2(20, 56)
 
 [node name="Player" type="CharacterBody2D" unique_id=1573834083 groups=["player"]]
 collision_layer = 2
-floor_snap_length = 8.0
+floor_snap_length = 0.0
+safe_margin = 0.01
 script = ExtResource("1_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532825161]
 position = Vector2(0, -28)
-shape = SubResource("RectangleShape2D_tuyoq")
+shape = SubResource("RectangleShape2D_qlg0r")
 
 [node name="PlayerMotor" type="Node" parent="." unique_id=176749448]
 script = ExtResource("2_dqkch")

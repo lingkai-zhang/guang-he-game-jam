@@ -7,7 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://cdjvn6om8acy0" path="res://scenes/player.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bd7xrxj1vd3ff" path="res://scenes/hud.tscn" id="6_efxa6"]
 [ext_resource type="PackedScene" uid="uid://bokv4gcn0n8nn" path="res://scenes/narrator_ui.tscn" id="7_5vw27"]
-[ext_resource type="Script" path="res://scripts/narrator/narrator_manager.gd" id="8_kek77"]
+[ext_resource type="Script" uid="uid://bwtsu6kqhvxr0" path="res://scripts/narrator/narrator_manager.gd" id="8_kek77"]
+[ext_resource type="Script" uid="uid://icjpo1ur5bt6" path="res://scripts/game/level_transition_manager.gd" id="9_kek77"]
 
 [node name="Main" type="Node2D" unique_id=930817137]
 script = ExtResource("1_7mycd")
@@ -15,6 +16,8 @@ room_manager_path = NodePath("RoomManager")
 player_path = NodePath("Player")
 checkpoint_manager_path = NodePath("CheckpointManager")
 hud_path = NodePath("HUD")
+transition_manager_path = NodePath("TransitionManager")
+narrator_manager_path = NodePath("NarratorManager")
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2088038788]
 
@@ -45,6 +48,9 @@ player_path = NodePath("../Player")
 room_manager_path = NodePath("../RoomManager")
 checkpoint_manager_path = NodePath("../CheckpointManager")
 narrator_ui_path = NodePath("../NarratorUI")
+
+[node name="TransitionManager" type="Node" parent="." unique_id=1434474673]
+script = ExtResource("9_kek77")
 
 [connection signal="level_completed" from="RoomManager" to="." method="_on_level_completed"]
 [connection signal="room_changed" from="RoomManager" to="." method="_on_room_changed"]

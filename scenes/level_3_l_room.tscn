@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://c3lscene00001"]
+
+[ext_resource type="Script" uid="uid://b3lroom000001" path="res://scripts/level_3/level_3_l_room.gd" id="1_lroom"]
+[ext_resource type="Texture2D" path="res://pixels/env/bg_cave.png" id="bg_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/floor_crystal.png" id="floor_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/door_iron.png" id="door_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_left.png" id="wall_left_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_ceiling.png" id="wall_ceiling_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_right.png" id="wall_right_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left_wall"]
+size = Vector2(100, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(700, 310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_wall"]
+size = Vector2(40, 230)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(820, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(100, 110)
+
+[node name="Level3LRoom" type="Node2D"]
+script = ExtResource("1_lroom")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -20
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+texture = ExtResource("bg_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
+
+[node name="ShaftOpening" type="ColorRect" parent="."]
+visible = false
+z_index = -10
+offset_left = 100.0
+offset_right = 260.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.24, 1)
+
+[node name="Corridor" type="ColorRect" parent="."]
+visible = false
+z_index = -10
+offset_left = 100.0
+offset_top = 310.0
+offset_right = 920.0
+offset_bottom = 430.0
+mouse_filter = 2
+color = Color(0.12, 0.16, 0.24, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+
+[node name="Visual" type="ColorRect" parent="LeftWall"]
+visible = false
+offset_right = 100.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.16, 0.18, 0.24, 1)
+
+[node name="WallArt" type="Sprite2D" parent="LeftWall"]
+z_index = 1
+texture_filter = 1
+centered = false
+texture = ExtResource("wall_left_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(50, 270)
+shape = SubResource("RectangleShape2D_left_wall")
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+
+[node name="Visual" type="ColorRect" parent="Ceiling"]
+visible = false
+offset_left = 260.0
+offset_right = 960.0
+offset_bottom = 310.0
+mouse_filter = 2
+color = Color(0.16, 0.18, 0.24, 1)
+
+[node name="WallArt" type="Sprite2D" parent="Ceiling"]
+z_index = 1
+texture_filter = 1
+centered = false
+position = Vector2(260, 0)
+texture = ExtResource("wall_ceiling_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2(610, 155)
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+
+[node name="Visual" type="ColorRect" parent="RightWall"]
+visible = false
+offset_left = 920.0
+offset_top = 310.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.16, 0.18, 0.24, 1)
+
+[node name="WallArt" type="Sprite2D" parent="RightWall"]
+z_index = 1
+texture_filter = 1
+centered = false
+position = Vector2(920, 310)
+texture = ExtResource("wall_right_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(940, 425)
+shape = SubResource("RectangleShape2D_right_wall")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="FloorVisual" type="Sprite2D" parent="Floor"]
+z_index = -1
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(100, 430)
+centered = false
+texture = ExtResource("floor_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 820, 110)
+
+[node name="FloorTopLine" type="ColorRect" parent="Floor"]
+visible = false
+offset_left = 100.0
+offset_top = 430.0
+offset_right = 920.0
+offset_bottom = 436.0
+mouse_filter = 2
+color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(510, 485)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(850, 375)
+collision_layer = 128
+collision_mask = 2
+
+[node name="Frame" type="ColorRect" parent="Exit"]
+visible = false
+offset_left = -40.0
+offset_top = -55.0
+offset_right = 40.0
+offset_bottom = 55.0
+mouse_filter = 2
+color = Color(0.4862745, 0.1764706, 0.07058824, 1)
+
+[node name="Glow" type="ColorRect" parent="Exit"]
+visible = false
+offset_left = -30.0
+offset_top = -45.0
+offset_right = 30.0
+offset_bottom = 55.0
+mouse_filter = 2
+color = Color(0.13333334, 0.827451, 0.93333334, 1)
+
+[node name="DoorArt" type="TextureRect" parent="Exit"]
+offset_left = -32
+offset_top = -65
+offset_right = 33
+offset_bottom = 55
+mouse_filter = 2
+texture = ExtResource("door_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
+
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("RectangleShape2D_exit")

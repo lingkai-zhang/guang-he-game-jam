@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://burr5bdgk4n2l"]
+
+[ext_resource type="Script" path="res://scripts/level_4/trap_popup.gd" id="1_6v5ml"]
+
+[node name="TrapPopup" type="Control" unique_id=615459027]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 170.0
+mouse_filter = 2
+script = ExtResource("1_6v5ml")
+
+[node name="Window" type="Control" parent="." unique_id=1975873515]
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 170.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="Window" unique_id=2135129135]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 302.0
+offset_bottom = 172.0
+mouse_filter = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
+[node name="Background" type="ColorRect" parent="Window" unique_id=301384794]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.8980392, 0.90588236, 0.92156863, 1)
+
+[node name="TitleBar" type="Control" parent="Window" unique_id=1172489888]
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 32.0
+
+[node name="BarBackground" type="ColorRect" parent="Window/TitleBar" unique_id=1296767443]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+
+[node name="TitleLabel" type="Label" parent="Window/TitleBar" unique_id=345265754]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 258.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="CloseLabel" type="Label" parent="Window/TitleBar" unique_id=1598998857]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 2.0
+offset_right = 294.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "×"
+horizontal_alignment = 1
+
+[node name="WarningIcon" type="ColorRect" parent="Window" unique_id=48773730]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.8627451, 0.14901961, 0.14901961, 1)
+
+[node name="BodyLabel" type="Label" parent="Window" unique_id=900012716]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 42.0
+offset_right = 278.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 16
+text = "是否关闭？
+
+A（是）    B（否）"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

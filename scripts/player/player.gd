@@ -2,9 +2,14 @@ extends CharacterBody2D
 
 signal player_died
 signal respawned
+signal back_action_started
 
 @export var forward_direction: int = 1
 @export var respawn_invulnerability: float = 0.35
+@export var double_jump_enabled: bool = false
+@export var reverse_movement_enabled: bool = false
+@export var bidirectional_movement_enabled: bool = false
+@export var back_action_enabled: bool = true
 
 @onready var visual: AnimatedSprite2D = $Visual
 @onready var motor: Node = $PlayerMotor
@@ -30,7 +35,21 @@ func set_control_enabled(enabled: bool) -> void:
 
 
 func can_accept_back_action() -> bool:
-	return control_enabled and not is_dead and _invulnerability_left <= 0.0
+	return back_action_enabled and control_enabled and not is_dead and _invulnerability_left <= 0.0
+
+
+func set_mirror_controls(enabled: bool) -> void:
+	reverse_movement_enabled = enabled
+	bidirectional_movement_enabled = false
+	back_action_enabled = true
+	forward_direction = -1 if enabled else 1
+	face_direction(forward_direction)
+
+
+func set_bidirectional_controls(enabled: bool) -> void:
+	reverse_movement_enabled = false
+	bidirectional_movement_enabled = enabled
+	back_action_enabled = not enabled
 
 
 func face_direction(direction: int) -> void:
@@ -64,6 +83,8 @@ func respawn_at(world_position: Vector2) -> void:
 	is_dead = false
 	_invulnerability_left = respawn_invulnerability
 	control_enabled = false
+	if reverse_movement_enabled:
+		set_mirror_controls(false)
 	if visual.has_method("reset_to_idle"):
 		visual.reset_to_idle()
 	visual.modulate.a = 0.0
