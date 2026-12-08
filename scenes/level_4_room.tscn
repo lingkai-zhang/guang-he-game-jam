@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://12fgn1jatsmi"]
 
 [ext_resource type="Script" path="res://scripts/level_4/level_4_room.gd" id="1_eop3b"]
+[ext_resource type="Texture2D" path="res://pixels/env/bg_factory.png" id="bg_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/door_iron.png" id="door_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/floor_metal.png" id="metal_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_82sir"]
 size = Vector2(960, 110)
@@ -14,14 +17,18 @@ size = Vector2(100, 120)
 [node name="Level4Room" type="Node2D" unique_id=371001817]
 script = ExtResource("1_eop3b")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1689064658]
+[node name="Background" type="TextureRect" parent="." unique_id=1689064658]
 z_index = -20
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
-color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+texture = ExtResource("bg_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=886689812]
+visible = false
 z_index = -10
 offset_left = 72.0
 offset_top = 48.0
@@ -33,13 +40,24 @@ color = Color(0.09019608, 0.1254902, 0.2, 1)
 [node name="Floor" type="StaticBody2D" parent="." unique_id=298681168]
 
 [node name="FloorVisual" type="ColorRect" parent="Floor" unique_id=1091152503]
+visible = false
 offset_top = 430.0
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
+[node name="FloorArt" type="Sprite2D" parent="Floor"]
+z_index = -1
+texture_filter = 1
+centered = false
+position = Vector2(0, 428)
+texture = ExtResource("metal_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 112)
+
 [node name="FloorTopLine" type="ColorRect" parent="Floor" unique_id=310715773]
+visible = false
 offset_top = 430.0
 offset_right = 960.0
 offset_bottom = 436.0
@@ -61,6 +79,7 @@ shape = SubResource("RectangleShape2D_agi87")
 [node name="Door" type="Node2D" parent="." unique_id=464733929]
 
 [node name="Frame" type="ColorRect" parent="Door" unique_id=1756866997]
+visible = false
 offset_left = 820.0
 offset_top = 310.0
 offset_right = 920.0
@@ -69,12 +88,26 @@ mouse_filter = 2
 color = Color(0.4862745, 0.1764706, 0.07058824, 1)
 
 [node name="Glow" type="ColorRect" parent="Door" unique_id=2063755768]
+visible = false
 offset_left = 830.0
 offset_top = 320.0
 offset_right = 910.0
 offset_bottom = 430.0
 mouse_filter = 2
 color = Color(0.21960784, 0.7411765, 0.972549, 1)
+
+[node name="DoorArt" type="TextureRect" parent="Door"]
+offset_left = 838
+offset_top = 310
+offset_right = 903
+offset_bottom = 430
+mouse_filter = 2
+texture = ExtResource("door_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
+modulate = Color(0.75, 0.88, 1, 1)
+
 
 [node name="DoorArea" type="Area2D" parent="Door" unique_id=343906817]
 position = Vector2(870, 370)

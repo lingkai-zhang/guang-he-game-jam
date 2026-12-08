@@ -41,7 +41,9 @@ func can_accept_back_action() -> bool:
 func set_mirror_controls(enabled: bool) -> void:
 	reverse_movement_enabled = enabled
 	bidirectional_movement_enabled = false
-	back_action_enabled = not enabled
+	back_action_enabled = true
+	forward_direction = -1 if enabled else 1
+	face_direction(forward_direction)
 
 
 func set_bidirectional_controls(enabled: bool) -> void:
@@ -81,6 +83,8 @@ func respawn_at(world_position: Vector2) -> void:
 	is_dead = false
 	_invulnerability_left = respawn_invulnerability
 	control_enabled = false
+	if reverse_movement_enabled:
+		set_mirror_controls(false)
 	if visual.has_method("reset_to_idle"):
 		visual.reset_to_idle()
 	visual.modulate.a = 0.0

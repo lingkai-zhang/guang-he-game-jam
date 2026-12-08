@@ -10,6 +10,7 @@ signal popup_trap_started
 @onready var popup_trigger: Area2D = $PopupTrigger
 @onready var door_area: Area2D = $Door/DoorArea
 @onready var door_glow: ColorRect = $Door/Glow
+@onready var door_art: TextureRect = $Door/DoorArt
 
 var _player: CharacterBody2D
 var _triggered: bool = false
@@ -36,12 +37,12 @@ func reset_trap() -> void:
 	_triggered = false
 	popup_trigger.monitoring = true
 	door_area.monitoring = false
-	door_glow.color = Color("#38BDF8")
+	_paint_door(true)
 
 
 func enable_door() -> void:
 	door_area.monitoring = true
-	door_glow.color = Color("#FDE68A")
+	_paint_door(false)
 	narrative_event.emit("popups_cleared")
 
 
@@ -67,7 +68,16 @@ func _on_player_respawned() -> void:
 	_triggered = false
 	popup_trigger.set_deferred("monitoring", true)
 	door_area.set_deferred("monitoring", false)
-	door_glow.color = Color("#38BDF8")
+	_paint_door(true)
+
+
+func _paint_door(locked: bool) -> void:
+	if locked:
+		door_glow.color = Color("#38BDF8")
+		door_art.modulate = Color(0.75, 0.88, 1.0)
+	else:
+		door_glow.color = Color("#FDE68A")
+		door_art.modulate = Color(1.0, 0.95, 0.7)
 
 
 func _on_door_body_entered(body: Node) -> void:

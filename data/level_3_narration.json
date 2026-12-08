@@ -14,7 +14,7 @@
     {
       "id": "level3_mirror_entry",
       "room_index": 1,
-      "text": "“镜子里显示的，其实是你身后的事物。”",
+      "text": "“平路，中间一面镜子。碰过它，回到第一间，拿走金色钥匙。”",
       "delay_before": 0.3,
       "hold": 3.8,
       "style": "normal"

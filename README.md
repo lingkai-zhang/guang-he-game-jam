@@ -7,14 +7,15 @@
 ## 快速开始
 
 - 引擎：Godot `4.7.x`
-- 主场景：`res://main.tscn`
+- 默认主场景：`res://scenes/main_menu.tscn`
+- 游戏第一关入口：`res://main.tscn`
 - 逻辑分辨率：`960 × 540`
 - 窗口拉伸：`canvas_items`
 - 缩放模式：整数倍缩放
 - 像素吸附：开启 2D transform 与 vertex snapping
 - 主输入：WASD
 
-在 Godot 中打开 `project.godot`，运行主场景会从第一关开始。也可以在编辑器中单独打开 `levels/level_N.tscn` 并使用“运行当前场景”进行调试。
+在 Godot 中打开 `project.godot`，运行主场景会进入主菜单。“开始游戏”会加载第一关；也可以直接打开 `main.tscn` 或 `levels/level_N.tscn` 调试关卡。
 
 无界面验证：
 
@@ -55,6 +56,8 @@ project.godot                 项目设置、主场景、InputMap
 main.tscn                     第一关入口场景
 README.md                     项目维护手册
 
+scenes/main_menu.tscn         默认启动主菜单
+
 levels/
   level_2.tscn                第二关入口
   level_3.tscn                第三关入口
@@ -79,6 +82,7 @@ scenes/
   level_6_room_3.tscn         第六关复杂死路房
 
 scripts/
+  menu/                       主菜单、成就持久化、设置持久化
   game/                       主流程与通用关卡切换
   player/                     玩家移动、死亡、视觉
   checkpoint/                 通用 Checkpoint
@@ -97,6 +101,65 @@ pixels/
 ```
 
 `.godot/` 和 `addons/` 不是游戏内容目录。`.godot/` 已被 Git 忽略，`addons/godot_ai/` 是编辑器工具，不应随意修改。
+
+## 主菜单
+
+默认启动场景为 `scenes/main_menu.tscn`，包含：
+
+- 开始游戏
+- 成就
+- 设置
+- 开发人员
+- 退出游戏
+
+主要节点：
+
+```text
+MainMenu
+├── Background
+├── Center/Content
+│   ├── MainPanel
+│   ├── AchievementsPanel
+│   ├── SettingsPanel
+│   └── DevelopersPanel
+└── FadeOverlay
+```
+
+按钮同时支持鼠标和键盘焦点。`ui_cancel` 会从子面板返回主菜单。
+
+### 成就
+
+`AchievementManager` 是 Autoload，读取 `user://achievements.cfg`。
+
+每个关卡通关时，GameRoot 会调用：
+
+```gdscript
+AchievementManager.unlock_for_completed_scene(scene_file_path)
+```
+
+成就定义位于：
+
+- `scripts/menu/achievement_manager.gd`
+
+新增成就时：
+
+1. 在 `ACHIEVEMENTS` 中加入 id、名称、说明。
+2. 在 `unlock_for_completed_scene()` 的映射或对应玩法中调用 `unlock()`。
+
+### 设置
+
+`SettingsManager` 是 Autoload，读取 `user://settings.cfg`，当前支持：
+
+- Master 音量百分比
+- 全屏/窗口模式
+
+设置会在项目启动时自动应用，并在修改时立即保存。
+
+新增设置项时：
+
+1. 在 `settings_manager.gd` 中增加变量、加载和应用逻辑。
+2. 在 `main_menu.tscn` 的 SettingsPanel 中增加控件。
+3. 在 `main_menu.gd` 中连接信号并更新持久化值。
 
 ## 通用关卡场景结构
 
@@ -131,6 +194,8 @@ level_sequence = [
     "res://levels/level_6.tscn",
 ]
 ```
+
+主菜单是项目默认场景，但不属于关卡顺序。点击“开始游戏”会加载 `main.tscn`，之后由 `level_sequence` 自动推进。
 
 当场景发出 `level_completed` 后：
 
@@ -514,6 +579,9 @@ hud.show_level_complete()
 
 - 项目能打开，无 GDScript parse error。
 - 主场景能运行。
+- 主菜单的开始游戏、成就、设置、开发人员面板可操作。
+- 设置修改后重启项目仍然生效。
+- 关卡通关成就会写入 `user://achievements.cfg`。
 - WASD 输入正常。
 - 普通后退死亡播放 `down` 动画。
 - 复活不会重复触发危险区。

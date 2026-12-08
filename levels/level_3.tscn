@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://c1antu6nj4xad" path="res://scripts/level_3/level_3_room_manager.gd" id="2_jq78i"]
 [ext_resource type="PackedScene" uid="uid://tvk883j4fiye" path="res://scenes/level_3_room.tscn" id="3_lsnkt"]
 [ext_resource type="PackedScene" uid="uid://jclxhpni3pb1" path="res://scenes/level_3_mirror_room.tscn" id="4_jq78i"]
+[ext_resource type="PackedScene" uid="uid://c3pitscene001" path="res://scenes/level_3_pit_room.tscn" id="11_pit"]
+[ext_resource type="PackedScene" uid="uid://c3lscene00001" path="res://scenes/level_3_l_room.tscn" id="12_lroom"]
 [ext_resource type="Script" uid="uid://5o8omk5xv8kg" path="res://scripts/checkpoint/checkpoint_manager.gd" id="4_wj73x"]
 [ext_resource type="PackedScene" uid="uid://cdjvn6om8acy0" path="res://scenes/player.tscn" id="5_0unm6"]
 [ext_resource type="PackedScene" uid="uid://bd7xrxj1vd3ff" path="res://scenes/hud.tscn" id="6_q42ux"]
@@ -26,7 +28,8 @@ narrator_manager_path = NodePath("NarratorManager")
 script = ExtResource("2_jq78i")
 room_scene = ExtResource("3_lsnkt")
 second_room_scene = ExtResource("4_jq78i")
-room_count = 2
+extra_room_scenes = Array[PackedScene]([ExtResource("11_pit"), ExtResource("12_lroom")])
+room_count = 4
 room_container_path = NodePath("../RoomContainer")
 
 [node name="CheckpointManager" type="Node" parent="." unique_id=521412920]

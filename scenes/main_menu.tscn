@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://dqv2ka3j7pxkk"]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=1959466456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=306980999]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.06666667, 0.1254902, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=894311281]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=2001611869]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=409155784]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+theme_override_font_sizes/font_size = 46
+text = "DON'T TURN BACK"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Content" unique_id=113432248]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_font_sizes/font_size = 17
+text = "2026 光核 Game Jam"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Content" unique_id=467318236]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="MainPanel" type="VBoxContainer" parent="Center/Content" unique_id=1294461150]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StartButton" type="Button" parent="Center/Content/MainPanel" unique_id=1480121666]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "开始游戏"
+
+[node name="AchievementsButton" type="Button" parent="Center/Content/MainPanel" unique_id=1838306320]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "成就"
+
+[node name="SettingsButton" type="Button" parent="Center/Content/MainPanel" unique_id=887241629]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "设置"
+
+[node name="DevelopersButton" type="Button" parent="Center/Content/MainPanel" unique_id=486963258]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "开发人员"
+
+[node name="QuitButton" type="Button" parent="Center/Content/MainPanel" unique_id=1075752031]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "退出游戏"
+
+[node name="AchievementsPanel" type="VBoxContainer" parent="Center/Content" unique_id=888145083]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AchievementsTitle" type="Label" parent="Center/Content/AchievementsPanel" unique_id=1677429407]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "成就"
+horizontal_alignment = 1
+
+[node name="AchievementsSummary" type="Label" parent="Center/Content/AchievementsPanel" unique_id=588377139]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+text = "已解锁 0 / 6"
+horizontal_alignment = 1
+
+[node name="AchievementList" type="VBoxContainer" parent="Center/Content/AchievementsPanel" unique_id=606979928]
+custom_minimum_size = Vector2(500, 260)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AchievementsBack" type="Button" parent="Center/Content/AchievementsPanel" unique_id=233830820]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "返回"
+
+[node name="SettingsPanel" type="VBoxContainer" parent="Center/Content" unique_id=36684834]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SettingsTitle" type="Label" parent="Center/Content/SettingsPanel" unique_id=784533721]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "设置"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Center/Content/SettingsPanel" unique_id=1606762663]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="Center/Content/SettingsPanel" unique_id=1118927903]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 80.0
+
+[node name="VolumeValue" type="Label" parent="Center/Content/SettingsPanel" unique_id=826532634]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.9019608, 0.5411765, 1)
+text = "80%"
+horizontal_alignment = 1
+
+[node name="FullscreenToggle" type="CheckButton" parent="Center/Content/SettingsPanel" unique_id=1093507224]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "全屏显示"
+
+[node name="SettingsBack" type="Button" parent="Center/Content/SettingsPanel" unique_id=1833083516]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "返回"
+
+[node name="DevelopersPanel" type="VBoxContainer" parent="Center/Content" unique_id=1329205113]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DevelopersTitle" type="Label" parent="Center/Content/DevelopersPanel" unique_id=639228498]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "开发人员"
+horizontal_alignment = 1
+
+[node name="DevelopersBody" type="Label" parent="Center/Content/DevelopersPanel" unique_id=1320633334]
+custom_minimum_size = Vector2(520, 180)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+theme_override_font_sizes/font_size = 18
+text = "设计 / 程序 / 美术 / 文案：光核 Game Jam 项目组
+
+引擎：Godot 4
+
+感谢每一位参与测试和提出反馈的人。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DevelopersBack" type="Button" parent="Center/Content/DevelopersPanel" unique_id=1686813409]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "返回"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1536335464]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -1,6 +1,8 @@
 extends AnimatedSprite2D
 
-const FRAME_SIZE := 32
+## Shared design grid. One cell is 32 pixels, and one pixel is one world unit.
+const PIXEL_GRID := 32
+const FRAME_SIZE := PIXEL_GRID
 
 const CLIPS := {
 	&"idle": {
@@ -96,6 +98,6 @@ func _build_frames() -> SpriteFrames:
 		for index in count:
 			var atlas := AtlasTexture.new()
 			atlas.atlas = texture
-			atlas.region = Rect2(index * FRAME_SIZE, 0, FRAME_SIZE, 64)
+			atlas.region = Rect2(index * FRAME_SIZE, 0, FRAME_SIZE, PIXEL_GRID * 2)
 			frames.add_frame(clip, atlas)
 	return frames

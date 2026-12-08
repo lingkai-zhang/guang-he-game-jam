@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c7h5gc5aarcsm"]
 
 [ext_resource type="Script" uid="uid://bq0jehgga47vp" path="res://scripts/level_6/level_6_room_2.gd" id="1_dpawv"]
+[ext_resource type="Texture2D" path="res://pixels/env/bg_factory.png" id="bg_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/floor_metal.png" id="metal_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7oadx"]
 size = Vector2(960, 110)
@@ -14,14 +16,18 @@ size = Vector2(40, 160)
 [node name="Level6Room2" type="Node2D" unique_id=586564569]
 script = ExtResource("1_dpawv")
 
-[node name="Background" type="ColorRect" parent="." unique_id=951245972]
+[node name="Background" type="TextureRect" parent="." unique_id=951245972]
 z_index = -20
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
-color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+texture = ExtResource("bg_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=1731583228]
+visible = false
 z_index = -10
 offset_left = 72.0
 offset_top = 48.0
@@ -33,13 +39,24 @@ color = Color(0.09019608, 0.1254902, 0.2, 1)
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1083758866]
 
 [node name="FloorVisual" type="ColorRect" parent="Floor" unique_id=193902958]
+visible = false
 offset_top = 430.0
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
+[node name="FloorArt" type="Sprite2D" parent="Floor"]
+z_index = -1
+texture_filter = 1
+centered = false
+position = Vector2(0, 428)
+texture = ExtResource("metal_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 112)
+
 [node name="FloorTopLine" type="ColorRect" parent="Floor" unique_id=1808103753]
+visible = false
 offset_top = 430.0
 offset_right = 960.0
 offset_bottom = 436.0

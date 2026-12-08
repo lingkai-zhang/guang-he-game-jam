@@ -15,6 +15,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Mirrored, A / Left move right, and that rightward input is the back-death.
 	var is_back_input := (
 		event.is_action_pressed(back_action)
 		or event.is_action_pressed(left_move_action)

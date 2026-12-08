@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://b2tagc4mbkcrb"]
 
 [ext_resource type="Script" uid="uid://cy23e6su1ud5" path="res://scripts/level_6/level_6_room_1.gd" id="1_f5uw1"]
+[ext_resource type="Texture2D" path="res://pixels/env/bg_factory.png" id="bg_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/conveyor.png" id="belt_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/conveyor_roll.png" id="roll_tex"]
+[ext_resource type="Script" path="res://scripts/level_6/conveyor_scroll.gd" id="belt_anim"]
+[ext_resource type="Texture2D" path="res://pixels/env/magma.png" id="magma_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/wall_metal.png" id="wall_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2u758"]
 size = Vector2(780, 110)
@@ -14,14 +20,18 @@ size = Vector2(50, 140)
 [node name="Level6Room1" type="Node2D" unique_id=1791690378]
 script = ExtResource("1_f5uw1")
 
-[node name="Background" type="ColorRect" parent="." unique_id=956181410]
+[node name="Background" type="TextureRect" parent="." unique_id=956181410]
 z_index = -20
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
-color = Color(0.050980393, 0.08627451, 0.14117648, 1)
+texture = ExtResource("bg_tex")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=1896752260]
+visible = false
 z_index = -10
 offset_left = 72.0
 offset_top = 48.0
@@ -34,13 +44,43 @@ color = Color(0.09019608, 0.1254902, 0.2, 1)
 constant_linear_velocity = Vector2(110, 0)
 
 [node name="BeltVisual" type="ColorRect" parent="Conveyor" unique_id=162605087]
+visible = false
 offset_top = 430.0
 offset_right = 780.0
 offset_bottom = 470.0
 mouse_filter = 2
 color = Color(0.2784314, 0.33333334, 0.4117647, 1)
 
+[node name="BeltArt" type="Node2D" parent="Conveyor"]
+z_index = -1
+position = Vector2(0, 430)
+
+[node name="LeftCap" type="Sprite2D" parent="Conveyor/BeltArt"]
+texture_filter = 1
+centered = false
+texture = ExtResource("belt_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 62)
+
+[node name="Rollers" type="Sprite2D" parent="Conveyor/BeltArt"]
+texture_filter = 1
+centered = false
+position = Vector2(64, 0)
+texture = ExtResource("roll_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 680, 62)
+script = ExtResource("belt_anim")
+
+[node name="RightCap" type="Sprite2D" parent="Conveyor/BeltArt"]
+texture_filter = 1
+centered = false
+position = Vector2(744, 0)
+texture = ExtResource("belt_tex")
+region_enabled = true
+region_rect = Rect2(744, 0, 36, 62)
+
 [node name="BeltTop" type="ColorRect" parent="Conveyor" unique_id=979303070]
+visible = false
 offset_top = 430.0
 offset_right = 780.0
 offset_bottom = 436.0
@@ -52,12 +92,19 @@ position = Vector2(390, 485)
 shape = SubResource("RectangleShape2D_2u758")
 
 [node name="MagmaVisual" type="ColorRect" parent="." unique_id=645840082]
+visible = false
 offset_left = 780.0
 offset_top = 430.0
 offset_right = 920.0
 offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.8627451, 0.14901961, 0.14901961, 1)
+
+[node name="MagmaArt" type="Sprite2D" parent="."]
+texture_filter = 1
+centered = false
+position = Vector2(780, 430)
+texture = ExtResource("magma_tex")
 
 [node name="MagmaHazard" type="Area2D" parent="." unique_id=588606355]
 position = Vector2(850, 550)
@@ -76,6 +123,11 @@ offset_right = 950.0
 offset_bottom = 430.0
 mouse_filter = 2
 color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+
+[node name="WallArt" type="Sprite2D" parent="Wall/WallVisual"]
+texture_filter = 1
+centered = false
+texture = ExtResource("wall_tex")
 
 [node name="WallArea" type="Area2D" parent="Wall" unique_id=362290005]
 position = Vector2(925, 360)

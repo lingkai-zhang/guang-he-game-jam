@@ -43,6 +43,8 @@ func physics_tick(delta: float) -> void:
 		_air_launch_speed = 0.0
 
 	var raw_direction := Input.get_axis(&"move_left", &"move_right")
+	if body.reverse_movement_enabled:
+		raw_direction = -raw_direction
 	var direction := raw_direction
 	if body.reverse_movement_enabled:
 		direction = minf(raw_direction, 0.0)
