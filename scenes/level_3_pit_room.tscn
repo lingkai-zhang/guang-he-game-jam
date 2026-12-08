@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c3pitscene001"]
 
 [ext_resource type="Script" uid="uid://b3pitroom0001" path="res://scripts/level_3/level_3_pit_room.gd" id="1_pit"]
-[ext_resource type="Texture2D" path="res://pixels/env/bg_cave.png" id="bg_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/floor_crystal.png" id="floor_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/character1.png" id="char_tex"]
+[ext_resource type="Texture2D" uid="uid://o6r6qnv1x8lj" path="res://pixels/env/bg_cave.png" id="bg_tex"]
+[ext_resource type="Texture2D" uid="uid://bvlb5n2fn88ni" path="res://pixels/env/character1.png" id="char_tex"]
+[ext_resource type="Texture2D" uid="uid://bb1o0shj68k37" path="res://pixels/env/floor_crystal.png" id="floor_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
 size = Vector2(456, 110)
@@ -14,20 +14,25 @@ size = Vector2(420, 110)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
 size = Vector2(60, 70)
 
-[node name="Level3PitRoom" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0n4p7"]
+size = Vector2(40, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1kek"]
+size = Vector2(40, 540)
+
+[node name="Level3PitRoom" type="Node2D" unique_id=993842225]
 script = ExtResource("1_pit")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=2129625525]
 z_index = -20
+texture_filter = 1
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 texture = ExtResource("bg_tex")
 expand_mode = 1
-stretch_mode = 0
-texture_filter = 1
 
-[node name="BackdropPanel" type="ColorRect" parent="."]
+[node name="BackdropPanel" type="ColorRect" parent="." unique_id=147966360]
 visible = false
 z_index = -10
 offset_left = 72.0
@@ -37,19 +42,19 @@ offset_bottom = 408.0
 mouse_filter = 2
 color = Color(0.09019608, 0.1254902, 0.2, 1)
 
-[node name="LeftPlatform" type="StaticBody2D" parent="."]
+[node name="LeftPlatform" type="StaticBody2D" parent="." unique_id=206395566]
 
-[node name="FloorVisual" type="Sprite2D" parent="LeftPlatform"]
+[node name="FloorVisual" type="Sprite2D" parent="LeftPlatform" unique_id=999277098]
 z_index = -1
 texture_filter = 1
 texture_repeat = 1
 position = Vector2(0, 430)
-centered = false
 texture = ExtResource("floor_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 456, 110)
 
-[node name="FloorTopLine" type="ColorRect" parent="LeftPlatform"]
+[node name="FloorTopLine" type="ColorRect" parent="LeftPlatform" unique_id=624436655]
 visible = false
 offset_top = 430.0
 offset_right = 456.0
@@ -57,23 +62,23 @@ offset_bottom = 436.0
 mouse_filter = 2
 color = Color(0.79607844, 0.8352941, 0.88235295, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPlatform"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPlatform" unique_id=316714682]
 position = Vector2(228, 485)
 shape = SubResource("RectangleShape2D_left")
 
-[node name="RightPlatform" type="StaticBody2D" parent="."]
+[node name="RightPlatform" type="StaticBody2D" parent="." unique_id=2136242489]
 
-[node name="FloorVisual" type="Sprite2D" parent="RightPlatform"]
+[node name="FloorVisual" type="Sprite2D" parent="RightPlatform" unique_id=2071715875]
 z_index = -1
 texture_filter = 1
 texture_repeat = 1
 position = Vector2(540, 430)
-centered = false
 texture = ExtResource("floor_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 420, 110)
 
-[node name="FloorTopLine" type="ColorRect" parent="RightPlatform"]
+[node name="FloorTopLine" type="ColorRect" parent="RightPlatform" unique_id=934172105]
 visible = false
 offset_left = 540.0
 offset_top = 430.0
@@ -82,11 +87,11 @@ offset_bottom = 436.0
 mouse_filter = 2
 color = Color(0.79607844, 0.8352941, 0.88235295, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPlatform"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPlatform" unique_id=1287705950]
 position = Vector2(750, 485)
 shape = SubResource("RectangleShape2D_right")
 
-[node name="PitVoid" type="ColorRect" parent="."]
+[node name="PitVoid" type="ColorRect" parent="." unique_id=503515881]
 offset_left = 456.0
 offset_top = 430.0
 offset_right = 540.0
@@ -94,19 +99,20 @@ offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.007843138, 0.023529412, 0.09019608, 1)
 
-[node name="PitPortal" type="Area2D" parent="."]
+[node name="PitPortal" type="Area2D" parent="." unique_id=417202908]
 position = Vector2(498, 505)
 collision_layer = 64
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PitPortal"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitPortal" unique_id=50948316]
 shape = SubResource("RectangleShape2D_pit")
 
-[node name="Character1" type="Node2D" parent="."]
+[node name="Character1" type="Node2D" parent="." unique_id=366045560]
 visible = false
 position = Vector2(250, 366)
 
-[node name="Body" type="TextureRect" parent="Character1"]
+[node name="Body" type="TextureRect" parent="Character1" unique_id=1899440919]
+texture_filter = 1
 offset_left = -27.0
 offset_top = -64.0
 offset_right = 69.0
@@ -114,10 +120,8 @@ offset_bottom = 64.0
 mouse_filter = 2
 texture = ExtResource("char_tex")
 expand_mode = 1
-stretch_mode = 0
-texture_filter = 1
 
-[node name="NameLabel" type="Label" parent="Character1"]
+[node name="NameLabel" type="Label" parent="Character1" unique_id=1108793594]
 offset_left = -30.0
 offset_top = -70.0
 offset_right = 80.0
@@ -127,7 +131,7 @@ theme_override_font_sizes/font_size = 14
 text = "Character1"
 horizontal_alignment = 1
 
-[node name="MirrorItem" type="ColorRect" parent="Character1"]
+[node name="MirrorItem" type="ColorRect" parent="Character1" unique_id=1524446119]
 visible = false
 offset_left = 44.0
 offset_top = 18.0
@@ -136,7 +140,7 @@ offset_bottom = 46.0
 mouse_filter = 2
 color = Color(0.55, 0.86, 0.95, 1)
 
-[node name="Dialogue" type="Label" parent="."]
+[node name="Dialogue" type="Label" parent="." unique_id=1429299176]
 visible = false
 offset_left = 120.0
 offset_top = 150.0
@@ -147,3 +151,17 @@ theme_override_font_sizes/font_size = 22
 text = "敢倒着走，你的胆子真是肥嘟嘟的"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="LeftAirWall" type="StaticBody2D" parent="." unique_id=1385120001]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftAirWall" unique_id=1341041903]
+position = Vector2(-20, 270)
+shape = SubResource("RectangleShape2D_0n4p7")
+
+[node name="RightAirWall" type="StaticBody2D" parent="." unique_id=1202049256]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightAirWall" unique_id=207304788]
+position = Vector2(980, 270)
+shape = SubResource("RectangleShape2D_s1kek")

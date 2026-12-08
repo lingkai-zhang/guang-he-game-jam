@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-@onready var room_label: Label = $Overlay/RoomLabel
-@onready var help_label: Label = $Overlay/HelpLabel
 @onready var fade_overlay: ColorRect = $Overlay/FadeOverlay
 @onready var complete_panel: Control = $Overlay/CompletePanel
 
@@ -13,8 +11,8 @@ func _ready() -> void:
 	complete_panel.visible = false
 
 
-func set_room_label(current_room: int, total_rooms: int) -> void:
-	room_label.text = "ROOM %d / %d" % [current_room, total_rooms]
+func set_room_label(_current_room: int, _total_rooms: int) -> void:
+	pass
 
 
 func fade_to_black(duration: float = 0.12) -> void:
@@ -41,7 +39,6 @@ func flash_page_turn() -> void:
 
 func show_level_complete() -> void:
 	complete_panel.visible = true
-	help_label.visible = false
 
 
 func _fade_overlay_to(alpha: float, duration: float) -> void:

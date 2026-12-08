@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://datphnh4uc8pm"]
 
 [ext_resource type="Script" uid="uid://clr3muufm50x3" path="res://scripts/level_6/level_6_room_3.gd" id="1_oeu74"]
-[ext_resource type="Texture2D" path="res://pixels/env/bg_factory.png" id="bg_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/floor_metal.png" id="metal_tex"]
+[ext_resource type="Texture2D" uid="uid://5xjo1pepqxgf" path="res://pixels/env/bg_factory.png" id="bg_tex"]
+[ext_resource type="Texture2D" uid="uid://bdnyxwd2xndy8" path="res://pixels/env/floor_metal.png" id="metal_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ygjc"]
 size = Vector2(130, 110)
@@ -30,13 +30,12 @@ script = ExtResource("1_oeu74")
 
 [node name="Background" type="TextureRect" parent="." unique_id=785519004]
 z_index = -20
+texture_filter = 1
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 texture = ExtResource("bg_tex")
 expand_mode = 1
-stretch_mode = 0
-texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=725187641]
 visible = false
@@ -58,12 +57,12 @@ offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="StartFloor"]
+[node name="FloorArt" type="Sprite2D" parent="StartFloor" unique_id=1733356998]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(0, 428)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 130, 112)
 
@@ -82,12 +81,12 @@ offset_bottom = 412.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="Platform1"]
+[node name="FloorArt" type="Sprite2D" parent="Platform1" unique_id=1185964781]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(180, 388)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 24)
 
@@ -106,12 +105,12 @@ offset_bottom = 362.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="Platform2"]
+[node name="FloorArt" type="Sprite2D" parent="Platform2" unique_id=96635008]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(340, 338)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 24)
 
@@ -130,12 +129,12 @@ offset_bottom = 312.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="Platform3"]
+[node name="FloorArt" type="Sprite2D" parent="Platform3" unique_id=1508263996]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(500, 288)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 24)
 
@@ -154,12 +153,12 @@ offset_bottom = 362.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="Platform4"]
+[node name="FloorArt" type="Sprite2D" parent="Platform4" unique_id=288353437]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(660, 338)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 24)
 
@@ -178,27 +177,18 @@ offset_bottom = 412.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="DeadEndPlatform"]
+[node name="FloorArt" type="Sprite2D" parent="DeadEndPlatform" unique_id=1919480468]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(820, 388)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 120, 24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeadEndPlatform" unique_id=269463024]
 position = Vector2(880, 401)
 shape = SubResource("RectangleShape2D_qdots")
-
-[node name="DeadEndLabel" type="Label" parent="." unique_id=1663511318]
-offset_left = 790.0
-offset_top = 330.0
-offset_right = 950.0
-offset_bottom = 370.0
-theme_override_colors/font_color = Color(0.9882353, 0.64705884, 0.64705884, 1)
-text = "无路可走"
-horizontal_alignment = 1
 
 [node name="FallHazard" type="Area2D" parent="." unique_id=1243406589]
 position = Vector2(480, 550)

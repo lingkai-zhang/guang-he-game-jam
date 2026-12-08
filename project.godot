@@ -16,9 +16,9 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
 
-_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 AchievementManager="*res://scripts/menu/achievement_manager.gd"
 SettingsManager="*res://scripts/menu/settings_manager.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 

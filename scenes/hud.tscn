@@ -14,28 +14,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="RoomLabel" type="Label" parent="Overlay" unique_id=1698269199]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 284.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
-theme_override_font_sizes/font_size = 20
-text = "ROOM 1 / 3"
-
-[node name="HelpLabel" type="Label" parent="Overlay" unique_id=362049538]
-layout_mode = 0
-offset_left = 480.0
-offset_top = 24.0
-offset_right = 936.0
-offset_bottom = 56.0
-theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
-theme_override_font_sizes/font_size = 14
-text = "MOVE_RIGHT / JUMP    |    BACK_ACTION = DEATH"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="FadeOverlay" type="ColorRect" parent="Overlay" unique_id=154586057]
 layout_mode = 0
 anchor_right = 1.0
