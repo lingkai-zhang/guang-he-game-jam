@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="Don't Turn Back"
-run/main_scene="res://main.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+AchievementManager="*res://scripts/menu/achievement_manager.gd"
+SettingsManager="*res://scripts/menu/settings_manager.gd"
 
 [display]
 
@@ -78,8 +80,8 @@ back_action={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
-textures/canvas_textures/default_texture_filter=0

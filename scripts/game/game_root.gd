@@ -45,4 +45,9 @@ func _on_level_completed() -> void:
 	print("LEVEL COMPLETED")
 	player.set_control_enabled(false)
 	hud.show_level_complete()
+
+	var achievements := get_node_or_null("/root/AchievementManager")
+	if achievements != null and achievements.has_method("unlock_for_completed_scene"):
+		achievements.unlock_for_completed_scene(scene_file_path)
+
 	transition_manager.advance_after_level(scene_file_path, narrator_manager, hud)
