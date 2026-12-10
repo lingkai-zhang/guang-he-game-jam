@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" path="res://pixels/env/bg_cave.png" id="bg_tex"]
 [ext_resource type="Texture2D" path="res://pixels/env/floor_crystal.png" id="floor_tex"]
 [ext_resource type="Texture2D" path="res://pixels/env/door_iron.png" id="door_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_left.png" id="wall_left_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_ceiling.png" id="wall_ceiling_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/cave_wall_right.png" id="wall_right_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/wall_crystal_left.png" id="wall_left_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/wall_crystal_ceiling.png" id="wall_ceiling_tex"]
+[ext_resource type="Texture2D" path="res://pixels/env/wall_crystal_right.png" id="wall_right_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left_wall"]
 size = Vector2(100, 540)

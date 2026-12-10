@@ -48,6 +48,8 @@ func _on_room_changed(room_index: int, _entry_side: int, spawn_position: Vector2
 		_has_moved_right = false
 	elif room_index == 2:
 		player.set_bidirectional_controls(false)
+	elif room_index == 3:
+		player.set_bidirectional_controls(false)
 	else:
 		player.set_bidirectional_controls(false)
 	_last_x = spawn_position.x
@@ -71,6 +73,9 @@ func _on_player_died() -> void:
 	elif current_room == 2:
 		target_room = 1
 		target_position = _room_two_start
+	elif current_room == 3:
+		target_room = 3
+		target_position = Vector2(80.0, 430.0)
 
 	await hud.fade_to_black(0.12)
 	if room_manager.current_room_index != target_room:

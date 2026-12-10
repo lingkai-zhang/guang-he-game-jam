@@ -7,7 +7,8 @@ signal narrative_event(event_id: String)
 @export var room_one_scene: PackedScene
 @export var room_two_scene: PackedScene
 @export var room_three_scene: PackedScene
-@export_range(3, 3, 1) var room_count: int = 3
+@export var room_four_scene: PackedScene
+@export_range(1, 8, 1) var room_count: int = 4
 @export var room_container_path: NodePath
 
 var current_room_index: int = -1
@@ -16,7 +17,7 @@ var _switch_pending: bool = false
 
 
 func get_room_count() -> int:
-	return 3
+	return room_count
 
 
 func start(start_room_index: int = 0) -> void:
@@ -24,7 +25,7 @@ func start(start_room_index: int = 0) -> void:
 
 
 func switch_room(target_room_index: int, entry_side: int = 1) -> void:
-	target_room_index = clampi(target_room_index, 0, 2)
+	target_room_index = clampi(target_room_index, 0, room_count - 1)
 	if target_room_index == current_room_index and is_instance_valid(current_room):
 		return
 
@@ -43,6 +44,8 @@ func switch_room(target_room_index: int, entry_side: int = 1) -> void:
 		scene = room_two_scene
 	elif target_room_index == 2:
 		scene = room_three_scene
+	elif target_room_index == 3:
+		scene = room_four_scene
 	var room := scene.instantiate()
 	room.room_index = target_room_index
 	container.add_child(room)
@@ -68,7 +71,7 @@ func _arm_room_after_teleport(room: Node) -> void:
 
 
 func _on_exit_requested() -> void:
-	if _switch_pending or current_room_index >= 2:
+	if _switch_pending or current_room_index >= room_count - 1:
 		return
 	_switch_pending = true
 	call_deferred(&"_complete_exit_switch")

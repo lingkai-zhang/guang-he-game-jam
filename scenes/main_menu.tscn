@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqv2ka3j7pxkk"]
 
 [ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" path="res://pixels/ui/menu_cover.png" id="2_cover"]
 
 [node name="MainMenu" type="Control" unique_id=1959466456]
 layout_mode = 3
@@ -16,26 +17,55 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.043137256, 0.06666667, 0.1254902, 1)
 
-[node name="Center" type="CenterContainer" parent="." unique_id=894311281]
-layout_mode = 0
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("2_cover")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Scrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 620.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.07, 0.46)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=894311281]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_right = 560.0
+grow_vertical = 2
 
 [node name="Content" type="VBoxContainer" parent="Center" unique_id=2001611869]
-custom_minimum_size = Vector2(620, 0)
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Center/Content" unique_id=409155784]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
-theme_override_font_sizes/font_size = 46
+theme_override_colors/font_outline_color = Color(0.015, 0.02, 0.04, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 42
 text = "DON'T TURN BACK"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/Content" unique_id=113432248]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_color = Color(0.82, 0.86, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.015, 0.02, 0.04, 0.85)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 17
 text = "2026 光核 Game Jam"
 horizontal_alignment = 1

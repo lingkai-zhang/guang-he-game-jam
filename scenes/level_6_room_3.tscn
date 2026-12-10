@@ -25,6 +25,9 @@ size = Vector2(120, 22)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tndoj"]
 size = Vector2(960, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_exit"]
+size = Vector2(48, 90)
+
 [node name="Level6Room3" type="Node2D" unique_id=638154740]
 script = ExtResource("1_oeu74")
 
@@ -189,6 +192,14 @@ region_rect = Rect2(0, 0, 120, 24)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeadEndPlatform" unique_id=269463024]
 position = Vector2(880, 401)
 shape = SubResource("RectangleShape2D_qdots")
+
+[node name="RightExit" type="Area2D" parent="."]
+position = Vector2(916, 360)
+collision_layer = 8388608
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightExit"]
+shape = SubResource("RectangleShape2D_right_exit")
 
 [node name="FallHazard" type="Area2D" parent="." unique_id=1243406589]
 position = Vector2(480, 550)

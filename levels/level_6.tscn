@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b2tagc4mbkcrb" path="res://scenes/level_6_room_1.tscn" id="3_m516p"]
 [ext_resource type="PackedScene" uid="uid://c7h5gc5aarcsm" path="res://scenes/level_6_room_2.tscn" id="4_l3m5x"]
 [ext_resource type="PackedScene" uid="uid://datphnh4uc8pm" path="res://scenes/level_6_room_3.tscn" id="5_t207q"]
+[ext_resource type="PackedScene" path="res://scenes/level_6_room_4.tscn" id="12_room4"]
 [ext_resource type="Script" uid="uid://woxlcek47um1" path="res://scripts/level_6/level_6_checkpoint_controller.gd" id="6_g7b2g"]
 [ext_resource type="Script" uid="uid://icjpo1ur5bt6" path="res://scripts/game/level_transition_manager.gd" id="7_6s2qa"]
 [ext_resource type="PackedScene" uid="uid://cdjvn6om8acy0" path="res://scenes/player.tscn" id="8_eo5pq"]
@@ -28,6 +29,8 @@ script = ExtResource("2_kx1xp")
 room_one_scene = ExtResource("3_m516p")
 room_two_scene = ExtResource("4_l3m5x")
 room_three_scene = ExtResource("5_t207q")
+room_four_scene = ExtResource("12_room4")
+room_count = 4
 room_container_path = NodePath("../RoomContainer")
 
 [node name="CheckpointManager" type="Node" parent="." unique_id=1216256016]

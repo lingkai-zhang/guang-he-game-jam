@@ -22,7 +22,15 @@
     {
       "id": "level6_room3_entry",
       "room_index": 2,
-      "text": "“看吧，我提醒过你。这里没有出口。”",
+      "text": "“看吧，我提醒过你。还想往右，就走到最边上。”",
+      "delay_before": 0.3,
+      "hold": 3.8,
+      "style": "normal"
+    },
+    {
+      "id": "level6_room4_entry",
+      "room_index": 3,
+      "text": "“只有两边站得住。中间的台子从右边来，再从左边离开。”",
       "delay_before": 0.3,
       "hold": 3.8,
       "style": "normal"
