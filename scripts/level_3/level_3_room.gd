@@ -81,6 +81,9 @@ func _on_key_body_entered(body: Node) -> void:
 	_key_collected = true
 	key_visual.visible = false
 	key_pickup.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"key_pickup", 0.0, 1.12)
 
 
 func _on_hazard_body_entered(body: Node) -> void:
@@ -124,6 +127,9 @@ func _on_gold_key_body_entered(body: Node) -> void:
 	_gold_taken = true
 	gold_visual.visible = false
 	gold_key.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"key_pickup", -2.0, 0.88)
 	var manager := _room_manager()
 	if manager != null:
 		manager.has_return_key = true

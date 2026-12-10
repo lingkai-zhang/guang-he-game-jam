@@ -38,9 +38,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed(&"popup_yes"):
 		get_viewport().set_input_as_handled()
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio != null:
+			audio.play_sfx(&"ui_click", -3.0, 0.82)
 		_run_yes_sequence()
 	elif event.is_action_pressed(&"popup_no"):
 		get_viewport().set_input_as_handled()
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio != null:
+			audio.play_sfx(&"ui_click", -4.0, 1.08)
 		var screen_size := get_viewport().get_visible_rect().size
 		var random_position := Vector2(
 			randf_range(-180.0, screen_size.x - 110.0),
@@ -65,6 +71,13 @@ func _spawn_popup(position_value: Vector2, rotation_value: float, scale_value: V
 	popup.pivot_offset = popup.size * 0.5
 	popup.z_index = _popups.size() + 1
 	_popups.append(popup)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(
+			&"popup_spawn",
+			maxf(-10.0, -2.0 - float(_popups.size()) * 0.08),
+			randf_range(0.94, 1.08)
+		)
 
 
 func _run_yes_sequence() -> void:
@@ -85,6 +98,9 @@ func _start_clear_sequence() -> void:
 		return
 	_clearing = true
 	_trap_running = false
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"popup_spawn", 2.0, 1.35)
 	var snapshot := _popups.duplicate()
 	for index in range(snapshot.size()):
 		var popup: Control = snapshot[index]

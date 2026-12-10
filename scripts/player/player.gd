@@ -17,6 +17,7 @@ signal back_action_started
 var control_enabled: bool = false
 var is_dead: bool = false
 var facing_direction: int = 1
+var last_death_reason: StringName = &"generic"
 var _invulnerability_left: float = 0.0
 
 
@@ -64,10 +65,11 @@ func begin_back_step() -> void:
 	velocity = Vector2.ZERO
 
 
-func die() -> void:
+func die(reason: StringName = &"generic") -> void:
 	if is_dead:
 		return
 	is_dead = true
+	last_death_reason = reason
 	control_enabled = false
 	velocity = Vector2.ZERO
 	player_died.emit()
@@ -81,6 +83,7 @@ func place_at(world_position: Vector2) -> void:
 func respawn_at(world_position: Vector2) -> void:
 	place_at(world_position)
 	is_dead = false
+	last_death_reason = &"generic"
 	_invulnerability_left = respawn_invulnerability
 	control_enabled = false
 	if reverse_movement_enabled:

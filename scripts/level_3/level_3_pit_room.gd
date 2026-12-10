@@ -7,8 +7,8 @@ signal narrative_event(event_id: String)
 @export var room_index: int = 2
 
 @onready var pit_portal: Area2D = $PitPortal
-@onready var npc: Node2D = $Character1
-@onready var mirror_item: ColorRect = $Character1/MirrorItem
+@onready var npc: Node2D = $FatDudu
+@onready var mirror_item: ColorRect = $FatDudu/MirrorItem
 @onready var dialogue: Label = $Dialogue
 
 var _fell: bool = false
@@ -81,7 +81,7 @@ func _drop_npc() -> void:
 	await get_tree().create_timer(2.4).timeout
 	if not is_inside_tree() or _fell:
 		return
-	dialogue.text = "‘Character1’递给你一面镜子\n按下 F 使用镜子"
+	dialogue.text = "‘肥嘟嘟’递给你一面镜子\n按下 F 使用镜子"
 	mirror_item.visible = true
 	_mirror_offered = true
 

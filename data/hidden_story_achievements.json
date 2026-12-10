@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "achievements": [
+    {
+      "id": "hidden_level_1",
+      "scene_path": "res://main.tscn",
+      "name": "第一关 · 耳旁风",
+      "description": "触发第一关的所有隐藏剧情。",
+      "required_lines": [
+        "idle_3s",
+        "idle_8s",
+        "idle_15s",
+        "idle_30s",
+        "death_1",
+        "death_2",
+        "death_4",
+        "death_5_plus"
+      ]
+    },
+    {
+      "id": "hidden_level_2",
+      "scene_path": "res://levels/level_2.tscn",
+      "name": "第二关 · 耐心测试",
+      "description": "触发第二关的所有隐藏剧情。",
+      "required_lines": [
+        "level2_idle_5s",
+        "level2_idle_12s",
+        "level2_death_1",
+        "level2_death_2_plus"
+      ]
+    },
+    {
+      "id": "hidden_level_3",
+      "scene_path": "res://levels/level_3.tscn",
+      "name": "第三关 · 镜像全见",
+      "description": "触发第三关的所有隐藏剧情。",
+      "required_lines": [
+        "level3_back_action",
+        "level3_key_fell",
+        "level3_key_returned",
+        "level3_mirror_crossed",
+        "level3_idle_7s"
+      ]
+    },
+    {
+      "id": "hidden_level_4",
+      "scene_path": "res://levels/level_4.tscn",
+      "name": "第四关 · 窗口考古",
+      "description": "触发第四关的所有隐藏剧情。",
+      "required_lines": [
+        "level4_popups_cleared"
+      ]
+    },
+    {
+      "id": "hidden_level_5",
+      "scene_path": "res://levels/level_5.tscn",
+      "name": "第五关 · 绕路收藏家",
+      "description": "触发第五关的所有隐藏剧情。",
+      "required_lines": [
+        "level5_arm_grabbed",
+        "level5_portal_ready",
+        "level5_portal_returned"
+      ]
+    },
+    {
+      "id": "hidden_level_6",
+      "scene_path": "res://levels/level_6.tscn",
+      "name": "第六关 · 全部提醒",
+      "description": "触发第六关的所有隐藏剧情。",
+      "required_lines": [
+        "level6_room2_entry",
+        "level6_room3_entry",
+        "level6_room4_entry",
+        "level6_wall_broken"
+      ]
+    }
+  ]
+}

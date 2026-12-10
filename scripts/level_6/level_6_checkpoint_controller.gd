@@ -74,8 +74,12 @@ func _on_player_died() -> void:
 		target_room = 1
 		target_position = _room_two_start
 	elif current_room == 3:
-		target_room = 3
-		target_position = Vector2(80.0, 430.0)
+		if player.last_death_reason == &"self":
+			target_room = 1
+			target_position = _room_two_start
+		else:
+			target_room = 3
+			target_position = Vector2(80.0, 430.0)
 
 	await hud.fade_to_black(0.12)
 	if room_manager.current_room_index != target_room:

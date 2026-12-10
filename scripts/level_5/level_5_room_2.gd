@@ -46,6 +46,9 @@ func _on_plate_body_entered(body: Node) -> void:
 	plate_area.set_deferred("monitoring", false)
 	portal.set_active(true)
 	portal_area.set_deferred("monitoring", true)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"portal_ready")
 	narrative_event.emit("parkour_portal_ready")
 
 
@@ -53,6 +56,9 @@ func _on_portal_body_entered(body: Node) -> void:
 	if not _portal_ready or not body.is_in_group("player"):
 		return
 	portal_area.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"portal_enter")
 	portal_entered.emit()
 
 

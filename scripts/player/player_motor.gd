@@ -73,6 +73,9 @@ func physics_tick(delta: float) -> void:
 		_coyote_timer = 0.0
 		_jump_buffer_timer = 0.0
 		jumped_this_tick = true
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio != null:
+			audio.play_sfx(&"jump")
 
 	if (
 		body.double_jump_enabled
@@ -84,6 +87,9 @@ func physics_tick(delta: float) -> void:
 		body.velocity.y = double_jump_velocity
 		_air_jumps_available -= 1
 		_jump_buffer_timer = 0.0
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio != null:
+			audio.play_sfx(&"double_jump")
 
 	if Input.is_action_just_released(&"jump") and body.velocity.y < 0.0:
 		body.velocity.y *= jump_release_multiplier

@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://dqv2ka3j7pxkk"]
 
-[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1_l6cm7"]
-[ext_resource type="Texture2D" path="res://pixels/ui/menu_cover.png" id="2_cover"]
+[ext_resource type="Script" uid="uid://blw71jmrt565n" path="res://scripts/menu/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://corq14b8peb12" path="res://pixels/ui/menu_cover.png" id="2_cover"]
 
 [node name="MainMenu" type="Control" unique_id=1959466456]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
 [node name="Background" type="ColorRect" parent="." unique_id=306980999]
@@ -17,7 +19,8 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.043137256, 0.06666667, 0.1254902, 1)
 
-[node name="Cover" type="TextureRect" parent="."]
+[node name="Cover" type="TextureRect" parent="." unique_id=2115872102]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,12 +28,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture_filter = 1
 texture = ExtResource("2_cover")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Scrim" type="ColorRect" parent="."]
+[node name="Scrim" type="ColorRect" parent="." unique_id=853809916]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -120,9 +122,17 @@ theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
 text = "已解锁 0 / 6"
 horizontal_alignment = 1
 
-[node name="AchievementList" type="VBoxContainer" parent="Center/Content/AchievementsPanel" unique_id=606979928]
-custom_minimum_size = Vector2(500, 260)
+[node name="AchievementScroll" type="ScrollContainer" parent="Center/Content/AchievementsPanel" unique_id=1821486039]
+custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="AchievementList" type="VBoxContainer" parent="Center/Content/AchievementsPanel/AchievementScroll" unique_id=606979928]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="AchievementsBack" type="Button" parent="Center/Content/AchievementsPanel" unique_id=233830820]

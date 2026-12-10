@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var fade_overlay: ColorRect = $Overlay/FadeOverlay
 @onready var complete_panel: Control = $Overlay/CompletePanel
+@onready var death_count_label: Label = $Overlay/DeathCountLabel
 
 var _fade_tween: Tween = null
 
@@ -9,6 +10,11 @@ var _fade_tween: Tween = null
 func _ready() -> void:
 	fade_overlay.color.a = 0.0
 	complete_panel.visible = false
+	death_count_label.text = "死亡次数：0"
+
+
+func set_death_count(total_deaths: int) -> void:
+	death_count_label.text = "死亡次数：%d" % total_deaths
 
 
 func set_room_label(_current_room: int, _total_rooms: int) -> void:
@@ -26,6 +32,9 @@ func fade_from_black(duration: float = 0.25) -> void:
 func flash_page_turn() -> void:
 	if fade_overlay.color.a > 0.05:
 		return
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"page_turn")
 	_kill_fade_tween()
 
 	fade_overlay.color.a = 0.58

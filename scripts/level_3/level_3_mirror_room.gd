@@ -34,6 +34,9 @@ func _on_mirror_body_entered(body: Node) -> void:
 		return
 	_mirrored = true
 	mirror_area.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"portal_ready")
 	narrative_event.emit("mirror_crossed")
 	await _flash_screen()
 	if not is_instance_valid(body) or not body.has_method("set_mirror_controls"):

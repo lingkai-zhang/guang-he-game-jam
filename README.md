@@ -129,7 +129,8 @@ MainMenu
 
 ### 成就
 
-`AchievementManager` 是 Autoload，读取 `user://achievements.cfg`。
+`AchievementManager` 是 Autoload，成就和隐藏剧情进度统一保存在
+`user://save_data.cfg` 的 `unlocked`、`hidden_lines` 区段。
 
 每个关卡通关时，GameRoot 会调用：
 
@@ -148,7 +149,7 @@ AchievementManager.unlock_for_completed_scene(scene_file_path)
 
 ### 设置
 
-`SettingsManager` 是 Autoload，读取 `user://settings.cfg`，当前支持：
+`SettingsManager` 是 Autoload，设置统一保存在 `user://save_data.cfg`，当前支持：
 
 - Master 音量百分比
 - 全屏/窗口模式
@@ -159,6 +160,24 @@ AchievementManager.unlock_for_completed_scene(scene_file_path)
 
 1. 在 `settings_manager.gd` 中增加变量、加载和应用逻辑。
 2. 在 `main_menu.tscn` 的 SettingsPanel 中增加控件。
+
+### 存档与发布
+
+`SaveManager` 是第一个加载的 Autoload，所有玩家数据只写入一个文件：
+
+```text
+user://save_data.cfg
+```
+
+该文件位于玩家的 Godot 用户数据目录，不会进入 GitHub 仓库、源码压缩包或
+游戏导出包。首次运行新版本时会自动读取旧的 `user://settings.cfg` 和
+`user://achievements.cfg` 并迁移到新文件，旧文件保留作为备份。
+
+如果需要在开发机上查看实际路径，可运行：
+
+```gdscript
+print(SaveManager.get_save_path())
+```
 3. 在 `main_menu.gd` 中连接信号并更新持久化值。
 
 ## 通用关卡场景结构
@@ -581,7 +600,7 @@ hud.show_level_complete()
 - 主场景能运行。
 - 主菜单的开始游戏、成就、设置、开发人员面板可操作。
 - 设置修改后重启项目仍然生效。
-- 关卡通关成就会写入 `user://achievements.cfg`。
+- 关卡通关成就会写入 `user://save_data.cfg`。
 - WASD 输入正常。
 - 普通后退死亡播放 `down` 动画。
 - 复活不会重复触发危险区。
@@ -606,8 +625,8 @@ git push -u origin feature/level-7
 
 ## 当前已知边界
 
-- 无正式音乐和音效。
+- 音效已接入，但仍缺少音乐、脚步声和部分机械循环音。
 - 部分关卡仍是纯色占位视觉。
-- 没有持久化存档系统。
+- 玩家数据统一保存在 `user://save_data.cfg`，不会随项目发布。
 - 第六关结局暂用通关占位画面承载叙述。
 - 新增系统优先使用信号或明确方法接口，避免跨脚本直接修改大量内部字段。

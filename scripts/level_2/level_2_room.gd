@@ -99,6 +99,9 @@ func _on_spike_body_entered(body: Node) -> void:
 
 	_spike_triggered = true
 	spike_trigger.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"break", -5.0, 1.18)
 	var left_home := left_spikes.position
 	var right_home := right_spikes.position
 

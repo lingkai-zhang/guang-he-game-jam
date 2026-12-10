@@ -2,44 +2,44 @@
   "schema_version": 1,
   "speaker": "叙述者",
   "opening": [
-    {
-      "id": "level5_opening",
-      "text": "“金币就在前面。走过去拿到，事情就结束了。”",
-      "delay_before": 0.3,
-      "hold": 3.4,
-      "style": "normal"
-    }
+	{
+	  "id": "level5_opening",
+	  "text": "或许你是一个视金钱如粪土的人，或许你可以考虑把它给我…",
+	  "delay_before": 0.3,
+	  "hold": 3.4,
+	  "style": "normal"
+	}
   ],
   "events": {
-    "arm_grabbed_goal": {
-      "id": "level5_arm_grabbed",
-      "text": "“机械臂说它帮你保管一下。继续往前吧。”",
-      "delay_before": 0.2,
-      "hold": 3.5,
-      "style": "normal"
-    },
-    "parkour_portal_ready": {
-      "id": "level5_portal_ready",
-      "text": "“传送门亮了。踩进去，应该能回去。”",
-      "delay_before": 0.2,
-      "hold": 3.2,
-      "style": "normal"
-    },
-    "portal_returned": {
-      "id": "level5_portal_returned",
-      "text": "“欢迎回来。金币就在你右边，这次别再往前走了。”",
-      "delay_before": 0.3,
-      "hold": 3.6,
-      "style": "normal"
-    }
+	"arm_grabbed_goal": {
+	  "id": "level5_arm_grabbed",
+	  "text": "你也看到了，这真不是我干的，虽然我确实很想要，但很显然不是现在",
+	  "delay_before": 0.2,
+	  "hold": 3.5,
+	  "style": "normal"
+	},
+	"parkour_portal_ready": {
+	  "id": "level5_portal_ready",
+	  "text": "哼哼哈哈，跟金币说再见吧",
+	  "delay_before": 0.2,
+	  "hold": 3.2,
+	  "style": "normal"
+	},
+	"portal_returned": {
+	  "id": "level5_portal_returned",
+	  "text": "好久不见啊，我还是喜欢你刚刚那副桀骜不驯的样子",
+	  "delay_before": 0.3,
+	  "hold": 3.6,
+	  "style": "normal"
+	}
   },
   "level_complete": [
-    {
-      "id": "level5_complete",
-      "text": "“终于拿到了。绕这一圈不亏，至少你记住了路。”",
-      "delay_before": 0.2,
-      "hold": 3.5,
-      "style": "soft"
-    }
+	{
+	  "id": "level5_complete",
+	  "text": "恭喜您，你问我恭喜什么？当然是恭喜你这个游戏并没有开放商城啦，所以你可以安全地留着你的金币，开心吧？",
+	  "delay_before": 0.2,
+	  "hold": 3.5,
+	  "style": "soft"
+	}
   ]
 }

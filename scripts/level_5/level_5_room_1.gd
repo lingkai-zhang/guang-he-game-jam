@@ -9,6 +9,13 @@ signal mechanism_triggered
 @export var arm_triggered: bool = false
 @export var portal_returned: bool = false
 
+const COIN_START_POSITION := Vector2(500.0, 400.0)
+const COIN_DROP_POSITION := Vector2(80.0, 400.0)
+const ARM_GRAB_POSITION_Y := 76.0
+const ARM_CARRY_POSITION_Y := 58.0
+const ARM_HIDDEN_POSITION_Y := -330.0
+
+@onready var mechanical_arm: Node2D = $MechanicalArm
 @onready var arm_hand: Node2D = $MechanicalArm/ArmHand
 @onready var arm_trigger: Area2D = $ArmTrigger
 @onready var exit_area: Area2D = $ExitArea
@@ -45,13 +52,14 @@ func get_entry_position(entry_side: int) -> Vector2:
 
 
 func _apply_state() -> void:
-	if arm_triggered:
-		arm_hand.position = Vector2(80.0, 60.0)
-		coin.position = Vector2(80.0, 400.0)
-	else:
-		arm_hand.position = Vector2(500.0, 60.0)
-		coin.position = Vector2(500.0, 400.0)
+	mechanical_arm.visible = false
+	mechanical_arm.position = Vector2.ZERO
+	arm_hand.position = Vector2(COIN_START_POSITION.x, ARM_HIDDEN_POSITION_Y)
 	coin.visible = true
+	if arm_triggered:
+		coin.position = COIN_DROP_POSITION
+	else:
+		coin.position = COIN_START_POSITION
 
 
 func _on_arm_trigger_body_entered(body: Node) -> void:
@@ -61,34 +69,97 @@ func _on_arm_trigger_body_entered(body: Node) -> void:
 	arm_trigger.set_deferred("monitoring", false)
 	arm_triggered = true
 	mechanism_triggered.emit()
-	narrative_event.emit("arm_grabbed_goal")
 	await _play_arm_sequence()
 	_arm_animating = false
 	exit_area.monitoring = true
 
 
 func _play_arm_sequence() -> void:
-	var drop_tween := create_tween()
-	drop_tween.set_trans(Tween.TRANS_QUAD)
-	drop_tween.set_ease(Tween.EASE_IN_OUT)
-	drop_tween.tween_property(arm_hand, "position", Vector2(500.0, 380.0), 0.35)
-	await drop_tween.finished
+	var audio := get_node_or_null("/root/AudioManager")
+	mechanical_arm.visible = true
+	mechanical_arm.position = Vector2.ZERO
+	coin.visible = true
+	coin.position = COIN_START_POSITION
+	arm_hand.position = Vector2(COIN_START_POSITION.x, ARM_HIDDEN_POSITION_Y)
 
-	coin.visible = false
+	var extend_tween := create_tween()
+	extend_tween.set_trans(Tween.TRANS_QUAD)
+	extend_tween.set_ease(Tween.EASE_OUT)
+	extend_tween.tween_property(
+		arm_hand,
+		"position:y",
+		ARM_GRAB_POSITION_Y,
+		0.42
+	)
+	await extend_tween.finished
+	if audio != null:
+		audio.play_sfx(&"key_pickup", -3.0, 0.92)
+	narrative_event.emit("arm_grabbed_goal")
+
+	var lift_tween := create_tween()
+	lift_tween.set_parallel(true)
+	lift_tween.set_trans(Tween.TRANS_QUAD)
+	lift_tween.set_ease(Tween.EASE_IN_OUT)
+	lift_tween.tween_property(
+		arm_hand,
+		"position:y",
+		ARM_CARRY_POSITION_Y,
+		0.18
+	)
+	lift_tween.tween_property(
+		coin,
+		"position:y",
+		COIN_START_POSITION.y - (ARM_GRAB_POSITION_Y - ARM_CARRY_POSITION_Y),
+		0.18
+	)
+	await lift_tween.finished
+
 	var carry_tween := create_tween()
 	carry_tween.set_parallel(true)
 	carry_tween.set_trans(Tween.TRANS_QUAD)
 	carry_tween.set_ease(Tween.EASE_IN_OUT)
-	carry_tween.tween_property(arm_hand, "position", Vector2(80.0, 380.0), 0.6)
-	carry_tween.tween_property(coin, "position", Vector2(80.0, 400.0), 0.6)
+	carry_tween.tween_property(
+		arm_hand,
+		"position:x",
+		COIN_DROP_POSITION.x,
+		0.65
+	)
+	carry_tween.tween_property(
+		coin,
+		"position:x",
+		COIN_DROP_POSITION.x,
+		0.65
+	)
 	await carry_tween.finished
-	coin.visible = true
 
-	var lift_tween := create_tween()
-	lift_tween.set_trans(Tween.TRANS_QUAD)
-	lift_tween.set_ease(Tween.EASE_IN_OUT)
-	lift_tween.tween_property(arm_hand, "position", Vector2(80.0, 60.0), 0.3)
-	await lift_tween.finished
+	var lower_tween := create_tween()
+	lower_tween.set_parallel(true)
+	lower_tween.set_trans(Tween.TRANS_QUAD)
+	lower_tween.set_ease(Tween.EASE_IN)
+	lower_tween.tween_property(
+		arm_hand,
+		"position:y",
+		ARM_GRAB_POSITION_Y,
+		0.2
+	)
+	lower_tween.tween_property(coin, "position", COIN_DROP_POSITION, 0.2)
+	await lower_tween.finished
+
+	coin.position = COIN_DROP_POSITION
+	coin.visible = true
+	if audio != null:
+		audio.play_sfx(&"key_pickup", -6.0, 0.78)
+	var retract_tween := create_tween()
+	retract_tween.set_trans(Tween.TRANS_QUAD)
+	retract_tween.set_ease(Tween.EASE_IN)
+	retract_tween.tween_property(
+		arm_hand,
+		"position:y",
+		ARM_HIDDEN_POSITION_Y,
+		0.38
+	)
+	await retract_tween.finished
+	mechanical_arm.visible = false
 
 
 func _on_exit_body_entered(body: Node) -> void:
@@ -103,4 +174,7 @@ func _on_coin_body_entered(body: Node) -> void:
 		return
 	coin_pickup.set_deferred("monitoring", false)
 	coin.visible = false
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"key_pickup", 1.0, 1.18)
 	level_completed.emit()

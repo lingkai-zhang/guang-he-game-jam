@@ -57,3 +57,19 @@ theme_override_colors/font_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
 theme_override_font_sizes/font_size = 16
 text = "Placeholder completion screen"
 horizontal_alignment = 1
+
+[node name="DeathCountLabel" type="Label" parent="Overlay" unique_id=552794673]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.99215686, 0.9019608, 0.5411765, 1)
+theme_override_colors/font_shadow_color = Color(0.6, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "死亡次数：0"
+horizontal_alignment = 2

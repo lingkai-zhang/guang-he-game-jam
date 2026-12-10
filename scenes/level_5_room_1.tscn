@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://sht4jstsfp"]
 
-[ext_resource type="Script" path="res://scripts/level_5/level_5_room_1.gd" id="1_ntjcy"]
-[ext_resource type="Texture2D" path="res://pixels/env/bg_factory.png" id="bg_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/floor_metal.png" id="metal_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/clamp.png" id="clamp_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/rail_span.png" id="rail_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/arm_rod.png" id="rod_tex"]
-[ext_resource type="Texture2D" path="res://pixels/env/coin.png" id="coin_tex"]
+[ext_resource type="Script" uid="uid://dfoq22hhi3g2h" path="res://scripts/level_5/level_5_room_1.gd" id="1_ntjcy"]
+[ext_resource type="Texture2D" uid="uid://5xjo1pepqxgf" path="res://pixels/env/bg_factory.png" id="bg_tex"]
+[ext_resource type="Texture2D" uid="uid://dasaww2wf33ct" path="res://pixels/env/clamp.png" id="clamp_tex"]
+[ext_resource type="Texture2D" uid="uid://bx83vr06xdbwx" path="res://pixels/env/coin.png" id="coin_tex"]
+[ext_resource type="Texture2D" uid="uid://bdnyxwd2xndy8" path="res://pixels/env/floor_metal.png" id="metal_tex"]
+[ext_resource type="Texture2D" uid="uid://bfamshimufxek" path="res://pixels/env/rail_span.png" id="rail_tex"]
+[ext_resource type="Texture2D" uid="uid://cyp7je860ivye" path="res://pixels/env/arm_rod.png" id="rod_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mpq5s"]
 size = Vector2(960, 110)
@@ -25,13 +25,12 @@ script = ExtResource("1_ntjcy")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1973075485]
 z_index = -20
+texture_filter = 1
 offset_right = 960.0
 offset_bottom = 540.0
 mouse_filter = 2
 texture = ExtResource("bg_tex")
 expand_mode = 1
-stretch_mode = 0
-texture_filter = 1
 
 [node name="BackdropPanel" type="ColorRect" parent="." unique_id=1000449006]
 visible = false
@@ -53,12 +52,12 @@ offset_bottom = 540.0
 mouse_filter = 2
 color = Color(0.39215687, 0.45490196, 0.54509807, 1)
 
-[node name="FloorArt" type="Sprite2D" parent="Floor"]
+[node name="FloorArt" type="Sprite2D" parent="Floor" unique_id=1346283866]
 z_index = -1
 texture_filter = 1
-centered = false
 position = Vector2(0, 428)
 texture = ExtResource("metal_tex")
+centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 960, 112)
 
@@ -75,6 +74,7 @@ position = Vector2(480, 485)
 shape = SubResource("RectangleShape2D_mpq5s")
 
 [node name="MechanicalArm" type="Node2D" parent="." unique_id=1981535829]
+visible = false
 
 [node name="Rail" type="ColorRect" parent="MechanicalArm" unique_id=2090849726]
 visible = false
@@ -87,14 +87,6 @@ color = Color(0.5803922, 0.6392157, 0.72156864, 1)
 
 [node name="ArmHand" type="Node2D" parent="MechanicalArm" unique_id=681934626]
 position = Vector2(500, 60)
-
-[node name="RailArt" type="Sprite2D" parent="MechanicalArm"]
-texture_filter = 1
-centered = false
-position = Vector2(260, 50)
-texture = ExtResource("rail_tex")
-region_enabled = true
-region_rect = Rect2(0, 0, 520, 10)
 
 [node name="Vertical" type="ColorRect" parent="MechanicalArm/ArmHand" unique_id=235951426]
 visible = false
@@ -113,17 +105,26 @@ offset_bottom = 324.0
 mouse_filter = 2
 color = Color(0.2784314, 0.33333334, 0.4117647, 1)
 
-[node name="RodArt" type="Sprite2D" parent="MechanicalArm/ArmHand"]
+[node name="RodArt" type="Sprite2D" parent="MechanicalArm/ArmHand" unique_id=1540153401]
 texture_filter = 1
-centered = false
 position = Vector2(-8, 0)
 texture = ExtResource("rod_tex")
-
-[node name="ClampArt" type="Sprite2D" parent="MechanicalArm/ArmHand"]
-texture_filter = 1
 centered = false
+
+[node name="ClampArt" type="Sprite2D" parent="MechanicalArm/ArmHand" unique_id=747491045]
+texture_filter = 1
 position = Vector2(-45, 89)
 texture = ExtResource("clamp_tex")
+centered = false
+
+[node name="RailArt" type="Sprite2D" parent="MechanicalArm" unique_id=363355118]
+texture_filter = 1
+position = Vector2(80, 50)
+scale = Vector2(1.286765, 1)
+texture = ExtResource("rail_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 544, 10)
 
 [node name="Coin" type="Node2D" parent="." unique_id=856756775]
 position = Vector2(500, 400)
@@ -137,7 +138,7 @@ offset_bottom = 14.0
 mouse_filter = 2
 color = Color(0.98039216, 0.8, 0.08235294, 1)
 
-[node name="CoinArt" type="Sprite2D" parent="Coin"]
+[node name="CoinArt" type="Sprite2D" parent="Coin" unique_id=165990890]
 texture_filter = 1
 texture = ExtResource("coin_tex")
 

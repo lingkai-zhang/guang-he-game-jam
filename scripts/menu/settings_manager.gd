@@ -1,7 +1,5 @@
 extends Node
 
-const STORAGE_PATH := "user://settings.cfg"
-
 var master_volume_percent: int = 80
 var fullscreen_enabled: bool = false
 
@@ -49,15 +47,28 @@ func _apply_fullscreen() -> void:
 
 
 func _load() -> void:
-	var config := ConfigFile.new()
-	if config.load(STORAGE_PATH) != OK:
+	var save_manager := get_node_or_null("/root/SaveManager")
+	if save_manager == null:
 		return
-	master_volume_percent = clampi(int(config.get_value("audio", "master_volume", 80)), 0, 100)
-	fullscreen_enabled = bool(config.get_value("display", "fullscreen", false))
+	master_volume_percent = clampi(
+		int(save_manager.get_value("audio", "master_volume", 80)),
+		0,
+		100
+	)
+	fullscreen_enabled = bool(
+		save_manager.get_value("display", "fullscreen", false)
+	)
 
 
 func _save() -> void:
-	var config := ConfigFile.new()
-	config.set_value("audio", "master_volume", master_volume_percent)
-	config.set_value("display", "fullscreen", fullscreen_enabled)
-	config.save(STORAGE_PATH)
+	var save_manager := get_node_or_null("/root/SaveManager")
+	if save_manager == null:
+		return
+	save_manager.replace_sections({
+		"audio": {
+			"master_volume": master_volume_percent,
+		},
+		"display": {
+			"fullscreen": fullscreen_enabled,
+		},
+	})

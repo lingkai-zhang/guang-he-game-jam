@@ -53,7 +53,7 @@ func _run_back_sequence() -> void:
 	if sprite.animation == &"down" and sprite.is_playing():
 		await sprite.animation_finished
 
-	player.die()
+	player.die(&"self")
 
 
 func _on_player_respawned() -> void:

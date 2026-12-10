@@ -2,30 +2,30 @@
   "schema_version": 1,
   "speaker": "叙述者",
   "opening": [
-    {
-      "id": "level4_opening",
-      "text": "“门就在前面。应该……没别的问题吧？”",
-      "delay_before": 0.3,
-      "hold": 3.2,
-      "style": "normal"
-    }
+	{
+	  "id": "level4_opening",
+	  "text": "你看啊，门就在前面，你呢，快点走过去，我呢，要早点下班…",
+	  "delay_before": 0.3,
+	  "hold": 3.2,
+	  "style": "normal"
+	}
   ],
   "events": {
-    "popups_cleared": {
-      "id": "level4_popups_cleared",
-      "text": "“终于清静了。现在可以走了。”",
-      "delay_before": 0.2,
-      "hold": 3.2,
-      "style": "soft"
-    }
+	"popups_cleared": {
+	  "id": "level4_popups_cleared",
+	  "text": "哥们，你在电脑里装360了？算了，谁知道下一个蹦出来的会不会是什么骷髅打金服…",
+	  "delay_before": 0.2,
+	  "hold": 3.2,
+	  "style": "soft"
+	}
   },
   "level_complete": [
-    {
-      "id": "level4_complete",
-      "text": "“关掉了。全关掉了。恭喜。”",
-      "delay_before": 0.2,
-      "hold": 3.0,
-      "style": "normal"
-    }
+	{
+	  "id": "level4_complete",
+	  "text": "太棒了，你的电脑超过了全国99.9%的人！",
+	  "delay_before": 0.2,
+	  "hold": 3.0,
+	  "style": "normal"
+	}
   ]
 }

@@ -16,9 +16,13 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
 
+SaveManager="*res://scripts/save/save_manager.gd"
 AchievementManager="*res://scripts/menu/achievement_manager.gd"
 SettingsManager="*res://scripts/menu/settings_manager.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+DeathCounter="*res://scripts/game/death_counter.gd"
+AudioManager="*res://scripts/audio/audio_manager.gd"
+AchievementToast="*res://scenes/achievement_toast.tscn"
 
 [display]
 

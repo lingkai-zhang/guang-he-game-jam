@@ -48,4 +48,7 @@ func _on_door_body_entered(body: Node) -> void:
 		return
 	if body.is_in_group("player"):
 		_door_triggered = true
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio != null:
+			audio.play_sfx(&"door_open")
 		door_entered.emit()

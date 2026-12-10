@@ -4,7 +4,7 @@ extends Control
 @onready var achievements_panel: VBoxContainer = $Center/Content/AchievementsPanel
 @onready var settings_panel: VBoxContainer = $Center/Content/SettingsPanel
 @onready var developers_panel: VBoxContainer = $Center/Content/DevelopersPanel
-@onready var achievement_list: VBoxContainer = $Center/Content/AchievementsPanel/AchievementList
+@onready var achievement_list: VBoxContainer = $Center/Content/AchievementsPanel/AchievementScroll/AchievementList
 @onready var achievement_summary: Label = $Center/Content/AchievementsPanel/AchievementsSummary
 @onready var fade_overlay: ColorRect = $FadeOverlay
 @onready var volume_slider: HSlider = $Center/Content/SettingsPanel/VolumeSlider
@@ -29,6 +29,8 @@ func _ready() -> void:
 	$Center/Content/DevelopersPanel/DevelopersBack.pressed.connect(_show_main)
 	volume_slider.value_changed.connect(_on_volume_changed)
 	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_play_ui_click)
 
 	volume_slider.value = settings_manager.master_volume_percent
 	fullscreen_toggle.button_pressed = settings_manager.fullscreen_enabled
@@ -92,11 +94,17 @@ func _refresh_achievements() -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size = Vector2(500.0, 0.0)
 		var unlocked := bool(definition["unlocked"])
+		var progress_text := ""
+		if definition.has("progress"):
+			progress_text = "  隐藏剧情 %d/%d" % [
+				int(definition["progress"]),
+				int(definition["required"]),
+			]
 		label.text = "%s  %s — %s" % [
 			"◆" if unlocked else "◇",
 			str(definition["name"]),
 			str(definition["description"]),
-		]
+		] + progress_text
 		label.add_theme_font_size_override("font_size", 14)
 		label.add_theme_color_override(
 			"font_color",
@@ -109,6 +117,9 @@ func _on_start_pressed() -> void:
 	if _transitioning:
 		return
 	_transitioning = true
+	var death_counter := get_node_or_null("/root/DeathCounter")
+	if death_counter != null:
+		death_counter.reset()
 	fade_overlay.visible = true
 	var tween := create_tween()
 	tween.tween_property(fade_overlay, "color:a", 1.0, 0.35)
@@ -118,6 +129,12 @@ func _on_start_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _play_ui_click() -> void:
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"ui_click")
 
 
 func _on_volume_changed(value: float) -> void:

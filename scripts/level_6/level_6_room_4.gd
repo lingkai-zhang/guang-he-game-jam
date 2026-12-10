@@ -29,7 +29,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if player != null and not player.is_dead:
 		if player.position.y > 510.0 or player.position.x < -30.0:
-			player.die()
+			player.die(&"boundary")
 	_scroll_platforms(delta)
 
 
@@ -93,4 +93,4 @@ func _add_platform(surface_y: float, left_x: float) -> void:
 
 func _on_fall_body_entered(body: Node) -> void:
 	if body.is_in_group("player") and body.has_method("die"):
-		body.die()
+		body.die(&"boundary")

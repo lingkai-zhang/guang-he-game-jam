@@ -5,3 +5,9 @@
 /builds/
 /.trash/
 /tools/__pycache__/
+
+# Runtime saves live in user:// and must not be committed or packaged.
+save_data.cfg
+achievements.cfg
+settings.cfg
+*.sav

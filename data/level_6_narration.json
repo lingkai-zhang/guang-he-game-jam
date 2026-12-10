@@ -2,70 +2,70 @@
   "schema_version": 1,
   "speaker": "叙述者",
   "opening": [
-    {
-      "id": "level6_opening",
-      "text": "“这次很简单。顺着传送带走，然后撞开前面的墙。”",
-      "delay_before": 0.3,
-      "hold": 3.6,
-      "style": "normal"
-    }
+	{
+	  "id": "level6_opening",
+	  "text": "“这次很简单。顺着传送带走，然后撞开前面的墙。”",
+	  "delay_before": 0.3,
+	  "hold": 3.6,
+	  "style": "normal"
+	}
   ],
   "room_enter": [
-    {
-      "id": "level6_room2_entry",
-      "room_index": 1,
-      "text": "“终点就在你左边。往右走的话，会到一个很麻烦的地方。”",
-      "delay_before": 0.3,
-      "hold": 4.0,
-      "style": "normal"
-    },
-    {
-      "id": "level6_room3_entry",
-      "room_index": 2,
-      "text": "“看吧，我提醒过你。还想往右，就走到最边上。”",
-      "delay_before": 0.3,
-      "hold": 3.8,
-      "style": "normal"
-    },
-    {
-      "id": "level6_room4_entry",
-      "room_index": 3,
-      "text": "“只有两边站得住。中间的台子从右边来，再从左边离开。”",
-      "delay_before": 0.3,
-      "hold": 3.8,
-      "style": "normal"
-    }
+	{
+	  "id": "level6_room2_entry",
+	  "room_index": 1,
+	  "text": "“终点就在你左边。往右走的话，会到一个很麻烦的地方。”",
+	  "delay_before": 0.3,
+	  "hold": 4.0,
+	  "style": "normal"
+	},
+	{
+	  "id": "level6_room3_entry",
+	  "room_index": 2,
+	  "text": "“看吧，我提醒过你。还想往右，就走到最边上。”",
+	  "delay_before": 0.3,
+	  "hold": 3.8,
+	  "style": "normal"
+	},
+	{
+	  "id": "level6_room4_entry",
+	  "room_index": 3,
+	  "text": "“只有两边站得住。中间的台子从右边来，再从左边离开。”",
+	  "delay_before": 0.3,
+	  "hold": 3.8,
+	  "style": "normal"
+	}
   ],
   "events": {
-    "wall_broken": {
-      "id": "level6_wall_broken",
-      "text": "“墙碎了。很好，至少你助跑还算认真。”",
-      "delay_before": 0.2,
-      "hold": 3.0,
-      "style": "normal"
-    }
+	"wall_broken": {
+	  "id": "level6_wall_broken",
+	  "text": "“墙碎了。很好，至少你助跑还算认真。”",
+	  "delay_before": 0.2,
+	  "hold": 3.0,
+	  "style": "normal"
+	}
   },
   "level_complete": [
-    {
-      "id": "level6_ending_1",
-      "text": "“……你终于回头了。”",
-      "delay_before": 0.3,
-      "hold": 2.4,
-      "style": "soft"
-    },
-    {
-      "id": "level6_ending_2",
-      "text": "“你不是不能面对过去。你只是一直不敢转身。”",
-      "delay_before": 0.8,
-      "hold": 3.6,
-      "style": "soft"
-    },
-    {
-      "id": "level6_ending_3",
-      "text": "“这一次，你没有逃跑。你 Turn back 了。”",
-      "delay_before": 0.8,
-      "hold": 4.5,
-      "style": "soft"
-    }
+	{
+	  "id": "level6_ending_1",
+	  "text": "“……你终于回头了。”",
+	  "delay_before": 0.3,
+	  "hold": 2.4,
+	  "style": "soft"
+	},
+	{
+	  "id": "level6_ending_2",
+	  "text": "“你不是不能面对过去。你只是一直不敢转身。”",
+	  "delay_before": 0.8,
+	  "hold": 3.6,
+	  "style": "soft"
+	},
+	{
+	  "id": "level6_ending_3",
+	  "text": "“这一次，你没有逃跑。你 Turn back 了。”",
+	  "delay_before": 0.8,
+	  "hold": 4.5,
+	  "style": "soft"
+	}
   ]
 }

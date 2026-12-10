@@ -38,6 +38,9 @@ func _on_wall_body_entered(body: Node) -> void:
 		return
 	_wall_broken = true
 	wall_area.set_deferred("monitoring", false)
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx(&"break")
 	narrative_event.emit("wall_broken")
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
